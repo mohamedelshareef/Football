@@ -126,7 +126,7 @@ class TeamOptionsScreen extends StatelessWidget {
                         actionLabel: 'START NEW LEAGUE',
                         isPrimary: true,
                         onTap: () =>
-                            context.push('/team/create', extra: tournamentId),
+                            context.push('/squad/create', extra: tournamentId),
                       ),
                       const SizedBox(height: 24),
                       _buildOptionCard(
@@ -137,7 +137,7 @@ class TeamOptionsScreen extends StatelessWidget {
                         icon: Icons.group_add_outlined,
                         actionLabel: 'FIND A LEAGUE',
                         isPrimary: false,
-                        onTap: () => context.push('/team/join'),
+                        onTap: () => context.push('/squad/join'),
                       ),
                     ],
                   ),

@@ -111,9 +111,7 @@ final appRouter = GoRouter(
       path: '/squad/options',
       builder: (context, state) {
         final tournamentId = state.extra as String;
-        return const Center(
-          child: Text("Squad Options"),
-        ); // Placeholder until screens renamed
+        return TeamOptionsScreen(tournamentId: tournamentId);
       },
     ),
     GoRoute(

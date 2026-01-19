@@ -195,7 +195,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
 
   Widget _buildFeaturedCard(BuildContext context, Tournament tournament) {
     return GestureDetector(
-      onTap: () => context.push('/team/options', extra: tournament.id),
+      onTap: () => context.push('/squad/options', extra: tournament.id),
       child: Container(
         height: 300,
         decoration: BoxDecoration(
@@ -343,7 +343,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
 
   Widget _buildSecondaryCard(BuildContext context, Tournament tournament) {
     return GestureDetector(
-      onTap: () => context.push('/team/options', extra: tournament.id),
+      onTap: () => context.push('/squad/options', extra: tournament.id),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
