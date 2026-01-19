@@ -35,7 +35,8 @@ export class TeamsService {
     userId: string,
     isPublic: boolean = false,
   ): Promise<Team> {
-    // TODO: explicit check if user already in a team for this tournament?
+    // Check for existing membership implemented in join()
+
 
     let code = this.generateCode();
     // Ensure uniqueness (simple retry)

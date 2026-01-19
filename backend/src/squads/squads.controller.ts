@@ -25,6 +25,11 @@ export class SquadsController {
         return this.squadsService.join(body.code, req.user.userId);
     }
 
+    @Get('me')
+    async findMySquads(@Request() req) {
+        return this.squadsService.findMySquads(req.user.userId);
+    }
+
     @Get(':id')
     async findOne(@Param('id') id: string) {
         return this.squadsService.findOne(id);

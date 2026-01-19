@@ -79,4 +79,12 @@ export class SquadsService {
             relations: ['members', 'members.user'],
         });
     }
+
+    async findMySquads(userId: string): Promise<Squad[]> {
+        const memberships = await this.membersRepository.find({
+            where: { userId },
+            relations: ['squad'],
+        });
+        return memberships.map(m => m.squad);
+    }
 }
