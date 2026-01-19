@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface-dark": "#1b2728",
+                        "border-dark": "#395456",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.3);
+        }
+        .bento-card {
+            background: linear-gradient(145deg, #1b2728 0%, #121d1e 100%);
+        }
+        .glass-header {
+            background: rgba(15, 34, 35, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-border-dark/30">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-size: 24px;">shield_person</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight font-display">106</h2>
+</div>
+<button class="text-[#9ababc] hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">help_outline</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col pt-24 pb-12 px-6 max-w-md mx-auto w-full">
+<!-- Hero Section -->
+<div class="relative mb-10 mt-4">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full blur-[80px]"></div>
+<h1 class="text-white tracking-tight text-[40px] font-bold leading-[1.1] mb-3 font-display">
+                Enter the <span class="text-primary">Arena</span>
+</h1>
+<p class="text-[#9ababc] text-lg font-normal leading-relaxed font-body">
+                Access your World Cup 2026 predictions and climb the global leaderboard.
+            </p>
+</div>
+<!-- Input Module (Bento-lite) -->
+<div class="bento-card p-6 rounded-xl border border-border-dark/50 shadow-2xl mb-8">
+<h3 class="text-[#9ababc] text-xs font-bold leading-tight tracking-[0.2em] mb-6 font-body uppercase">Mobile Number</h3>
+<div class="flex gap-3">
+<!-- Country Picker -->
+<div class="flex flex-col w-28">
+<label class="text-[#9ababc] text-xs font-medium pb-2 px-1">Code</label>
+<div class="flex items-center justify-between w-full rounded-xl text-white border border-border-dark bg-[#121d1e] h-14 px-4 cursor-pointer hover:border-primary/50 transition-all">
+<span class="font-semibold">+965</span>
+<span class="material-symbols-outlined text-primary text-sm">expand_more</span>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="flex flex-col flex-1">
+<label class="text-[#9ababc] text-xs font-medium pb-2 px-1">Phone Number</label>
+<input class="form-input flex w-full rounded-xl text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-border-dark bg-[#121d1e] h-14 placeholder:text-[#395456] px-4 text-lg font-semibold tracking-wider font-body" placeholder="000 000 00" type="tel"/>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-auto">
+<button class="glow-button w-full bg-primary hover:bg-[#00dce6] text-background-dark text-lg font-bold h-16 rounded-xl transition-all flex items-center justify-center gap-2 group">
+<span class="font-display tracking-wide">SEND OTP</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Legal Footer -->
+<p class="text-[#5b7a7c] text-center text-xs mt-8 px-8 font-body leading-relaxed">
+                By continuing, you agree to our 
+                <a class="text-primary/80 underline underline-offset-4 decoration-primary/20 hover:text-primary transition-colors" href="#">Terms of Service</a> 
+                and 
+                <a class="text-primary/80 underline underline-offset-4 decoration-primary/20 hover:text-primary transition-colors" href="#">Privacy Policy</a>.
+            </p>
+</div>
+<!-- Decorative Element -->
+<div class="fixed bottom-0 right-0 opacity-10 pointer-events-none">
+<div class="w-64 h-64 border-[32px] border-primary rounded-full translate-x-1/2 translate-y-1/2"></div>
+</div>
+</main>
+<!-- iOS Indicator Bar Spacer -->
+<div class="h-8 w-full bg-background-dark"></div>
+</body></html>

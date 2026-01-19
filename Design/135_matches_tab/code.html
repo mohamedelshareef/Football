@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>135 Matches Tab - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#fafafa",
+                        "background-dark": "#17191c",
+                        "card-dark": "#26292d",
+                        "border-dark": "#395655",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-search {
+            background: rgba(39, 58, 57, 0.4);
+            backdrop-filter: blur(8px);
+        }
+        .match-card-gradient {
+            background: linear-gradient(145deg, #26292d 0%, #1c1f22 100%);
+        }
+        .team-shadow {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex h-auto min-h-screen w-full flex-col max-w-[430px] mx-auto overflow-x-hidden border-x border-white/5 shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md pt-4">
+<div class="flex items-center px-4 pb-2 justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[24px]">sports_soccer</span>
+</div>
+<div>
+<h1 class="text-white text-xl font-extrabold leading-tight tracking-tight">World Cup 2026</h1>
+<p class="text-primary text-[10px] font-bold uppercase tracking-[0.2em]">Match Center</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="size-10 flex items-center justify-center rounded-xl bg-card-dark text-white hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</div>
+</div>
+<!-- Search & Filter Row -->
+<div class="px-4 py-3 flex gap-3">
+<label class="flex-1 h-12">
+<div class="flex w-full h-full glass-search rounded-xl border border-white/5 overflow-hidden group focus-within:border-primary/50 transition-all">
+<div class="text-[#9abcbb] flex items-center justify-center pl-4 group-focus-within:text-primary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-white placeholder:text-[#9abcbb] text-sm font-medium px-3" placeholder="Search teams or groups..."/>
+</div>
+</label>
+<button class="size-12 flex items-center justify-center rounded-xl bg-primary text-background-dark shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined font-bold">tune</span>
+</button>
+</div>
+<!-- Tabs / Stages -->
+<div class="overflow-x-auto">
+<div class="flex border-b border-border-dark px-4 gap-6 min-w-max">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-white pb-3 pt-4 transition-all" href="#">
+<p class="text-sm font-bold tracking-tight">Group Stage</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#9abcbb] pb-3 pt-4 hover:text-white transition-all" href="#">
+<p class="text-sm font-bold tracking-tight">Round of 16</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#9abcbb] pb-3 pt-4 hover:text-white transition-all" href="#">
+<p class="text-sm font-bold tracking-tight">Quarter-finals</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#9abcbb] pb-3 pt-4 hover:text-white transition-all" href="#">
+<p class="text-sm font-bold tracking-tight">Finals</p>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 pb-24">
+<!-- Filter Chips -->
+<div class="flex gap-2 p-4 overflow-x-auto scrollbar-hide">
+<button class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-primary text-background-dark text-xs font-bold uppercase tracking-wider">
+                    All Matches
+                </button>
+<button class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-card-dark border border-white/5 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">
+<span class="size-2 rounded-full bg-red-500 mr-2 animate-pulse"></span> Live
+                </button>
+<button class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-card-dark border border-white/5 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">
+                    Upcoming
+                </button>
+<button class="flex h-9 shrink-0 items-center justify-center px-5 rounded-full bg-card-dark border border-white/5 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors">
+                    My Teams
+                </button>
+</div>
+<!-- Section: Date Header -->
+<div class="px-4 py-2 flex items-center justify-between">
+<h3 class="text-white text-lg font-bold tracking-tight">Tuesday, June 16</h3>
+<span class="text-[#9abcbb] text-xs font-medium bg-card-dark px-2 py-1 rounded-md">3 MATCHES</span>
+</div>
+<!-- Fixture Cards List -->
+<div class="space-y-4 px-4 pt-2">
+<!-- Match Card 1: Live -->
+<div class="match-card-gradient p-5 rounded-xl border border-white/5 shadow-xl relative overflow-hidden group cursor-pointer hover:border-primary/30 transition-all">
+<div class="absolute top-0 right-0 p-3">
+<span class="flex items-center gap-1.5 px-2 py-1 bg-red-500/10 rounded-full">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+<span class="text-red-500 text-[10px] font-bold uppercase tracking-widest">Live 75'</span>
+</span>
+</div>
+<div class="flex justify-between items-center mt-2">
+<!-- Home Team -->
+<div class="flex flex-col items-center gap-3 w-1/3">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center p-3 team-shadow">
+<img alt="Argentina Flag Icon" class="w-full h-auto" data-alt="Official Argentina soccer team flag circle icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw6gjcyILy5dz8QiwcOHTxJevxoJHNOUfSRGIN5U7Mnr8PzIqFQkDvMr-sIdSP_kxqezYBTM-b5k_9z5XEmgGkvhwPFC59rXsvfDPrx1F0gdbo-R7-lfZA37lv9E1-w3VtSIfWYoAGY46EN_nVDR4cE2-qnIFimY8M3ShhDVHbWcOUGtVgP5aIeih1w3M9x75dyar81aIOsWNdKKiFkZvbXOr7Z_YN-3fLq5J7z_1xENL7uSRULmzC5rlrK_R9Yc6jEPCqXy0YeQ0"/>
+</div>
+<span class="text-sm font-bold text-center">Argentina</span>
+</div>
+<!-- Score/Time -->
+<div class="flex flex-col items-center justify-center w-1/3">
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold text-white">2</span>
+<span class="text-xl font-bold text-white/30">:</span>
+<span class="text-3xl font-extrabold text-white">1</span>
+</div>
+<span class="text-[10px] text-[#9abcbb] font-bold mt-2 uppercase tracking-widest">Group A</span>
+</div>
+<!-- Away Team -->
+<div class="flex flex-col items-center gap-3 w-1/3">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center p-3 team-shadow">
+<img alt="France Flag Icon" class="w-full h-auto" data-alt="Official France soccer team flag circle icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMcoIOphUtzhB2jvAzrP3n1-Yck7G7YDG_eHlNCYnsqV-X4_-t5Mnq3ZULklKJ7Rzprvk2wupyUvgUmv6p_ZRt374VhhQRIj16PV7nVNfteuDfv1FKXEGW2jsCP4R-kV0V67RjBkRtz7mLstTF-PJVB8eY0-5zelhlWu6TOo9A01MO6pp9S9ON-eifxE0ipXOw-9WlfQ8H5zdcW1VOouY108XR_mHQt1uQoq87ZyGzhH0TGI4Ie1386AEcepsM0O4Pvyq6-xGxbl0"/>
+</div>
+<span class="text-sm font-bold text-center">France</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/5 flex justify-center">
+<p class="text-[10px] text-[#9abcbb] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                            Mercedes-Benz Stadium, Atlanta
+                        </p>
+</div>
+</div>
+<!-- Match Card 2: Upcoming -->
+<div class="match-card-gradient p-5 rounded-xl border border-white/5 shadow-xl relative group cursor-pointer hover:border-primary/30 transition-all">
+<div class="absolute top-0 right-0 p-3">
+<button class="p-2 text-[#9abcbb] hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="flex flex-col items-center gap-3 w-1/3">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center p-3 team-shadow">
+<img alt="Brazil Flag Icon" class="w-full h-auto" data-alt="Official Brazil soccer team flag circle icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSA_D1jtAJ0erQtHEeY8cYcPgq2BImc1rAzwbx-g-VgLfVSLv0OnC4iI7AGOXdmcjPwJnBzRQ866WOscXPBOIK6VVvmse-pjgacgqIa3j91DoGplNo1mvprN5DBg-xGah4n1u1gd40_JRRJ7kX9KSjR9qOQty2Ne-wROCj6ojjinaqIRjYqU4131gHNbp6-UEZXYUdGsArbtMY5dAOuSg57njWfSqASNiUMHU1dgEJ-_dyaMuXkZtxXOotoC92PyFSItdMGRWf7hU"/>
+</div>
+<span class="text-sm font-bold text-center">Brazil</span>
+</div>
+<div class="flex flex-col items-center justify-center w-1/3">
+<div class="bg-primary/10 px-4 py-2 rounded-lg">
+<span class="text-xl font-extrabold text-primary">21:00</span>
+</div>
+<span class="text-[10px] text-[#9abcbb] font-bold mt-2 uppercase tracking-widest">Group C</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/3">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center p-3 team-shadow">
+<img alt="Japan Flag Icon" class="w-full h-auto" data-alt="Official Japan soccer team flag circle icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZGwwBsF3O3aOTre6VYxdhx6R-kek8Ihixdj5aCip2DK1CCK8JyqfY5eQThZpPyGlAs6EbSeojRHpDBJJM5xLrorryy6OUmpQPyudLzCDmOkL-gQ8GX-GJQY2UpSBUooZtkf00MSHoDBabgSuw00Eadl5fYEE_fjhZxfDn15w3PqbgAKnFg6fTn3lkmefUwo1-SBZZdRfu81066-XPq_z9EuNSxNNYT02m8CukaW5RUi_JyhH3jVMQo0blPz1ROx8Ta4cidY7ulgM"/>
+</div>
+<span class="text-sm font-bold text-center">Japan</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/5 flex justify-center">
+<p class="text-[10px] text-[#9abcbb] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                            MetLife Stadium, New Jersey
+                        </p>
+</div>
+</div>
+<!-- Section: Next Date -->
+<div class="py-4 flex items-center justify-between">
+<h3 class="text-white text-lg font-bold tracking-tight">Wednesday, June 17</h3>
+</div>
+<!-- Match Card 3: Upcoming -->
+<div class="match-card-gradient p-5 rounded-xl border border-white/5 shadow-xl relative group cursor-pointer hover:border-primary/30 transition-all opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex justify-between items-center mt-2">
+<div class="flex flex-col items-center gap-3 w-1/3">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center p-3 team-shadow">
+<img alt="USA Flag Icon" class="w-full h-auto" data-alt="Official USA soccer team flag circle icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLYdXzY1cyTvB0KFexJrFaK-TT7VL-zCFDiaklwVOqTX0LZcGa4kfas3B1rnk-BPdayOydN_-HQ-BRbzY89XFRqf_60ZVsdG_trgD-vUZT-NBAclLmuRW7o-zkCXGVwk18pP3ay8JzQnNHaQpVTrbWVxKUHCVy2_4fErrInrTju_wazRIDHUA9S-24HtNSEBYG9SIpS7JQJjsdKg9Jy1cc3aoaw3mIHCbJyXflsXzzzocDxoFtsYy9vSGlF-qxUpRQ7pIIU0Qz2oE"/>
+</div>
+<span class="text-sm font-bold text-center">USA</span>
+</div>
+<div class="flex flex-col items-center justify-center w-1/3">
+<div class="bg-white/5 px-4 py-2 rounded-lg">
+<span class="text-xl font-extrabold text-white/50">18:30</span>
+</div>
+<span class="text-[10px] text-[#9abcbb] font-bold mt-2 uppercase tracking-widest">Group B</span>
+</div>
+<div class="flex flex-col items-center gap-3 w-1/3">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center p-3 team-shadow">
+<img alt="England Flag Icon" class="w-full h-auto" data-alt="Official England soccer team flag circle icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACIixTMmwM-fZgbWvISBmxhzbQ5cnE9gXQ2KO2ZCN77W5oDuQq6NbUL040sSU5A3KtSpaaWL1T6vrcTdkaeg7BvA6rlz9tLf9MNQlum4-t-5hIj3phsh5hfkxNBpXJ73zC0P9u_jg9gedmcfEMQNN-SYNjYj-J4SFSt-ndOaY8waktbrF2eVfi01Mtbhw_5LsXBTXgRAdHZQJQ6STLKziJ5HKaDaGn2HdERMz5V3_Y8yfLtYyAGyI_0I1BKb64d3C0vy3wizOpM9I"/>
+</div>
+<span class="text-sm font-bold text-center">England</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full max-w-[430px] bg-background-dark/95 backdrop-blur-xl border-t border-white/5 px-6 py-3">
+<div class="flex items-center justify-between max-w-sm mx-auto">
+<button class="flex flex-col items-center gap-1 text-[#9abcbb] hover:text-white transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">calendar_month</span>
+<span class="text-[10px] font-bold">MATCHES</span>
+<div class="size-1 bg-primary rounded-full mt-0.5 shadow-[0_0_8px_rgba(0,204,197,0.8)]"></div>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9abcbb] hover:text-white transition-colors">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-[10px] font-bold">GROUPS</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9abcbb] hover:text-white transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">PROFILE</span>
+</button>
+</div>
+</nav>
+</div>
+</body></html>

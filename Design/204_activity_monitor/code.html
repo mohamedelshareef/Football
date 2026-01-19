@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>204 Activity Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#070708",
+                        "card-dark": "#131e1e",
+                        "surface-dark": "#1c2a2a",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #273a39;
+            border-radius: 10px;
+        }
+        .pulse-teal {
+            box-shadow: 0 0 0 0 rgba(0, 204, 197, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 204, 197, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 204, 197, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 204, 197, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined">dashboard_customize</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<h2 class="text-slate-900 dark:text-white text-sm font-bold leading-tight tracking-widest uppercase">204 Monitor</h2>
+<div class="flex items-center gap-1.5">
+<div class="size-1.5 rounded-full bg-primary pulse-teal"></div>
+<span class="text-[10px] text-primary font-medium tracking-tighter uppercase">Live Network</span>
+</div>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="relative flex size-10 items-center justify-center rounded-lg bg-surface-dark border border-white/5">
+<span class="material-symbols-outlined text-white text-xl">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-background-dark"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-24">
+<!-- ProgressBar / System Health -->
+<div class="p-4 mt-2">
+<div class="bg-card-dark rounded-xl p-4 border border-white/5 shadow-2xl">
+<div class="flex justify-between items-end mb-3">
+<div>
+<p class="text-slate-400 text-[11px] font-bold uppercase tracking-widest mb-1">System Health</p>
+<h3 class="text-white text-lg font-bold">Optimal Engine</h3>
+</div>
+<p class="text-primary text-2xl font-display font-bold leading-none">99.9<span class="text-xs">%</span></p>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 99.9%;"></div>
+</div>
+<div class="flex justify-between mt-3 text-[11px] font-medium text-slate-500 uppercase tracking-tighter">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">speed</span> Lat: 24ms</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">dns</span> Node: EU-West-1</span>
+</div>
+</div>
+</div>
+<!-- Stats Horizontal Scroll -->
+<div class="flex gap-4 px-4 overflow-x-auto custom-scrollbar pb-4 no-scrollbar">
+<div class="flex min-w-[140px] flex-col gap-1 rounded-xl p-4 bg-card-dark border border-white/5">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Live Users</p>
+<div class="flex items-baseline gap-2">
+<p class="text-white text-xl font-bold">1,240</p>
+<span class="text-primary text-[10px] font-bold">+12%</span>
+</div>
+<div class="mt-2 h-8 w-full">
+<!-- Sparkline placeholder using a gradient -->
+<div class="h-full w-full bg-gradient-to-t from-primary/20 to-transparent rounded-sm relative overflow-hidden">
+<div class="absolute inset-0 border-b-2 border-primary/40 translate-y-[-2px]"></div>
+</div>
+</div>
+</div>
+<div class="flex min-w-[140px] flex-col gap-1 rounded-xl p-4 bg-card-dark border border-white/5">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Predictions</p>
+<div class="flex items-baseline gap-2">
+<p class="text-white text-xl font-bold">85<span class="text-xs text-slate-500">/min</span></p>
+</div>
+<div class="mt-2 h-8 w-full">
+<div class="h-full w-full bg-gradient-to-t from-primary/10 to-transparent rounded-sm relative overflow-hidden">
+<div class="absolute inset-0 border-b-2 border-primary/40 translate-y-[-4px]"></div>
+</div>
+</div>
+</div>
+<div class="flex min-w-[140px] flex-col gap-1 rounded-xl p-4 bg-card-dark border border-white/5">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Formations</p>
+<p class="text-white text-xl font-bold">412</p>
+<div class="mt-2 h-8 w-full">
+<div class="h-full w-full bg-gradient-to-t from-primary/30 to-transparent rounded-sm relative overflow-hidden">
+<div class="absolute inset-0 border-b-2 border-primary/40 translate-y-[-1px]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- SectionHeader -->
+<div class="flex items-center justify-between px-4 pt-4 pb-2">
+<h3 class="text-white text-base font-bold tracking-tight flex items-center gap-2">
+                Live Activity Feed
+                <span class="flex h-2 w-2 rounded-full bg-primary"></span>
+</h3>
+<button class="text-primary text-[11px] font-bold uppercase tracking-widest">Clear Logs</button>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar">
+<div class="flex h-8 shrink-0 items-center justify-center rounded-full bg-primary px-4 text-background-dark text-[11px] font-bold uppercase tracking-wider">
+                All Events
+            </div>
+<div class="flex h-8 shrink-0 items-center justify-center rounded-full bg-surface-dark border border-white/5 px-4 text-slate-300 text-[11px] font-bold uppercase tracking-wider">
+                Logins
+            </div>
+<div class="flex h-8 shrink-0 items-center justify-center rounded-full bg-surface-dark border border-white/5 px-4 text-slate-300 text-[11px] font-bold uppercase tracking-wider">
+                Predictions
+            </div>
+<div class="flex h-8 shrink-0 items-center justify-center rounded-full bg-surface-dark border border-white/5 px-4 text-slate-300 text-[11px] font-bold uppercase tracking-wider">
+                Formations
+            </div>
+</div>
+<!-- Activity Stream -->
+<div class="px-4 space-y-3 mt-4">
+<!-- Activity Item: Prediction -->
+<div class="flex gap-4 p-4 rounded-xl bg-surface-dark border-l-4 border-primary shadow-lg">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-white text-sm font-bold truncate">UCL Prediction Submitted</p>
+<span class="text-[10px] font-medium text-slate-500 shrink-0">2s ago</span>
+</div>
+<p class="text-slate-400 text-xs leading-relaxed">
+<span class="text-primary font-medium">@alex_k</span> placed a <span class="text-white">$50.00</span> stake on Manchester City.
+                    </p>
+</div>
+</div>
+<!-- Activity Item: Login -->
+<div class="flex gap-4 p-4 rounded-xl bg-card-dark border border-white/5">
+<div class="size-10 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 overflow-hidden">
+<img class="size-full object-cover" data-alt="User avatar of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ewaXUHxbni6nAxN5Kz5h0gfsf4YiQKG8OJVZJzRvK78_PlYPK2KtF47Gk1mLrvn_MqrRpHs4ydQ4ruwexQBfjcxup6J6AKeZ8ARmq_jU-DWL7hAcaYfCcJrddWiauMuWORg-Wlz-3zgMB30o8exlMSKZEXj4Ug-e_pY3k5Tr9L6CjHzQVU5OCFGlO14uudmpiy57JCGHThtomGc7fZ7vEKXhj1Sj3TPlS6Z0EYFW0u3TXpQCIqVNczF5uNnjBqJxQwYOvKy5sus"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-white text-sm font-bold truncate">User Authentication</p>
+<span class="text-[10px] font-medium text-slate-500 shrink-0">14s ago</span>
+</div>
+<p class="text-slate-400 text-xs leading-relaxed">
+<span class="text-white">@sarah_dev</span> logged in from <span class="text-slate-300">London, UK</span> via iOS.
+                    </p>
+</div>
+</div>
+<!-- Activity Item: Formation -->
+<div class="flex gap-4 p-4 rounded-xl bg-surface-dark border-l-4 border-primary/40">
+<div class="size-10 rounded-lg bg-primary/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary/60">group_work</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-white text-sm font-bold truncate">Formation Update</p>
+<span class="text-[10px] font-medium text-slate-500 shrink-0">45s ago</span>
+</div>
+<p class="text-slate-400 text-xs leading-relaxed">
+                        Team <span class="text-white font-medium">'Alpha Striker'</span> roster updated by manager.
+                    </p>
+</div>
+</div>
+<!-- Activity Item: Payment/Withdrawal (Extra Context) -->
+<div class="flex gap-4 p-4 rounded-xl bg-card-dark border border-white/5">
+<div class="size-10 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 overflow-hidden">
+<img class="size-full object-cover" data-alt="User avatar of a man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCywp2oJa2O7NqlZmoFkfo7KNhhx6tWkqZALx1CnlL1Y5EttXBb7gjg9k72cCLdgIm1t5dPOcmLV-PObfh0Ooo7F74mXAv6vvydMJqQAKSuiEJd7lF7PPvPBTRGJYzdvs1GDoF34Lv200ENp-lnJ0855n4TgVfVKLMl0Fpcsl85A7kq9xd0laTkgqqk4K-iVnxxniUJI7IJU3pK651rv-afLCehjfo6KC5W46epCdwIsYwqyI6Y1mPjVGpvBtB7PkjXHfjn0SkEQk"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-white text-sm font-bold truncate">Payout Processed</p>
+<span class="text-[10px] font-medium text-slate-500 shrink-0">2m ago</span>
+</div>
+<p class="text-slate-400 text-xs leading-relaxed">
+<span class="text-white">@marcus_v</span> withdrew <span class="text-primary font-bold">$120.50</span> to external wallet.
+                    </p>
+</div>
+</div>
+<!-- Activity Item: Login -->
+<div class="flex gap-4 p-4 rounded-xl bg-card-dark border border-white/5 opacity-60">
+<div class="size-10 rounded-lg bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-white text-sm font-bold truncate">User Authentication</p>
+<span class="text-[10px] font-medium text-slate-500 shrink-0">5m ago</span>
+</div>
+<p class="text-slate-400 text-xs leading-relaxed">
+<span class="text-white">@guest_9934</span> logged in from <span class="text-slate-300">New York, US</span>.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background-dark/95 backdrop-blur-xl border-t border-white/5 px-6 py-4 z-50">
+<div class="max-w-md mx-auto flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">monitoring</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Live</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">database</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Logs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Users</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Admin</span>
+</button>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile Setup - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface": "#1b2728",
+                        "accent-gold": "#FFD700"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .avatar-selected {
+            border: 2px solid #00c2cc;
+            box-shadow: 0 0 15px rgba(0, 194, 204, 0.3);
+        }
+        .glass-input {
+            background: rgba(27, 39, 40, 0.6);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex justify-center items-start">
+<div class="relative flex h-full min-h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark overflow-x-hidden pb-10">
+<!-- Progress Bar Section -->
+<div class="flex flex-col gap-2 p-6 pt-8">
+<div class="flex items-center justify-between mb-1">
+<span class="text-primary text-xs font-bold tracking-widest uppercase">Step 03 / 03</span>
+<span class="text-white/40 text-xs font-medium">Finalizing Profile</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Headline Section -->
+<div class="px-6 pb-2">
+<p class="text-primary text-sm font-semibold mb-1">Onboarding</p>
+<h1 class="text-white text-3xl font-bold leading-tight tracking-tight">Build Your Legend</h1>
+<p class="text-white/60 text-base mt-3 leading-relaxed">Select a premium 3D avatar to represent you in the World Cup 2026 leaderboard.</p>
+</div>
+<!-- Avatar Selection Bento Grid -->
+<div class="px-6 py-6">
+<div class="grid grid-cols-3 gap-3">
+<!-- Avatar 1 (Selected State) -->
+<div class="relative group aspect-square rounded-xl bg-surface border-2 border-primary shadow-[0_0_20px_rgba(0,194,204,0.2)] overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center opacity-90" data-alt="Futuristic 3D football striker avatar with metallic visor" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIQ7jGg4Qbm0ZaOfVeOvfXJtvOP7sZyRwAkle3dRZZiaE0mBZjgzsAd56Ci_aOS_gZa4_fPcwNYvIHhGcSmGAicSRINoKCIF2ox3KCfqsBQVhv6ZsuufL8TSVkaLz3bLc-JAKiaSsjHpfBNiCCsY4twlvQC1DboclnD9NW6DeibufGEeABhtxxz323jTfQ-kopOv8FQJpLTEfaHUDnOw2GPJsjqwP9xNYxQYeyL6CbxGSlXCYmW0ObhUHwvo7I1ad-AS5-j26ajwA");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center">
+<span class="text-[10px] font-bold uppercase tracking-tighter text-white">Striker</span>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1">check_circle</span>
+</div>
+</div>
+<!-- Avatar 2 -->
+<div class="relative group aspect-square rounded-xl bg-surface border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70 grayscale group-hover:grayscale-0 transition-all" data-alt="Solid 3D goalkeeper avatar with tech-gloves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCweFiVT53le-7h97ocgG5EEe9RKmh39jeCEdeVkPTX2TE5r54bVWKO97CKpqE0QwS08j_iBuz6arVUsgKdN1yAasPWx9g-ywWQ6GDd3KcsHnMkY7vjs9EQfwL2V_TyTohhXMm_8nZiI4cHcmqhnP05Yck01Nl7gRSRq8PfNb__5d9o2LotaQcldP3exPJ566sQzTQiiIPgsgTyQLECH60QsOoMIsCVDOv4KHAHb6WkHBr8ZWoctu-F9Rw1adeeeG2GUSCd1IecI3Y");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-[10px] font-bold uppercase tracking-tighter text-white/70">The Wall</div>
+</div>
+<!-- Avatar 3 (Premium) -->
+<div class="relative group aspect-square rounded-xl bg-surface border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70" data-alt="Elegant 3D midfield maestro avatar in gold trim" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwS1ph66VnN7bidw_oeMC94HoZ-HplbmZKwRwBmGlhTW-BPWhF5qglIOAvaVqitOzJ0_o7IJC-2Q_6ZD82tyDjWE5C5rVOq6_MFYYJ4xX_abejqOO_gJL2cfQJ_43s0pb7sfnql12TQaicTpHqC0eUEbwtrKvCN9IyghAuxO3SQWhAqlFBdvxZIOdDCoYMn7wzlngZJ0WVIv27XTm1VP9kMylc1XGAV8Mxv5Izvcpy4oOTMy-v6NG996gLtx0RQYORVIcQSeYKOEc");'></div>
+<div class="absolute top-2 right-2">
+<span class="material-symbols-outlined text-accent-gold text-xs" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-[10px] font-bold uppercase tracking-tighter text-white/70">Maestro</div>
+</div>
+<!-- Avatar 4 -->
+<div class="relative group aspect-square rounded-xl bg-surface border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70 grayscale group-hover:grayscale-0 transition-all" data-alt="Determined 3D captain avatar with armband" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkM1-702UkmcXQpur73Oicg0xf11EQUCvAju_4cAh89JudSzT5_9ogVJQkhr2uoCoFMiUrRG3yINPzy1DutJRdNh0oQMRDI_pXq532XMgUbiIkKe2i6kv5c8u5HbcX1mJciu8Vn0addYGTV2-1pQEGsoT0BeN1KhzUhJrJIUxdfPDBI1a0qDFaNEJQw3WsV_6dG7zOgDf99sAim_a_3upAjqqAkot-XeuovzQ3GhzKO_yc7tZ7dDHJ9_5GlAdlLB90gHtd6qddLqM");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-[10px] font-bold uppercase tracking-tighter text-white/70">Captain</div>
+</div>
+<!-- Avatar 5 -->
+<div class="relative group aspect-square rounded-xl bg-surface border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70 grayscale group-hover:grayscale-0 transition-all" data-alt="Dynamic 3D winger avatar with speed trails" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdw4Hu_C_5JK12ft3YeDfnSP6BA7h_gejymWapHYEonkbE56pKgzgWk-YKOLl8gdYNh8-FHTZicFwmSj2We-m5cWC0dhPaxjFIzWU0cqPWcZIELpDIRFqKol6Iu3_CA6FwqeiabTx65HxP-4kVTYMTkjsQQv0se8Oe_hnOGfsdK5JwYFZE8rWeIA3hvOvciRWM6OJP5oTYqq-U9agoffb1KXhrcN8GIRZB_LVlM4PDW9YnctkjEruWgyLAmuq__rYgoHNmI7w1sPA");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-[10px] font-bold uppercase tracking-tighter text-white/70">Winger</div>
+</div>
+<!-- Avatar 6 (Premium) -->
+<div class="relative group aspect-square rounded-xl bg-surface border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70" data-alt="Elite 3D scout avatar with digital binoculars" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDMJS0ZNCTKCrHEkVkBUn_UuYQ8RkHyQ0k6SP9_-Lik9gFCeC2gnL6SQHRZJCZJfpMOzvFtlPSWrs7MkoevR-8MKc8fTAfpdlgupDXS-zQVdXH4TJdsE_xCEPgoT_rj9puxoLggGuH3VazV1VKFFafuaZ_5RpEwlONf-za471lbLy3EOCOLopAVP9OPT3w0NSnNny22sWI_SeUB8u3Iescxrj1MZUyH2H6TZmti2FgP3I2U6PSPO0iPs8fKIVoQmlErGVshWicXfF0");'></div>
+<div class="absolute top-2 right-2">
+<span class="material-symbols-outlined text-accent-gold text-xs" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-[10px] font-bold uppercase tracking-tighter text-white/70">Elite</div>
+</div>
+</div>
+</div>
+<!-- Input Section -->
+<div class="px-6 flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-white/40 text-xs font-bold uppercase tracking-widest pl-1">Display Name</label>
+<div class="relative group">
+<input class="glass-input w-full h-14 rounded-xl border border-white/10 px-5 text-white placeholder:text-white/20 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all font-medium" placeholder="e.g., Striker_07" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 opacity-20">
+<span class="material-symbols-outlined">edit</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3 px-1 mt-2">
+<div class="mt-1 h-4 w-4 rounded-sm border border-primary/40 flex items-center justify-center bg-primary/10">
+<span class="material-symbols-outlined text-[10px] text-primary">check</span>
+</div>
+<p class="text-[11px] text-white/40 leading-normal">
+                    By clicking Create Account, you agree to the <span class="text-white underline decoration-primary/40">Tournament Rules</span> and our <span class="text-white underline decoration-primary/40">Privacy Policy</span>.
+                </p>
+</div>
+</div>
+<!-- Sticky Bottom CTA -->
+<div class="mt-auto p-6 pt-10">
+<button class="w-full bg-primary hover:bg-primary/90 text-black font-bold h-16 rounded-xl flex items-center justify-center gap-3 shadow-[0_8px_30px_rgb(0,194,204,0.3)] transition-transform active:scale-[0.98]">
+<span class="text-lg">Create Account</span>
+<span class="material-symbols-outlined font-bold">arrow_forward</span>
+</button>
+<p class="text-center text-white/30 text-[10px] font-medium mt-6 uppercase tracking-widest">Secure encrypted setup</p>
+</div>
+</div>
+</body></html>

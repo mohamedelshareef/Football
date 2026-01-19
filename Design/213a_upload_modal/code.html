@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Banner Modal - Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#fafaf9",
+                        "background-dark": "#121416",
+                        "surface-dark": "#1c1f21",
+                        "border-dark": "#2d3235",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3235;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex items-center justify-center p-4">
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-0"></div>
+<!-- Upload Modal Container -->
+<div class="relative z-10 w-full max-w-[440px] bg-background-light dark:bg-surface-dark rounded-xl shadow-2xl border border-slate-200 dark:border-border-dark overflow-hidden flex flex-col">
+<!-- Bottom Sheet Handle (Visual Cue for iOS feel) -->
+<div class="flex h-6 w-full items-center justify-center pt-2">
+<div class="h-1 w-10 rounded-full bg-slate-300 dark:bg-border-dark"></div>
+</div>
+<!-- Header -->
+<div class="px-6 pt-4 pb-2">
+<h2 class="text-white text-2xl font-bold leading-tight tracking-tight">Upload Banner</h2>
+<p class="text-slate-400 text-sm mt-1">Add a new promotional asset to the mobile app feed.</p>
+</div>
+<!-- Modal Content Scrollable Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar px-6 py-4">
+<!-- Upload Zone (Empty State Component Style) -->
+<div class="flex flex-col mb-6">
+<div class="group relative flex flex-col items-center gap-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-border-dark hover:border-primary/50 transition-colors px-6 py-12 bg-slate-50/50 dark:bg-background-dark/50 cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-3xl">cloud_upload</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<p class="text-white text-base font-semibold leading-tight">Select Banner Image</p>
+<p class="text-slate-400 text-xs text-center">JPEG, PNG or WEBP. Max 5MB.<br/>Recommended: 1200x600px</p>
+</div>
+<button class="mt-2 flex min-w-[120px] items-center justify-center rounded-lg h-10 px-6 bg-primary text-background-dark text-sm font-bold tracking-tight hover:brightness-110 transition-all">
+                        Choose File
+                    </button>
+<!-- Hidden input for functionality simulation -->
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="space-y-5">
+<!-- Alt Text Field -->
+<div class="flex flex-col w-full">
+<label class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="text-slate-200 text-sm font-semibold">Alt Text (Accessibility)</span>
+<span class="text-[10px] uppercase tracking-widest text-slate-500">Required</span>
+</div>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-slate-300 dark:border-border-dark bg-white dark:bg-background-dark placeholder:text-slate-600 h-12 px-4 text-sm font-normal transition-all" placeholder="Describe the image for screen readers" type="text"/>
+</div>
+</label>
+</div>
+<!-- Target URL Field -->
+<div class="flex flex-col w-full">
+<label class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="text-slate-200 text-sm font-semibold">Target URL (Deeplink)</span>
+<span class="material-symbols-outlined text-slate-500 text-sm">link</span>
+</div>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-slate-300 dark:border-border-dark bg-white dark:bg-background-dark placeholder:text-slate-600 h-12 px-4 text-sm font-normal transition-all" placeholder="e.g., /matches/live-score or https://..." type="text"/>
+</div>
+</label>
+<p class="text-[11px] text-slate-500 mt-2 italic px-1 leading-relaxed">
+                        Tip: Use internal paths for faster app navigation.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-6 py-6 border-t border-slate-200 dark:border-border-dark flex flex-col gap-3">
+<button class="w-full flex items-center justify-center rounded-lg h-14 bg-primary text-background-dark text-base font-bold tracking-tight shadow-[0_8px_20px_rgba(0,204,197,0.2)] hover:shadow-[0_8px_25px_rgba(0,204,197,0.3)] active:scale-[0.98] transition-all">
+                Save &amp; Publish
+            </button>
+<button class="w-full flex items-center justify-center h-10 text-slate-400 hover:text-white text-sm font-medium transition-colors">
+                Cancel
+            </button>
+</div>
+<!-- Progress Bar (Subtle) -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-transparent">
+<!-- Example of 30% progress if it were active -->
+<!-- <div class="h-full bg-primary" style="width: 30%"></div> -->
+</div>
+</div>
+<!-- Background Decoration (Abstract patterns for premium feel) -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+</body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#121416",
+                        "surface-dark": "#24272D",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .cyber-glow {
+            box-shadow: 0 0 20px rgba(0, 204, 197, 0.2);
+        }
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .icon-gradient {
+            background: linear-gradient(135deg, #00ccc5 0%, #008a85 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white antialiased">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined cursor-pointer text-white">arrow_back_ios</span>
+</div>
+<h2 class="text-white text-sm font-medium tracking-widest uppercase opacity-60 flex-1 text-center pr-12">Security Setup</h2>
+</div>
+<div class="flex flex-1 flex-col items-center justify-center px-6">
+<!-- Central Dialog Card -->
+<div class="w-full max-w-sm bg-surface-dark rounded-xl p-8 glass-border relative overflow-hidden">
+<!-- Background Ambient Glow -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 blur-[80px] rounded-full"></div>
+<!-- Large Biometric Icon -->
+<div class="flex justify-center mb-10">
+<div class="relative">
+<div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full"></div>
+<div class="relative flex items-center justify-center w-32 h-32 rounded-full border border-primary/30 bg-background-dark/50">
+<span class="material-symbols-outlined text-[72px] icon-gradient" style="font-variation-settings: 'FILL' 0, 'wght' 200">face</span>
+</div>
+<!-- Scanning line detail -->
+<div class="absolute top-1/2 left-0 w-full h-[1px] bg-primary/40 shadow-[0_0_8px_#00ccc5]"></div>
+</div>
+</div>
+<!-- Headline Text -->
+<h2 class="text-white tracking-tight text-[32px] font-bold leading-tight text-center pb-3">Enable FaceID?</h2>
+<!-- Body Text -->
+<p class="text-gray-400 text-base font-normal leading-relaxed text-center mb-8">
+                    Access your World Cup 2026 predictions instantly and securely with a single glance. Keep your edge private.
+                </p>
+<!-- Button Group -->
+<div class="flex flex-col gap-3">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary text-[#101818] text-base font-bold leading-normal tracking-wide w-full cyber-glow hover:brightness-110 transition-all active:scale-[0.98]">
+<span class="truncate">Enable Biometrics</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-transparent text-gray-500 text-base font-semibold leading-normal tracking-wide w-full hover:text-white transition-colors">
+<span class="truncate">Skip for now</span>
+</button>
+</div>
+</div>
+<!-- Onboarding Progress Dots -->
+<div class="flex gap-2 mt-12">
+<div class="w-1.5 h-1.5 rounded-full bg-gray-700"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-gray-700"></div>
+<div class="w-6 h-1.5 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-gray-700"></div>
+</div>
+</div>
+<!-- Safe Area Spacer -->
+<div class="h-10"></div>
+</div>
+</body></html>

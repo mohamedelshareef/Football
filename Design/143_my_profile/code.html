@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>143 My Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#167b9c",
+                        "background-light": "#fafafa",
+                        "background-dark": "#18181b",
+                        "card-dark": "#242427",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .bento-glow {
+            box-shadow: 0 0 20px rgba(22, 123, 156, 0.1);
+        }
+        .premium-border {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="flex items-center justify-between p-6 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-50">
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-200/50 dark:bg-white/5 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Profile Hub</h1>
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-200/50 dark:bg-white/5 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</nav>
+<main class="max-w-md mx-auto pb-24">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center px-6 py-8">
+<div class="relative">
+<div class="size-32 rounded-full p-1 bg-gradient-to-tr from-primary to-emerald-400">
+<div class="size-full rounded-full bg-cover bg-center border-4 border-background-dark" data-alt="Close up portrait of a smiling man with a beard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJzPi7qUqmsEPYEeluCOWyubWejwC_SLZauPws9wDxhr56yhuZaz-DOIaSxS4Sq1EGrl2fqG8SaQ9fou5y-tlnm9L-BcwKnJztC-tuKDlHEbSqpOQsXaRp0WQ0WbJ2fDogVWHvckv5NxUEOzb0ga12cKEFQCmjZcO9eIkmz919naP4O5lE21AOsq1COtSyV_Qp_POinbahw9ayh_8BlGzTKW7g6E8kz6S66ySvNaCqi5_9-v5JZSQ3PCykyTzcH3sqL6yI9tTO6ys');">
+</div>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary size-8 rounded-full flex items-center justify-center border-4 border-background-dark">
+<span class="material-symbols-outlined text-white text-xs">verified</span>
+</div>
+</div>
+<div class="mt-4 text-center">
+<h2 class="text-2xl font-extrabold tracking-tight">Alex Morgan</h2>
+<p class="text-slate-500 dark:text-slate-400 font-medium">@alex_predictor</p>
+<div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[14px] fill-1">workspace_premium</span>
+<span class="text-primary text-[11px] font-bold uppercase tracking-widest">Premium Member</span>
+</div>
+</div>
+</section>
+<!-- Bento Stats Grid -->
+<section class="px-6 grid grid-cols-2 gap-4">
+<div class="col-span-1 bg-white dark:bg-card-dark p-5 rounded-xl premium-border bento-glow relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 size-16 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all"></div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Points</p>
+<div class="flex items-baseline gap-1 mt-1">
+<p class="text-2xl font-extrabold tracking-tighter">12,450</p>
+<span class="text-[10px] font-bold text-emerald-500">+12%</span>
+</div>
+<div class="mt-4 h-1 w-full bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+<div class="col-span-1 bg-white dark:bg-card-dark p-5 rounded-xl premium-border bento-glow relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 size-16 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all"></div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Global Rank</p>
+<div class="flex items-baseline gap-1 mt-1">
+<p class="text-2xl font-extrabold tracking-tighter">#42</p>
+<span class="text-[10px] font-bold text-emerald-500">
+<span class="material-symbols-outlined text-[10px] align-middle">expand_less</span>5
+                    </span>
+</div>
+<p class="mt-4 text-[11px] text-slate-400 font-medium">Top 1% of Predictors</p>
+</div>
+<div class="col-span-2 bg-gradient-to-br from-primary to-[#0e5166] p-6 rounded-xl shadow-lg shadow-primary/20">
+<div class="flex justify-between items-center">
+<div>
+<p class="text-white/80 text-sm font-medium uppercase tracking-widest">Prediction Accuracy</p>
+<p class="text-3xl font-extrabold text-white mt-1">84.2%</p>
+</div>
+<div class="size-14 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20">
+<span class="material-symbols-outlined text-white text-3xl">insights</span>
+</div>
+</div>
+<p class="text-white/60 text-xs mt-4">Based on last 50 World Cup Qualifiers</p>
+</div>
+</section>
+<!-- Achievements Section -->
+<section class="mt-10 px-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold tracking-tight">Earned Badges</h3>
+<button class="text-primary text-sm font-bold">View Gallery</button>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<!-- Badge 1 -->
+<div class="aspect-square rounded-xl bg-white dark:bg-card-dark premium-border flex flex-col items-center justify-center gap-2 p-2 text-center shadow-sm">
+<div class="size-10 rounded-full bg-amber-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-500 text-2xl font-light">trophy</span>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase leading-tight">WC Expert</span>
+</div>
+<!-- Badge 2 -->
+<div class="aspect-square rounded-xl bg-white dark:bg-card-dark premium-border flex flex-col items-center justify-center gap-2 p-2 text-center shadow-sm">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl font-light">calendar_today</span>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase leading-tight">Perfect Week</span>
+</div>
+<!-- Badge 3 -->
+<div class="aspect-square rounded-xl bg-white dark:bg-card-dark premium-border flex flex-col items-center justify-center gap-2 p-2 text-center shadow-sm">
+<div class="size-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-500 text-2xl font-light">stars</span>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase leading-tight">OG Predictor</span>
+</div>
+<!-- Badge 4 -->
+<div class="aspect-square rounded-xl bg-white dark:bg-card-dark premium-border flex flex-col items-center justify-center gap-2 p-2 text-center shadow-sm opacity-40">
+<div class="size-10 rounded-full bg-slate-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-2xl font-light">lock</span>
+</div>
+<span class="text-[9px] font-bold text-slate-400 uppercase leading-tight">Locked</span>
+</div>
+</div>
+</section>
+<!-- Utility List -->
+<section class="mt-10 px-6 space-y-2">
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-white dark:bg-card-dark premium-border hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-sm">Wallet &amp; Earnings</p>
+<p class="text-xs text-slate-500">Manage your predictor rewards</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-white dark:bg-card-dark premium-border hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-sm">Notification Prefs</p>
+<p class="text-xs text-slate-500">Alerts for match kickoffs</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-center gap-2 p-4 mt-6 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 font-bold text-sm hover:bg-red-500/20 transition-colors">
+<span class="material-symbols-outlined text-sm">logout</span>
+                Logout Session
+            </button>
+</section>
+</main>
+<!-- Navigation Tab Bar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto h-20 bg-white/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-white/5 px-8 flex items-center justify-between">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">sports_soccer</span>
+</button>
+<button class="size-14 -mt-8 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/30 ring-4 ring-background-light dark:ring-background-dark">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">leaderboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl fill-1">person</span>
+</button>
+</nav>
+</body></html>

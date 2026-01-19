@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>208 Score Override - Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#294857",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#0e1316",
+                        "card-dark": "#17232a",
+                        "accent-teal": "#3d6b81",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.3);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Fixed Top Bar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-4 py-4 flex items-center justify-between">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight uppercase">Score Override</h1>
+<div class="size-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">admin_panel_settings</span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 py-6 max-w-md mx-auto w-full">
+<!-- Section Header: Context -->
+<div class="mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-block w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Manual Correction Mode</span>
+</div>
+<h2 class="text-2xl font-bold leading-none">Fixture Details</h2>
+</div>
+<!-- Fixture Header Card -->
+<div class="bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-xl p-5 mb-8 neo-shadow">
+<div class="flex justify-between items-center mb-6">
+<div class="flex flex-col items-center flex-1">
+<div class="size-16 bg-slate-100 dark:bg-slate-800 rounded-full mb-3 flex items-center justify-center border-2 border-primary/30">
+<span class="material-symbols-outlined text-3xl text-primary">shield</span>
+</div>
+<span class="text-sm font-bold text-center">Lions FC</span>
+</div>
+<div class="flex flex-col items-center px-4">
+<span class="text-xs font-bold text-slate-500 uppercase">VS</span>
+<div class="h-px w-8 bg-slate-300 dark:bg-slate-700 my-2"></div>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="size-16 bg-slate-100 dark:bg-slate-800 rounded-full mb-3 flex items-center justify-center border-2 border-primary/30">
+<span class="material-symbols-outlined text-3xl text-primary">rocket_launch</span>
+</div>
+<span class="text-sm font-bold text-center">Tigers United</span>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-1">
+<div class="flex justify-between text-xs">
+<span class="text-slate-500 uppercase font-medium">Match Date</span>
+<span class="font-bold">Oct 24, 2023 • 20:00</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-slate-500 uppercase font-medium">Auto-Reported Score</span>
+<span class="font-bold text-accent-teal">2 - 1</span>
+</div>
+</div>
+</div>
+<!-- Score Input Section -->
+<div class="mb-8">
+<h3 class="text-lg font-bold mb-4 px-1">Enter Corrected Scores</h3>
+<div class="grid grid-cols-2 gap-4">
+<label class="group">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 px-1">Home Score</p>
+<div class="relative">
+<input class="w-full h-20 bg-white dark:bg-card-dark border-2 border-slate-200 dark:border-slate-800 focus:border-primary dark:focus:border-primary rounded-xl text-center text-3xl font-bold transition-all outline-none" max="99" min="0" placeholder="0" type="number"/>
+<div class="absolute inset-0 rounded-xl pointer-events-none border-b-4 border-slate-200 dark:border-slate-900/50"></div>
+</div>
+</label>
+<label class="group">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 px-1">Away Score</p>
+<div class="relative">
+<input class="w-full h-20 bg-white dark:bg-card-dark border-2 border-slate-200 dark:border-slate-800 focus:border-primary dark:focus:border-primary rounded-xl text-center text-3xl font-bold transition-all outline-none" max="99" min="0" placeholder="0" type="number"/>
+<div class="absolute inset-0 rounded-xl pointer-events-none border-b-4 border-slate-200 dark:border-slate-900/50"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- Information Note -->
+<div class="flex gap-3 p-4 bg-primary/10 border border-primary/20 rounded-lg mb-10">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-sm leading-snug text-slate-600 dark:text-slate-400">
+                Correcting the score will override any automated data feeds and trigger an immediate recalculation of user points and leaderboards.
+            </p>
+</div>
+</main>
+<!-- Fixed Footer Action -->
+<footer class="p-4 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 safe-area-bottom">
+<button class="w-full bg-primary hover:bg-accent-teal text-white font-bold py-4 rounded-xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] neo-shadow">
+<span class="material-symbols-outlined">update</span>
+<span class="uppercase tracking-widest text-sm">Update Points</span>
+</button>
+<p class="text-[10px] text-center text-slate-500 mt-4 uppercase tracking-[0.2em] font-medium">
+            System ID: 208-RECALC-PRIME
+        </p>
+</footer>
+</body></html>

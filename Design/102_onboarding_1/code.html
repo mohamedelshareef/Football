@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "accent-gold": "#FFD700",
+                        "deep-surface": "#162b2c"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 194, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 194, 204, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(22, 43, 44, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 194, 204, 0.1);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden cyber-grid">
+<!-- Top App Bar / Skip -->
+<div class="flex items-center p-6 justify-end z-10">
+<button class="text-[#9ababc] hover:text-primary text-sm font-bold uppercase tracking-widest transition-colors">
+                Skip
+            </button>
+</div>
+<!-- Main Content Container (Bento Style) -->
+<div class="flex-1 flex flex-col px-6 pb-12">
+<!-- Hero Illustration Container -->
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden glass-card group">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 bg-center bg-cover" data-alt="Cinematic group of friends cheering at a stadium" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZOJS-T38y1oqsqE5yMO7pAcNCaBQWjB14xSlM24NXdSpcfQ0i1Ngz8kASLpn_m6j_yg_eqkMpx3kEsK3wBwBCNrBuUCjg22HxgNLyfqn5SDhRPn2-XssZ1Eu_Ctvy8UAYjHU_ItqU8rVT-j2zgiqEONpdcXa0jBzgmvczD0mIQuGiZwa1668DUIANii8HV7lPjrWhALn_oI0GuaXZoYnFRIA0HMeGpxInVbPjYeM1X9u7MiFEj9uQueT3Hj7WFz1kYmoMKRamuIc");'>
+</div>
+<!-- Cyber Overlays -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent"></div>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+<!-- VIP Badge (Gold Accent) -->
+<div class="absolute top-4 right-4 bg-black/40 backdrop-blur-md border border-accent-gold/50 rounded-full px-3 py-1 flex items-center gap-2">
+<span class="text-accent-gold text-[10px] font-bold uppercase tracking-[0.2em]">Premium</span>
+<span class="material-symbols-outlined text-accent-gold !text-sm">workspace_premium</span>
+</div>
+<!-- Subtle Grid on top of image -->
+<div class="absolute inset-0 opacity-20 cyber-grid"></div>
+</div>
+<!-- Typography Block -->
+<div class="mt-10 flex flex-col items-center text-center">
+<h1 class="text-white tracking-[0.02em] text-[36px] font-bold leading-[1.1] mb-4">
+                    Gather Your <span class="text-primary italic">Team</span>
+</h1>
+<p class="font-body text-[#9ababc] text-lg font-normal leading-relaxed max-w-[280px]">
+                    Create private leagues, invite your friends, and dominate the World Cup 2026 predictions together.
+                </p>
+</div>
+<!-- Footer Section -->
+<div class="mt-auto pt-8 flex flex-col items-center gap-8">
+<!-- Page Indicators -->
+<div class="flex flex-row items-center justify-center gap-3">
+<div class="h-1.5 w-8 rounded-full bg-primary glow-button transition-all"></div>
+<div class="h-1.5 w-2 rounded-full bg-white/20 transition-all"></div>
+<div class="h-1.5 w-2 rounded-full bg-white/20 transition-all"></div>
+</div>
+<!-- Action Bar -->
+<div class="w-full flex items-center justify-between gap-4">
+<div class="flex-1">
+<!-- Left Spacer or additional content if needed -->
+</div>
+<button class="flex items-center justify-center bg-primary text-background-dark font-bold text-lg rounded-xl h-14 px-10 glow-button active:scale-95 transition-all">
+                        Next
+                        <span class="material-symbols-outlined ml-2">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Safe Area Spacer for iOS -->
+<div class="h-8 bg-transparent"></div>
+</div>
+</body></html>

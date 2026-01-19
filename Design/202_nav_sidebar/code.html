@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>202 Nav Sidebar - Sports Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f6f7f9",
+                        "background-dark": "#090d16",
+                        "surface-dark": "#131b2b",
+                        "border-dark": "#1d2a45",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .sidebar-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(0, 204, 197, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1d2a45;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden">
+<div class="relative flex h-screen w-full overflow-hidden">
+<!-- Navigation Drawer (Sidebar) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white/90 dark:bg-surface-dark/95 border-r border-slate-200 dark:border-border-dark sidebar-blur">
+<!-- Brand Section -->
+<div class="flex h-20 items-center justify-between px-6">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
+<span class="material-symbols-outlined font-bold">query_stats</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase italic">Nexus<span class="text-primary">.</span></span>
+</div>
+<button class="flex size-8 items-center justify-center rounded-full bg-slate-100 dark:bg-border-dark text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">first_page</span>
+</button>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 overflow-y-auto px-4 py-4 custom-scrollbar">
+<div class="mb-4">
+<p class="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-4">Core Management</p>
+<ul class="flex flex-col gap-1.5">
+<li>
+<a class="flex h-12 items-center gap-4 rounded-xl px-4 bg-primary text-white active-glow transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-sm font-semibold tracking-wide">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex h-12 items-center gap-4 rounded-xl px-4 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark/50 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-semibold tracking-wide">Analytics</span>
+<span class="ml-auto material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex h-12 items-center gap-4 rounded-xl px-4 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark/50 transition-all" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-sm font-semibold tracking-wide">Tournaments</span>
+<div class="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 text-[10px] font-bold text-primary leading-none">3</div>
+</a>
+</li>
+<li>
+<a class="flex h-12 items-center gap-4 rounded-xl px-4 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark/50 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-semibold tracking-wide">User Management</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-8">
+<p class="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-4">System</p>
+<ul class="flex flex-col gap-1.5">
+<li>
+<a class="flex h-12 items-center gap-4 rounded-xl px-4 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark/50 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-semibold tracking-wide">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex h-12 items-center gap-4 rounded-xl px-4 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark/50 transition-all" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="text-sm font-semibold tracking-wide">Log Logs</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Bottom Profile Section -->
+<div class="border-t border-slate-200 dark:border-border-dark p-4 bg-slate-50/50 dark:bg-black/20">
+<div class="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-slate-200 dark:hover:bg-border-dark cursor-pointer">
+<div class="relative">
+<img alt="Admin" class="size-10 rounded-xl object-cover" data-alt="Professional portrait of a male sports analyst" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCojbtoWtCURLiiz4YiTPiOQfWFjmC-DKegBu84n27R9Kzed4xnsUPqhD6J0aHllYWbEDqK8-GHx2pezGv8HSpx6pNwuiVb7zTbotEB27MUt0YUFBwqqHLyfkDo4eVZLbjmFcXr0G3ifVrY2LiQ2MiQk4ABZQmw-UDoeL7Dc92BT7-BFHBoYwCjbY32VhJeM9t-uuzmRsEDzV9w-UHdeX-pqb_vEDGhgZ7QnexAVyA38OqKieUOu3quLirO4XLnG-JVOzx-xJosDiI"/>
+<div class="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-white dark:border-surface-dark bg-primary"></div>
+</div>
+<div class="flex flex-1 flex-col overflow-hidden">
+<span class="truncate text-sm font-bold text-slate-900 dark:text-white">Alex Morgan</span>
+<span class="truncate text-[11px] text-slate-500 dark:text-slate-400">Head of Operations</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-0 md:ml-72 flex-1 flex flex-col h-full bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<header class="flex h-20 items-center justify-between px-6 border-b border-slate-200 dark:border-border-dark bg-white/50 dark:bg-background-dark/50 sidebar-blur">
+<div class="flex items-center gap-4">
+<button class="md:hidden flex size-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-surface-dark">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">menu</span>
+</button>
+<h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Admin Dashboard</h2>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center bg-slate-100 dark:bg-surface-dark rounded-xl px-3 py-1.5 border border-slate-200 dark:border-border-dark">
+<span class="material-symbols-outlined text-primary text-sm mr-2" style="font-variation-settings: 'FILL' 1">fiber_manual_record</span>
+<span class="text-xs font-bold text-slate-600 dark:text-slate-400">SYSTEM LIVE</span>
+</div>
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark relative">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 rounded-full bg-primary border border-white dark:border-surface-dark"></span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+<!-- Quick Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="flex flex-col gap-2 rounded-2xl bg-white dark:bg-surface-dark p-6 border border-slate-200 dark:border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Predictions</span>
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+</div>
+<p class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">1.2M</p>
+<p class="text-[11px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">north</span> +12.5% vs last month
+                        </p>
+</div>
+<div class="flex flex-col gap-2 rounded-2xl bg-white dark:bg-surface-dark p-6 border border-slate-200 dark:border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Users</span>
+<div class="p-2 rounded-lg bg-orange-500/10 text-orange-500">
+<span class="material-symbols-outlined text-sm">group</span>
+</div>
+</div>
+<p class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">45.8K</p>
+<p class="text-[11px] font-bold text-orange-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">north</span> +5.2% vs last month
+                        </p>
+</div>
+<div class="flex flex-col gap-2 rounded-2xl bg-white dark:bg-surface-dark p-6 border border-slate-200 dark:border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Accuracy Rate</span>
+<div class="p-2 rounded-lg bg-purple-500/10 text-purple-500">
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<p class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">72.4%</p>
+<p class="text-[11px] font-bold text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">remove</span> Stable performance
+                        </p>
+</div>
+<div class="flex flex-col gap-2 rounded-2xl bg-white dark:bg-surface-dark p-6 border border-slate-200 dark:border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Revenue (EST)</span>
+<div class="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+<span class="material-symbols-outlined text-sm">payments</span>
+</div>
+</div>
+<p class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">$84.2K</p>
+<p class="text-[11px] font-bold text-blue-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">north</span> +18.4% growth
+                        </p>
+</div>
+</div>
+<!-- Section: Platform Health -->
+<div class="mb-6">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4 px-1">Infrastructure Health</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 bg-white dark:bg-surface-dark px-5 min-h-[80px] py-4 justify-between rounded-2xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center rounded-xl bg-primary/10 shrink-0 size-12 border border-primary/20">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Primary Node cluster</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium mt-1">AWS us-east-1 • 99.9% uptime</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-3">
+<span class="text-xs font-bold text-primary uppercase">Operational</span>
+<div class="flex size-6 items-center justify-center">
+<div class="size-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(0,204,197,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-surface-dark px-5 min-h-[80px] py-4 justify-between rounded-2xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-4">
+<div class="text-amber-500 flex items-center justify-center rounded-xl bg-amber-500/10 shrink-0 size-12 border border-amber-500/20">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">External Sports API</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium mt-1">Latency spike detected • 140ms</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-3">
+<span class="text-xs font-bold text-amber-500 uppercase">Warning</span>
+<div class="flex size-6 items-center justify-center">
+<div class="size-2.5 rounded-full bg-amber-500"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Tournaments List -->
+<div class="rounded-3xl bg-white dark:bg-surface-dark p-2 border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark/50">
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Active Tournaments</h3>
+<button class="text-xs font-bold text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-4 p-4 hover:bg-slate-50 dark:hover:bg-border-dark/30 rounded-2xl transition-colors cursor-pointer">
+<img alt="European Cup" class="size-12 rounded-xl object-cover" data-alt="Close up of a football on a grass field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlYWrW1e6lLPcfVkqsel2EEPOvBXKiBGniqdg222cdAEaZAQyEtMUkFzvsvxx6XzB6OmGVOivJ3kiNIXF7i5ETyhXXp3VTitp5hp00qTM_7CSRQlAiXXYEIFRhexIQSLCY2jyq7lRe-3XYZQP5yqfsUBk5QEcH0TKJyjv4CuTasuNYVPPCc4p6WYggfMgzNoak2WNvLeAUQZN-bdzXvR5zwH_qXg8PMHAqsGfgzxr_VylO_LRY4QB-Pq7BScC89LOZxDxmztQmibM"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">European Champions Series</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">12,400 Participants • $50K Prize Pool</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">LIVE NOW</span>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 hover:bg-slate-50 dark:hover:bg-border-dark/30 rounded-2xl transition-colors cursor-pointer">
+<img alt="NBA Finals" class="size-12 rounded-xl object-cover" data-alt="Basketball hoop against a bright blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6ntCt8O-teym3sYYdcmvzbbIKKz6jpmPLODbuW0dCyKPEkg8pPcOkJUJp9l6rSDizlVOnexGvRdttK8aYBTDqPqNMbDpiVmXXE34qifHHmT2go4kbPGeE2psdAB2h_xEgaEeawAOG0tC0YsyXlM81L8HEAVePy_dQTcg8L4comWfm2C2LpQJANVs3-5DI_Q-nq7Cev6eL2RSEG7hIIUBsChRWS_568ZUVw1JiZKce0j68tCF-pR9Jgw4pJvS4_j6hJhDh9uIM77Q"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">Masters Pro Basketball League</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">8,120 Participants • $25K Prize Pool</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">LIVE NOW</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Overlay for Mobile (Hidden by default) -->
+<div class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm hidden"></div>
+</div>
+</body></html>

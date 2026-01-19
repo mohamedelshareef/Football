@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>218 Audit Logs - Premium Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f0f2f4",
+                        "background-dark": "#1b202c",
+                        "card-dark": "#242a38",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glow-teal {
+            box-shadow: 0 0 15px rgba(0, 204, 197, 0.3);
+        }
+        .action-accent {
+            width: 3px;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            border-radius: 4px 0 0 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-slate-200 dark:bg-slate-800">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">arrow_back</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">218 Audit Logs</h2>
+</div>
+<button class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary border border-primary/20 transition-all hover:bg-primary/20">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</header>
+<main class="max-w-xl mx-auto pb-24">
+<!-- Search Section -->
+<div class="px-4 py-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base" placeholder="Search by admin or action..." type="text"/>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="px-4 mb-4 flex gap-3 overflow-x-auto no-scrollbar">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-background-dark rounded-full text-sm font-semibold whitespace-nowrap glow-teal">
+<span>Today</span>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-full text-sm font-medium whitespace-nowrap">
+<span>All Actions</span>
+<span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-full text-sm font-medium whitespace-nowrap">
+<span>Admin Level</span>
+<span class="material-symbols-outlined text-sm">shield_person</span>
+</button>
+</div>
+<!-- Status Summary -->
+<div class="px-4 mb-6">
+<div class="flex items-center justify-between text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold mb-3">
+<span>Recent Records (218)</span>
+<span class="flex items-center gap-1"><span class="size-1.5 rounded-full bg-primary animate-pulse"></span> Live Sync</span>
+</div>
+</div>
+<!-- Audit Log Cards -->
+<div class="px-4 space-y-3">
+<!-- Log Item 1: Critical -->
+<div class="relative overflow-hidden bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="action-accent bg-red-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-red-500/10 text-red-500">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">BET_VOIDED</h3>
+<p class="text-xs text-slate-500 font-mono">admin_k_lee</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">13:45:02</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-end">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">lan</span>
+<span>172.16.254.1</span>
+<span class="material-symbols-outlined text-[10px] text-primary">verified_user</span>
+</div>
+<p class="text-xs text-slate-400">Action: Forced void on slip #A82-990</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+<!-- Log Item 2: Update -->
+<div class="relative overflow-hidden bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="action-accent bg-primary"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">person_edit</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">USER_UPDATE</h3>
+<p class="text-xs text-slate-500 font-mono">admin_j_smith</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">14:02:11</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-end">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">lan</span>
+<span>192.168.1.105</span>
+</div>
+<p class="text-xs text-slate-400">Action: Modified withdrawal limits</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+<!-- Log Item 3: Config -->
+<div class="relative overflow-hidden bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="action-accent bg-amber-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-amber-500/10 text-amber-500">
+<span class="material-symbols-outlined">settings_suggest</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">CONFIG_CHANGE</h3>
+<p class="text-xs text-slate-500 font-mono">system_root</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">12:15:30</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-end">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">lan</span>
+<span>10.0.0.45</span>
+</div>
+<p class="text-xs text-slate-400">Action: Updated odds multiplier API</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+<!-- Log Item 4: Login -->
+<div class="relative overflow-hidden bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="action-accent bg-slate-400"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">
+<span class="material-symbols-outlined">login</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">LOGIN_SUCCESS</h3>
+<p class="text-xs text-slate-500 font-mono">analyst_m_chen</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">09:41:00</span>
+</div>
+<div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-end">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">lan</span>
+<span>82.44.12.190</span>
+</div>
+<p class="text-xs text-slate-400">Action: Dashboard access granted</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+<!-- More items indicator -->
+<div class="py-6 text-center">
+<p class="text-sm text-slate-500 mb-4">Showing 4 of 218 logs</p>
+<button class="px-6 py-2 border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    Load More Records
+                </button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button: Download CSV -->
+<div class="fixed bottom-6 right-6 z-40">
+<button class="flex items-center gap-3 bg-primary text-background-dark px-5 py-4 rounded-2xl font-bold shadow-2xl glow-teal hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined font-bold">file_download</span>
+<span>Download CSV</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-6 pt-2">
+<div class="max-w-xl mx-auto flex justify-around items-center">
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">security</span>
+<span class="text-[10px] font-bold underline underline-offset-4">Audit</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="text-[10px] font-medium">Bets</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Users</span>
+</div>
+</div>
+</nav>
+</body></html>

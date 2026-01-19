@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>113 Tourn Select - Tournament Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "card-bg": "#1b2728",
+                        "accent-gold": "#FFD700"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glossy-overlay {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.02) 100%);
+        }
+        .ambient-glow {
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto overflow-x-hidden border-x border-white/5 bg-background-light dark:bg-background-dark">
+<!-- Premium TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 justify-between border-b border-white/5">
+<div class="flex items-center gap-3">
+<div class="size-10 shrink-0 overflow-hidden rounded-full border border-primary/20 bg-primary/10 flex items-center justify-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover size-full" data-alt="Close up portrait of a professional athlete avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByFwbwRveYzUfMrGEd1RCGO3ygJMe4N-X_ywVinl9Vj7nIpGgRpqcR0s97-ki3SyCp6z994crtceDtul-6a3S8h-rpWlSBUMUNAUNzqrUhFQTFzLVeBw4BsGDubh4ELlbM3apXIIs18gUZ3H4niGw3KbeJHrOR4xm5qar5W5Iz9cL3zqIl0rSFxOMNbcTWGXhd8i06VVCAqKAT6_VcbHZYV8PNb1Bqa6i8_wAlKYckF4WHlAxPdEdDMX72F5JD5YnR7Tifmtd_2lU");'></div>
+</div>
+<div>
+<h2 class="text-white text-base font-bold leading-tight tracking-tight">113 Select</h2>
+<p class="text-primary text-[10px] font-bold uppercase tracking-[0.1em]">Pro Series</p>
+</div>
+</div>
+<button class="flex size-10 items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white text-[22px]">logout</span>
+</button>
+</header>
+<main class="flex-1 px-6 pb-24">
+<!-- Greeting Section -->
+<section class="py-8">
+<h1 class="text-white tracking-tight text-3xl font-extrabold leading-tight">
+                    Welcome back,<br/><span class="text-primary">Champion</span>
+</h1>
+<p class="text-white/60 text-sm font-medium leading-normal mt-2 font-body">
+                    Select a global arena to start your predictions.
+                </p>
+</section>
+<!-- Featured Tournament Card (Large Bento) -->
+<section class="mb-6">
+<div class="group relative flex flex-col items-stretch justify-start rounded-xl overflow-hidden ambient-glow bg-card-bg border border-white/10 transition-transform active:scale-[0.98]">
+<div class="absolute inset-0 glossy-overlay pointer-events-none"></div>
+<div class="relative w-full aspect-[16/10] bg-center bg-no-repeat bg-cover" data-alt="High energy football stadium with dramatic lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAH17QZPM7I3zCGPt422Nem7WfysBJs3bXRhsVm_Yom__D5hQ211yZbf8RkpYSbOfgCACcpFmSPpzKTgAF1J98V3_iucMaMqQqrVOzjTD4-uNvhVSo9KNZwsGPTJa3m-c6jGLTlTobsYWWKPH33y07LvcFD5q-K4XfdcwOt-TGhVseNAl4-P-JlqRZHsXAnYhdshyaY-LgjbDPpaaAu11RW-urNd8h3yM9_9tTLOhEhQIvWuJDK-IwvIc04Ad9JctuCPj-KmfWrlZg");'>
+<div class="absolute inset-0 bg-gradient-to-t from-card-bg via-card-bg/20 to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="bg-accent-gold text-black text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Featured</span>
+</div>
+</div>
+<div class="relative flex flex-col gap-4 p-5 -mt-8">
+<div>
+<p class="text-primary text-[11px] font-bold uppercase tracking-widest mb-1">Global Stage</p>
+<h3 class="text-white text-2xl font-bold leading-tight tracking-tight">FIFA World Cup 2026</h3>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="flex size-2 rounded-full bg-primary animate-pulse"></span>
+<p class="text-white/80 text-xs font-semibold font-body uppercase tracking-tighter">Registration Open</p>
+</div>
+<p class="text-white/40 text-xs font-medium font-body leading-tight">Predict the champions of the world. Huge prize pool.</p>
+</div>
+<button class="shrink-0 flex items-center justify-center rounded-lg h-11 px-6 bg-primary text-background-dark text-sm font-bold shadow-[0_0_15px_rgba(0,194,204,0.3)]">
+                                Enter
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Bento Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- UCL Card -->
+<div class="group relative rounded-xl overflow-hidden bg-card-bg border border-white/10 p-4 transition-transform active:scale-[0.98]">
+<div class="absolute inset-0 glossy-overlay pointer-events-none"></div>
+<div class="w-full h-24 rounded-lg bg-center bg-cover mb-4" data-alt="Close up of a football with stars pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEIuAs6f8LlEZFCAA3F3iH7ngPi6oVV12y7YFzunJPL-iuRPm6mTUoIKcgk_OqKCHPOh2xaV3qi-WAsZUtWuk8s2G4YGziX8_wntAATuAMGoJZ57g_C4omEi-36pbyVA0O_Hb3VonSg2bkwXU6ocTsjciIQoXA_Xvzaz8KnO-2WtPRgnwea3sYSSuJopH72dwMK9QSsC7CouP132adr_Wt3ZiwdDsbOIa_6jxvve4U8UgKojDsXi_EgdqdkkVZtExrzACbKoUe8PQ");'></div>
+<span class="text-white/40 text-[10px] font-bold uppercase tracking-widest">Europe</span>
+<h4 class="text-white text-base font-bold mt-1">UEFA CL</h4>
+<div class="flex items-center justify-between mt-4">
+<span class="text-primary/80 text-[10px] font-bold uppercase">Round of 16</span>
+<span class="material-symbols-outlined text-primary text-lg">chevron_right</span>
+</div>
+</div>
+<!-- NBA Card -->
+<div class="group relative rounded-xl overflow-hidden bg-card-bg border border-white/10 p-4 transition-transform active:scale-[0.98]">
+<div class="absolute inset-0 glossy-overlay pointer-events-none"></div>
+<div class="w-full h-24 rounded-lg bg-center bg-cover mb-4" data-alt="Basketball hoop at night with neon lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9bir_0WbWqX7tbyEMczkdOi6bC9MCGXAqDrwCggptGovZDC4fXiShvAxEcJ8TEZi12XEFC3qdEr2gWBJcTVSmAq8zgS3Ih-GbhCYWGu0Yd9JBCiQaqvVlXNTbrwouBEoCUBDry6XpWn9kDamhnBaBqdXW-OALfSO08X6BnrTPWJoljPGL5zzcCfAC7o0KpERRQUOfht_PwqPgB9bkJaf9XF0oBD6InSLRMeZBOD94QF9L0UDrKN6EhYJeZua8wEhloReYKpD0CqQ");'></div>
+<span class="text-white/40 text-[10px] font-bold uppercase tracking-widest">America</span>
+<h4 class="text-white text-base font-bold mt-1">NBA Finals</h4>
+<div class="flex items-center justify-between mt-4">
+<span class="text-white/30 text-[10px] font-bold uppercase">Upcoming</span>
+<span class="material-symbols-outlined text-white/20 text-lg">lock</span>
+</div>
+</div>
+</div>
+<!-- Stats Snippet Section -->
+<section class="mt-8 p-4 rounded-xl bg-primary/5 border border-primary/10">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-white text-sm font-bold">Your Season Stats</h3>
+<span class="text-primary text-[10px] font-bold uppercase">View Profile</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="text-center">
+<p class="text-white/40 text-[9px] uppercase font-bold">Accuracy</p>
+<p class="text-white text-lg font-bold">84%</p>
+</div>
+<div class="text-center border-x border-white/5">
+<p class="text-white/40 text-[9px] uppercase font-bold">Rank</p>
+<p class="text-white text-lg font-bold">#1,104</p>
+</div>
+<div class="text-center">
+<p class="text-white/40 text-[9px] uppercase font-bold">Wins</p>
+<p class="text-white text-lg font-bold">12</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Premium Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-white/5 px-8 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Ranks</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Wallet</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Setup</span>
+</button>
+</nav>
+<!-- Home Indicator Safe Area -->
+<div class="h-8 bg-background-light dark:bg-background-dark"></div>
+</div>
+</body></html>

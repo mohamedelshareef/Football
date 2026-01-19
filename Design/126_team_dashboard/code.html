@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>126 Team Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#f6f5f4",
+                        "background-dark": "#21232b",
+                        "card-dark": "#2e3038",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .brushed-metal {
+            background: linear-gradient(135deg, #2e3038 0%, #3a3d47 50%, #2e3038 100%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+        .gold-glow {
+            text-shadow: 0 0 12px rgba(212, 175, 53, 0.4);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative mx-auto min-h-screen max-w-md flex flex-col overflow-x-hidden pb-24">
+<!-- Header Section -->
+<header class="flex items-center justify-between px-6 pt-8 pb-4">
+<div class="flex flex-col">
+<span class="text-[10px] tracking-[0.3em] text-primary font-bold uppercase">Squad Hub</span>
+<h1 class="text-2xl font-extrabold tracking-tight text-white uppercase">ELITE STRIKERS</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 bg-white/5">
+<span class="material-symbols-outlined text-white text-[20px]">settings</span>
+</button>
+</header>
+<!-- Stats Overview -->
+<div class="flex px-6 gap-8 py-2">
+<div>
+<p class="text-[10px] text-white/40 uppercase tracking-wider font-medium">Global Rank</p>
+<p class="text-lg font-bold text-white">#12 <span class="text-[10px] text-green-500 ml-1">▲ 2</span></p>
+</div>
+<div class="w-px h-8 bg-white/10 self-center"></div>
+<div>
+<p class="text-[10px] text-white/40 uppercase tracking-wider font-medium">Team Points</p>
+<p class="text-lg font-bold text-white">14,280</p>
+</div>
+</div>
+<!-- Member Carousel -->
+<section class="mt-6">
+<div class="flex items-center justify-between px-6 mb-3">
+<h3 class="text-xs font-bold tracking-widest text-white/60 uppercase">Active Roster (8)</h3>
+<span class="material-symbols-outlined text-primary text-sm">group_add</span>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-4 px-6 py-2">
+<!-- Member 1 (Captain) -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="relative">
+<div class="size-14 rounded-full border-2 border-primary p-0.5">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="User avatar with captain gold border" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCKokqZ28pAKpdDaPIBRD8XQqHPqqBA7mB6zhduu5UuypURT6OIi9P3lVZBHmhZjOHPNKaJe2Ex8mAoW4qDWHU_TTj_DDM-7Fjg3nH49XTQ_QZR5BDyEo4Dd8YcVTgBE8KerGGdMceqIgDDQ82KjRheKf2UG7sGPOu_x6FxKpjjT8ONuynGtzdNmcbRAxBZmiUjUA3_fReReeO8HS4mdPirj_cWJ-RGWAkyPvkklNS0SK0_A6YYGZkeLCADAalOVfh_WcMqntemLjc')"></div>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-background-dark text-[8px] font-black px-1 rounded shadow-lg uppercase tracking-tighter italic">CAP</div>
+</div>
+<span class="text-[10px] font-medium text-white/80">Marcus</span>
+</div>
+<!-- Member 2 -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="size-14 rounded-full border border-white/10 p-0.5">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Team member avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDpr6tHKgC4RAhDz0Cr99c9NeWGVvQBqcs5bYck-6zolxcJ7-2_1pE5XM7ikwi6u9q0yp9y5bAz-3W_NejtBv3WloF_CdkuS_ZYyX8OAHOVM0JYoniSnY8-prPAUa7sVz1OhUBhRNxlOk02DGjLNkuD2ckJfEbw3HhlJno6v72qxhNzWRZHYC238ijaq1jR7Q_VcCwc6RKuAI8g40YCrOv5lHljk--DUjHcAvEXhHP06uyeM-cRu1vtJVcLAtN26TKayg0geTynMro')"></div>
+</div>
+<span class="text-[10px] font-medium text-white/50">Sarah.K</span>
+</div>
+<!-- Member 3 -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="size-14 rounded-full border border-white/10 p-0.5">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Team member avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuEGSvsB3eGTFDygu-stFy8C7rc0DmxvoPCT5A-immJyyLfr4zemLMFg5FRWOj2e-Juptp6a3CWN7ueLtkucz3H56xnQD_Bhez2qfvzCgD8eyE6mrbBYiEY3sOu-ZYJoz48u8gTJyjCxcKc1EjckAqBgtZX7GOw7eoyz6Yb9yaIs31B8FMcFNbLSTCHKMyQbvQbOKyClhbQ848nbjXhCvdW3essbc-TMBJ5iGy6FuBAB_9w1W6BVFPeyfFZoNM_aodXsY1hZmU8S8')"></div>
+</div>
+<span class="text-[10px] font-medium text-white/50">V_Gomez</span>
+</div>
+<!-- Member 4 -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="size-14 rounded-full border border-white/10 p-0.5">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Team member avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcy7R_YdR-WoqZUewioFgj1Klqe3DuIBTuPzPDz75PRuWuSm7od6n89PxNgpb3I93nVUszMrBjjVXHm6uZXpo1s4j0teNzRj8S6wjdcSA2D47zHp0F90N9F2FYYKLhZVYRUzAn-3ojgzqQir6l_0hm9ujhrahlutn_cqNOVTFdVNRR4fHeJJghsnjlF6o64g2sNuiHDmyU6NBOHbo0zuX8S1XQKfCxYiq735nkPHlZyUX_EQiCFOOXD6g10V39tU1uJn17clRjfL8')"></div>
+</div>
+<span class="text-[10px] font-medium text-white/50">J_Chen</span>
+</div>
+<!-- Member 5 -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="size-14 rounded-full border border-white/10 p-0.5">
+<div class="w-full h-full rounded-full bg-center bg-cover" data-alt="Team member avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjDc6rTnI1Aj84vvvq0crEWZeeA8DiP215M4iUbhNh3k0e3dtmuqHYWcoq7uLf3SO4PMYJ9ulARIBcMI6dy6ktpNrgzH1G0MNDQfu53KKU5pES9a8ar6W5EegvEoN8orFMx8rUSf_GI0hhHCLmZD05tRtAzjjf2AoN00z9jtKA5xn3T9i7Pc-i_Xc7ANP7XDB0wGMvMQ3yx-47YOZ8EbFnsWxskpGcMMfBsQVyjENDy-QaLMqhC7RqQzkbf0G7CDx-Tw-pEkrR494')"></div>
+</div>
+<span class="text-[10px] font-medium text-white/50">Alex77</span>
+</div>
+</div>
+</section>
+<!-- Next Match Hero Card -->
+<section class="px-6 mt-8">
+<div class="brushed-metal rounded-xl overflow-hidden relative border border-white/5">
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase mb-1">Upcoming Battle</p>
+<h2 class="text-xl font-bold italic tracking-tighter">VS. TEAM ALPHA</h2>
+</div>
+<div class="bg-primary/10 border border-primary/20 px-2 py-1 rounded">
+<span class="text-[10px] font-bold text-primary">GROUP STAGE</span>
+</div>
+</div>
+<!-- Countdown Timer -->
+<div class="flex gap-4 mb-6">
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full h-16 flex items-center justify-center rounded-lg bg-background-dark/80 border border-white/5 shadow-2xl">
+<p class="text-2xl font-black text-primary gold-glow">02</p>
+</div>
+<p class="text-[9px] font-bold text-white/40 uppercase mt-2 tracking-widest">Days</p>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full h-16 flex items-center justify-center rounded-lg bg-background-dark/80 border border-white/5 shadow-2xl">
+<p class="text-2xl font-black text-primary gold-glow">14</p>
+</div>
+<p class="text-[9px] font-bold text-white/40 uppercase mt-2 tracking-widest">Hours</p>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full h-16 flex items-center justify-center rounded-lg bg-background-dark/80 border border-white/5 shadow-2xl">
+<p class="text-2xl font-black text-primary gold-glow">35</p>
+</div>
+<p class="text-[9px] font-bold text-white/40 uppercase mt-2 tracking-widest">Mins</p>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-black py-4 rounded-lg uppercase tracking-widest text-xs shadow-lg shadow-primary/20 transition-all">
+                        Edit Prediction
+                    </button>
+</div>
+<!-- Background Image Decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 -mr-8 -mt-8 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">sports_soccer</span>
+</div>
+</div>
+</section>
+<!-- Quick Chat Snippet -->
+<section class="px-6 mt-8">
+<div class="bg-card-dark rounded-xl p-4 border border-white/5 flex items-center gap-4">
+<div class="size-10 rounded-full bg-center bg-cover flex-shrink-0 border border-primary/30" data-alt="Recent chatter avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALQhP-nYv2U4ahMNfA37iXsVdoLBCHRryc3p-B7FEpvmq0CTpq3ikFh5Asrfhd-Wsd9BaBTkQOUw_fE0Djpz6F27z86nCxZRLX1a7xkWMdvVlObNzCXA729AkDSA1wuX8_Za4365bx9YDv5t8J2Fg3G37-R4C4I1Km_3JoAQuTqrUH2fiorWop0SvWHhXskSryNW632A-TIlk4UDUW2tfg0JiToO8tgsjiZJUMyrkxzFGLN3mB2F9edfpgDHqTFBgOqRWUkRfYLL8')"></div>
+<div class="flex-1 overflow-hidden">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-xs font-bold text-primary">Marcus <span class="text-[9px] font-normal text-white/30 ml-1">2m ago</span></p>
+</div>
+<p class="text-sm text-white/70 truncate leading-tight">"Let's lock in the Brazil picks before the deadline!"</p>
+</div>
+<div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-white/10 cursor-pointer">
+<span class="material-symbols-outlined text-white/40">arrow_forward_ios</span>
+</div>
+</div>
+</section>
+<!-- Secondary Stats Grid -->
+<section class="px-6 mt-8 grid grid-cols-2 gap-4">
+<div class="bg-card-dark/40 border border-white/5 p-4 rounded-xl">
+<span class="material-symbols-outlined text-primary text-xl mb-2">military_tech</span>
+<p class="text-[10px] font-bold text-white/40 uppercase">Win Rate</p>
+<p class="text-lg font-bold">68.4%</p>
+</div>
+<div class="bg-card-dark/40 border border-white/5 p-4 rounded-xl">
+<span class="material-symbols-outlined text-primary text-xl mb-2">history</span>
+<p class="text-[10px] font-bold text-white/40 uppercase">Streak</p>
+<p class="text-lg font-bold">4 Matches</p>
+</div>
+</section>
+<!-- Bottom Tab Bar (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 mx-auto max-w-md bg-background-dark/95 backdrop-blur-xl border-t border-white/10 px-6 pt-3 pb-8 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Team</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Predict</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-background-dark rounded-full shadow-xl shadow-primary/30 flex items-center justify-center border-4 border-background-dark">
+<span class="material-symbols-outlined font-bold text-3xl">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Standings</span>
+</button>
+</nav>
+<!-- Floating Management Action -->
+<div class="fixed bottom-32 right-6">
+<button class="size-12 rounded-full border border-primary/50 bg-background-dark/80 backdrop-blur-md flex items-center justify-center text-primary shadow-2xl">
+<span class="material-symbols-outlined text-[24px]">manage_accounts</span>
+</button>
+</div>
+</div>
+</body></html>

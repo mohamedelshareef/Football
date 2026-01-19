@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>212 Prize Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38e07b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Public Sans", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col max-w-md mx-auto border-x border-slate-200 dark:border-white/5">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</div>
+<div class="flex flex-col items-center">
+<h2 class="text-lg font-bold leading-tight tracking-tight">Prize Manager</h2>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Screen 212</span>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Tournament Context Subheader -->
+<div class="px-4 py-2 border-b border-slate-200 dark:border-white/5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">World Cup Qualifiers 2024</p>
+</div>
+</div>
+</div>
+<!-- Stats Overview (Horizontal Scroll) -->
+<div class="flex gap-3 p-4 overflow-x-auto custom-scrollbar">
+<div class="flex min-w-[130px] flex-col gap-1 rounded-2xl p-4 bg-primary/10 border border-primary/20">
+<p class="text-primary text-xs font-bold uppercase tracking-wider">Pending</p>
+<div class="flex items-baseline gap-1">
+<p class="text-2xl font-bold leading-tight">12</p>
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+</div>
+</div>
+<div class="flex min-w-[130px] flex-col gap-1 rounded-2xl p-4 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Processed</p>
+<div class="flex items-baseline gap-1">
+<p class="text-2xl font-bold leading-tight text-slate-800 dark:text-white">145</p>
+<span class="material-symbols-outlined text-slate-400 text-sm">check_circle</span>
+</div>
+</div>
+<div class="flex min-w-[130px] flex-col gap-1 rounded-2xl p-4 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Total Value</p>
+<div class="flex items-baseline gap-1">
+<p class="text-2xl font-bold leading-tight text-slate-800 dark:text-white">$12.4k</p>
+<span class="material-symbols-outlined text-slate-400 text-sm">payments</span>
+</div>
+</div>
+</div>
+<!-- SearchBar & Filters -->
+<div class="px-4 py-2 flex gap-2">
+<label class="flex flex-1 h-12">
+<div class="flex w-full items-stretch rounded-2xl h-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+<div class="text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 bg-transparent border-none focus:ring-0 text-base font-normal placeholder:text-slate-400" placeholder="Search winners..." value=""/>
+</div>
+</label>
+<button class="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 px-4 py-2 overflow-x-auto custom-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 text-black font-semibold text-sm">
+                All Winners
+            </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-4 text-sm font-medium">
+                Pending
+            </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-4 text-sm font-medium">
+                Processed
+            </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-4 text-sm font-medium">
+                Shipped
+            </button>
+</div>
+<!-- SectionHeader -->
+<div class="flex items-center justify-between px-4 pb-2 pt-6">
+<h3 class="text-lg font-bold leading-tight tracking-tight">Tournament Winners</h3>
+<span class="text-xs font-bold text-slate-400 uppercase">Rank 1-50</span>
+</div>
+<!-- Data List -->
+<div class="flex flex-col gap-3 p-4 pb-32">
+<!-- Row 1 (Pending) -->
+<div class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-yellow-500/20 text-yellow-500 font-bold text-lg">
+                            1
+                        </div>
+<div class="flex flex-col">
+<span class="font-bold">@alex_pro</span>
+<span class="text-xs text-slate-500">Alex Johnson</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-yellow-500/10 px-3 py-1 rounded-full">
+<div class="status-dot bg-yellow-500"></div>
+<span class="text-[10px] font-bold text-yellow-500 uppercase">Pending</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-white/5">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-slate-400 font-bold">Reward</span>
+<span class="font-medium">$1,500 Cash + NFT</span>
+</div>
+<button class="bg-primary text-black px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+                        Mark as Sent
+                    </button>
+</div>
+</div>
+<!-- Row 2 (Shipped) -->
+<div class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-400/20 text-slate-400 font-bold text-lg">
+                            2
+                        </div>
+<div class="flex flex-col">
+<span class="font-bold">@sarah_win</span>
+<span class="text-xs text-slate-500">Sarah Miller</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-blue-500/10 px-3 py-1 rounded-full">
+<div class="status-dot bg-blue-500"></div>
+<span class="text-[10px] font-bold text-blue-500 uppercase">Shipped</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-white/5">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-slate-400 font-bold">Reward</span>
+<span class="font-medium">Limited Edition Hoodie</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+<span class="text-[10px] font-bold">TRACK #TRK2931</span>
+</div>
+</div>
+</div>
+<!-- Row 3 (Processed) -->
+<div class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-400/20 text-slate-400 font-bold text-lg">
+                            3
+                        </div>
+<div class="flex flex-col">
+<span class="font-bold">@crypto_king</span>
+<span class="text-xs text-slate-500">David Chen</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 px-3 py-1 rounded-full">
+<div class="status-dot bg-primary"></div>
+<span class="text-[10px] font-bold text-primary uppercase">Processed</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-white/5">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-slate-400 font-bold">Reward</span>
+<span class="font-medium">$250 Betting Credits</span>
+</div>
+<span class="text-[10px] text-slate-400 italic">Auto-deposited</span>
+</div>
+</div>
+<!-- Row 4 (Pending) -->
+<div class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-400/20 text-slate-400 font-bold text-lg">
+                            4
+                        </div>
+<div class="flex flex-col">
+<span class="font-bold">@betty_99</span>
+<span class="text-xs text-slate-500">Elizabeth Taylor</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-yellow-500/10 px-3 py-1 rounded-full">
+<div class="status-dot bg-yellow-500"></div>
+<span class="text-[10px] font-bold text-yellow-500 uppercase">Pending</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-white/5">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-slate-400 font-bold">Reward</span>
+<span class="font-medium">$100 Gift Card</span>
+</div>
+<button class="bg-primary text-black px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-primary/20">
+                        Mark as Sent
+                    </button>
+</div>
+</div>
+</div>
+<!-- Sticky Bulk Actions Footer -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-sm z-30">
+<div class="bg-black/90 dark:bg-slate-800/90 backdrop-blur-xl border border-white/10 rounded-2xl p-4 flex items-center justify-between shadow-2xl">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-slate-400">Selected</span>
+<span class="text-white font-bold">0 Users</span>
+</div>
+<button class="bg-white/10 text-white/40 px-6 py-2 rounded-xl text-sm font-bold cursor-not-allowed">
+                    Bulk Process
+                </button>
+</div>
+</div>
+<!-- Extra spacing for footer -->
+<div class="h-20"></div>
+</div>
+</body></html>

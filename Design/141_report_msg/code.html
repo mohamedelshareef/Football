@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Screen 141: Report Msg Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#fafafa",
+                        "background-dark": "#17191c",
+                        "surface-dark": "#24272d",
+                        "border-subtle": "#395655",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .radio-dot-svg {
+            --radio-dot-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(23, 25, 28)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3ccircle cx=%278%27 cy=%278%27 r=%274%27/%3e%3c/svg%3e');
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center font-display">
+<!-- Mock Screen Background (World Cup 2026 Prediction App) -->
+<div class="fixed inset-0 z-0 opacity-40 pointer-events-none overflow-hidden">
+<div class="absolute top-10 left-10 w-64 h-64 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-20 right-10 w-80 h-80 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">trophy</span>
+</div>
+<div>
+<h2 class="text-white font-bold text-xl">World Cup 2026</h2>
+<p class="text-white/40 text-xs">Global Live Chat</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-dark/50 p-4 rounded-lg border border-white/5 w-3/4">
+<p class="text-white/60 text-sm italic">"Brazil is looking strong this year! 🇧🇷"</p>
+</div>
+<div class="bg-primary/10 p-4 rounded-lg border border-primary/20 w-3/4 ml-auto">
+<p class="text-white text-sm">"Don't underestimate France, they have depth."</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-black/60 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+<!-- Bottom Sheet Container -->
+<div class="w-full max-w-md bg-white dark:bg-surface-dark rounded-t-xl sm:rounded-xl shadow-2xl overflow-hidden border-t border-white/10 sm:border border-white/5 radio-dot-svg">
+<!-- BottomSheetHandle (for mobile feel) -->
+<div class="flex flex-col items-center pt-3 pb-1 sm:hidden">
+<div class="h-1 w-10 rounded-full bg-white/20"></div>
+</div>
+<!-- Header -->
+<div class="relative flex items-center justify-between px-6 pt-4 pb-2">
+<h1 class="text-white text-[20px] font-bold leading-tight tracking-[-0.015em]">Report Message</h1>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/60 text-xl">close</span>
+</button>
+</div>
+<!-- Body Text -->
+<div class="px-6 py-2">
+<p class="text-white/60 text-sm font-normal leading-normal">
+                    Help us keep the World Cup community safe. Why are you reporting this message?
+                </p>
+</div>
+<!-- RadioList Options -->
+<div class="flex flex-col gap-3 p-6 pt-4">
+<label class="group flex items-center gap-4 rounded-xl border border-solid border-white/10 p-4 flex-row-reverse cursor-pointer hover:bg-white/5 transition-all">
+<input checked="" class="h-5 w-5 border-2 border-white/20 bg-transparent text-transparent checked:border-primary checked:bg-primary checked:bg-[image:--radio-dot-svg] focus:outline-none focus:ring-0 focus:ring-offset-0 transition-all" name="report_reason" type="radio"/>
+<div class="flex grow flex-col">
+<p class="text-white text-[15px] font-medium leading-normal">Spam</p>
+</div>
+</label>
+<label class="group flex items-center gap-4 rounded-xl border border-solid border-white/10 p-4 flex-row-reverse cursor-pointer hover:bg-white/5 transition-all">
+<input class="h-5 w-5 border-2 border-white/20 bg-transparent text-transparent checked:border-primary checked:bg-primary checked:bg-[image:--radio-dot-svg] focus:outline-none focus:ring-0 focus:ring-offset-0 transition-all" name="report_reason" type="radio"/>
+<div class="flex grow flex-col">
+<p class="text-white text-[15px] font-medium leading-normal">Abusive Content</p>
+</div>
+</label>
+<label class="group flex items-center gap-4 rounded-xl border border-solid border-white/10 p-4 flex-row-reverse cursor-pointer hover:bg-white/5 transition-all">
+<input class="h-5 w-5 border-2 border-white/20 bg-transparent text-transparent checked:border-primary checked:bg-primary checked:bg-[image:--radio-dot-svg] focus:outline-none focus:ring-0 focus:ring-offset-0 transition-all" name="report_reason" type="radio"/>
+<div class="flex grow flex-col">
+<p class="text-white text-[15px] font-medium leading-normal">Hate Speech / Harassment</p>
+</div>
+</label>
+<label class="group flex items-center gap-4 rounded-xl border border-solid border-white/10 p-4 flex-row-reverse cursor-pointer hover:bg-white/5 transition-all">
+<input class="h-5 w-5 border-2 border-white/20 bg-transparent text-transparent checked:border-primary checked:bg-primary checked:bg-[image:--radio-dot-svg] focus:outline-none focus:ring-0 focus:ring-offset-0 transition-all" name="report_reason" type="radio"/>
+<div class="flex grow flex-col">
+<p class="text-white text-[15px] font-medium leading-normal">Other</p>
+</div>
+</label>
+</div>
+<!-- TextField (Optional) -->
+<div class="px-6 pb-6">
+<label class="flex flex-col gap-2">
+<p class="text-white/40 text-xs font-semibold uppercase tracking-wider">Additional details (optional)</p>
+<textarea class="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-white/10 bg-black/20 focus:border-primary/50 min-h-[100px] placeholder:text-white/20 p-4 text-sm font-normal leading-normal transition-colors" placeholder="Tell us more about the issue..."></textarea>
+</label>
+</div>
+<!-- Footer Action Button -->
+<div class="p-6 pt-0 pb-8">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold text-[16px] py-4 rounded-xl transition-all shadow-[0_8px_24px_rgba(0,204,197,0.25)] active:scale-[0.98]">
+                    Submit Report
+                </button>
+<div class="mt-4 flex items-center justify-center gap-2 opacity-30">
+<span class="material-symbols-outlined text-xs">verified_user</span>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white">Encrypted &amp; Secure</span>
+</div>
+</div>
+<!-- iOS Home Indicator Space -->
+<div class="h-6 sm:hidden"></div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>209 User Support - Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2323",
+                        "card-dark": "#1b2827",
+                        "border-dark": "#395655",
+                        "danger": "#CC2F49"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Epilogue', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-border-dark">
+<div class="flex items-center p-4 justify-between max-w-xl mx-auto w-full">
+<div class="flex items-center gap-3">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">dashboard_customize</span>
+</div>
+<div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">User Support</h2>
+<p class="text-[10px] uppercase tracking-widest text-primary font-bold">Screen 209 • Console</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-card-dark text-slate-600 dark:text-white border border-transparent dark:border-border-dark">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="flex-1 w-full max-w-xl mx-auto pb-32">
+<!-- Stats Summary Header -->
+<div class="px-4 pt-6 pb-2">
+<div class="flex items-baseline justify-between">
+<h3 class="text-2xl font-bold tracking-tight">14,209 <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Users</span></h3>
+<span class="text-xs bg-primary/20 text-primary px-2 py-1 rounded-full font-bold">LIVE FEED</span>
+</div>
+</div>
+<!-- Filter Card Module -->
+<section class="px-4 py-4">
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark p-4 shadow-sm">
+<div class="flex items-center gap-2 mb-4 border-b border-slate-100 dark:border-border-dark pb-3">
+<span class="material-symbols-outlined text-primary text-sm">filter_alt</span>
+<span class="text-xs font-bold uppercase tracking-wider opacity-70">Search Filters</span>
+</div>
+<div class="space-y-4">
+<!-- Username Filter -->
+<label class="flex flex-col gap-1.5">
+<p class="text-xs font-bold uppercase tracking-wide opacity-60">Username</p>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">alternate_email</span>
+<input class="w-full rounded-lg border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-background-dark/50 pl-10 pr-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Enter username..."/>
+</div>
+</label>
+<!-- Email Filter -->
+<label class="flex flex-col gap-1.5">
+<p class="text-xs font-bold uppercase tracking-wide opacity-60">Email Address</p>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">mail</span>
+<input class="w-full rounded-lg border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-background-dark/50 pl-10 pr-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Enter email..."/>
+</div>
+</label>
+<!-- Status Filter -->
+<label class="flex flex-col gap-1.5">
+<p class="text-xs font-bold uppercase tracking-wide opacity-60">Account Status</p>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-background-dark/50 px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+<option value="all">All Statuses</option>
+<option value="active">Active Only</option>
+<option value="banned">Banned</option>
+<option value="suspended">Suspended</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">unfold_more</span>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- User Table Section -->
+<section class="px-4">
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 px-4 py-3 bg-slate-50 dark:bg-background-dark/40 border-b border-slate-100 dark:border-border-dark">
+<div class="col-span-5 text-[10px] font-bold uppercase tracking-widest opacity-50">Identity</div>
+<div class="col-span-3 text-[10px] font-bold uppercase tracking-widest opacity-50 text-center">Status</div>
+<div class="col-span-4 text-[10px] font-bold uppercase tracking-widest opacity-50 text-right">Actions</div>
+</div>
+<!-- User Rows -->
+<div class="divide-y divide-slate-100 dark:divide-border-dark">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<div class="col-span-5 flex flex-col min-w-0">
+<span class="font-bold text-sm truncate">johndoe_sports</span>
+<span class="text-[10px] opacity-60 truncate">john@example.com</span>
+</div>
+<div class="col-span-3 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold border border-primary/20">ACTIVE</span>
+</div>
+<div class="col-span-4 flex justify-end gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-danger/10 text-danger hover:bg-danger hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">gavel</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<div class="col-span-5 flex flex-col min-w-0">
+<span class="font-bold text-sm truncate">bet_master99</span>
+<span class="text-[10px] opacity-60 truncate">pro@betting.net</span>
+</div>
+<div class="col-span-3 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-danger/20 text-danger text-[10px] font-bold border border-danger/20">BANNED</span>
+</div>
+<div class="col-span-4 flex justify-end gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-danger text-white">
+<span class="material-symbols-outlined text-lg">shield</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<div class="col-span-5 flex flex-col min-w-0">
+<span class="font-bold text-sm truncate">stacy_win</span>
+<span class="text-[10px] opacity-60 truncate">stacy.w@gmail.com</span>
+</div>
+<div class="col-span-3 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-500 text-[10px] font-bold border border-orange-500/20">FLAGGED</span>
+</div>
+<div class="col-span-4 flex justify-end gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-danger/10 text-danger">
+<span class="material-symbols-outlined text-lg">gavel</span>
+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-4 items-center hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+<div class="col-span-5 flex flex-col min-w-0">
+<span class="font-bold text-sm truncate">crypto_king</span>
+<span class="text-[10px] opacity-60 truncate">king@crypto.com</span>
+</div>
+<div class="col-span-3 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold border border-primary/20">ACTIVE</span>
+</div>
+<div class="col-span-4 flex justify-end gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-danger/10 text-danger">
+<span class="material-symbols-outlined text-lg">gavel</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Table Pagination -->
+<div class="p-4 bg-slate-50 dark:bg-background-dark/20 border-t border-slate-100 dark:border-border-dark flex items-center justify-between">
+<span class="text-[10px] font-bold opacity-50">Page 1 of 1421</span>
+<div class="flex gap-1">
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark opacity-40" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark bg-white dark:bg-card-dark text-primary">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced Analytics Shortcut -->
+<section class="px-4 mt-6">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-[#009994] p-5 text-white shadow-lg">
+<div class="relative z-10">
+<h4 class="font-bold text-lg leading-tight">System Anomalies</h4>
+<p class="text-xs opacity-90 mt-1 max-w-[70%]">3 potential bots detected in the last 15 minutes based on prediction frequency.</p>
+<button class="mt-4 bg-white/20 backdrop-blur-md px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-white/30 transition-all">Review Flags</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-20 rotate-12">robot</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-border-dark px-6 py-3 z-50">
+<div class="flex items-center justify-between max-w-xl mx-auto">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase">Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">group</span>
+<span class="text-[10px] font-bold uppercase">Users</span>
+</button>
+<div class="relative -mt-10">
+<button class="size-14 rounded-full bg-primary shadow-lg shadow-primary/40 flex items-center justify-center text-white ring-4 ring-background-light dark:ring-background-dark">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="text-[10px] font-bold uppercase">Games</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase">Config</span>
+</button>
+</div>
+</div>
+</body></html>

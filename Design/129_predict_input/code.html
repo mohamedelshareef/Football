@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Screen 129: Predict Input</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#fafafa",
+                        "background-dark": "#121416",
+                        "surface-dark": "#1F2225",
+                        "premium-gold": "#D9C377",
+                        "premium-bronze": "#8A6D4B",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .premium-gradient {
+            background: linear-gradient(135deg, #8A6D4B 0%, #D9C377 50%, #8A6D4B 100%);
+            background-size: 200% 200%;
+        }
+        .teal-glow {
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.3);
+        }
+        .vs-divider::before, .vs-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #27393a, transparent);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex h-screen w-full max-w-[430px] mx-auto flex-col overflow-hidden border-x border-white/5 bg-background-light dark:bg-background-dark">
+<!-- TopAppBar -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</div>
+<div class="flex flex-col items-center">
+<h2 class="text-slate-900 dark:text-white text-base font-bold leading-tight tracking-[-0.015em]">FIFA World Cup 2026</h2>
+<span class="text-primary text-[10px] font-bold uppercase tracking-widest">Matchday 12</span>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-slate-100 dark:bg-surface-dark text-slate-900 dark:text-white transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined text-xl">insights</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<!-- SectionHeader -->
+<div class="px-4 py-2">
+<div class="bg-primary/10 border border-primary/20 rounded-lg py-2">
+<h4 class="text-primary text-xs font-bold leading-normal tracking-[0.1em] uppercase text-center">Group C • Kick-off in 2h 15m</h4>
+</div>
+</div>
+<!-- Match Identity Grid -->
+<div class="grid grid-cols-2 gap-4 p-4 mt-2">
+<!-- Team A -->
+<div class="flex flex-col items-center gap-4">
+<div class="relative group">
+<div class="absolute -inset-1 bg-primary/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative w-32 h-32 rounded-2xl overflow-hidden border-2 border-white/10 bg-surface-dark flex items-center justify-center">
+<img alt="United States of America national flag" class="w-full h-full object-cover" data-alt="National flag of the United States of America" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnPbd7UTezPH4A34SrB8Le68sWE8QF9Wc4TV5tcHMV-cEKFJ-hAjesNLZLsG13nKkaIV7C9Ep17_KodCl0zoi6QOBKyDZvZlHGrMJ8qPtfrYHSWHodO_HEyJW0bkLDG5ALqj45q4Z6vGvMZsTbMUFl1XToXY3vxXUv-xoAJu7lijBrFtqhDp8ErkqQbGLl6LiFrpEAzo_z-dvyBZvkB5PP2eFIVQzBhn255whVCzbINEmhwtAMEOW8JlJ713sQgkag3FZnou2nl6o"/>
+</div>
+</div>
+<p class="text-slate-900 dark:text-white text-xl font-black tracking-tighter uppercase italic">USA</p>
+</div>
+<!-- Team B -->
+<div class="flex flex-col items-center gap-4">
+<div class="relative group">
+<div class="absolute -inset-1 bg-primary/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative w-32 h-32 rounded-2xl overflow-hidden border-2 border-white/10 bg-surface-dark flex items-center justify-center">
+<img alt="England national flag" class="w-full h-full object-cover" data-alt="National flag of England" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ6uF6FNNhtimxXboIEf7iEzxGYUZELST_7Rp27Y9kUGCFtW1rZfXYCfmLrPpOSJj3hlqzrYEgojmQXStyBwc3UezC-g8H6oDP9yo6qRH3tjLRGfZ9uws3TFCQy5cj7NB8uitbq0IhgUXXIxeb6N9kWz8AnAuN1ImNKgVPl8ouq_H8OadUAH9v3phRa827VrZd84ZNb4rER4xgHAFKEwXfMm8zF5ii0faNFdDpjVT4jrPjadcfLO2ylBoXIbvIvYnod80DkCq8vUk"/>
+</div>
+</div>
+<p class="text-slate-900 dark:text-white text-xl font-black tracking-tighter uppercase italic">England</p>
+</div>
+</div>
+<!-- HeadlineText -->
+<div class="pt-2">
+<h1 class="text-slate-900 dark:text-white tracking-tighter text-[28px] font-black leading-tight px-4 text-center">PREDICT THE SCORE</h1>
+</div>
+<!-- Score Wheel Inputs -->
+<div class="px-4 mt-6">
+<div class="flex items-center gap-6 justify-center">
+<!-- Score A Controls -->
+<div class="flex flex-col items-center gap-3">
+<button class="w-14 h-14 rounded-xl bg-slate-100 dark:bg-surface-dark border border-white/5 flex items-center justify-center text-primary hover:bg-primary/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<div class="w-24 h-24 rounded-2xl bg-white dark:bg-surface-dark border-2 border-primary teal-glow flex items-center justify-center">
+<span class="text-slate-900 dark:text-white text-5xl font-black italic">2</span>
+</div>
+<button class="w-14 h-14 rounded-xl bg-slate-100 dark:bg-surface-dark border border-white/5 flex items-center justify-center text-slate-400 hover:bg-red-500/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl font-bold">remove</span>
+</button>
+</div>
+<div class="vs-divider flex items-center justify-center w-12 text-slate-400 font-black italic text-sm">VS</div>
+<!-- Score B Controls -->
+<div class="flex flex-col items-center gap-3">
+<button class="w-14 h-14 rounded-xl bg-slate-100 dark:bg-surface-dark border border-white/5 flex items-center justify-center text-primary hover:bg-primary/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<div class="w-24 h-24 rounded-2xl bg-white dark:bg-surface-dark border-2 border-white/10 flex items-center justify-center">
+<span class="text-slate-900 dark:text-white text-5xl font-black italic">1</span>
+</div>
+<button class="w-14 h-14 rounded-xl bg-slate-100 dark:bg-surface-dark border border-white/5 flex items-center justify-center text-slate-400 hover:bg-red-500/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl font-bold">remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Joker Activation Toggle -->
+<div class="px-4 mt-10">
+<div class="bg-slate-100 dark:bg-surface-dark rounded-2xl p-4 flex items-center justify-between border border-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">casino</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white font-bold text-base italic uppercase">Apply Joker</p>
+<p class="text-slate-500 dark:text-slate-400 text-[10px] font-medium">DOUBLE YOUR POINTS ON THIS MATCH</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-slate-300 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Contextual Stats Bar -->
+<div class="px-4 mt-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-background-light dark:bg-background-dark border border-white/5 rounded-xl p-3 flex flex-col items-center">
+<span class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Global Win %</span>
+<span class="text-slate-900 dark:text-white font-black text-lg">USA 42%</span>
+</div>
+<div class="bg-background-light dark:bg-background-dark border border-white/5 rounded-xl p-3 flex flex-col items-center">
+<span class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Avg. Score</span>
+<span class="text-slate-900 dark:text-white font-black text-lg italic">2.1 - 1.4</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom CTA -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light dark:via-background-dark to-transparent">
+<button class="premium-gradient w-full h-16 rounded-xl flex items-center justify-center gap-3 shadow-xl shadow-black/20 group hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="text-slate-900 font-black text-lg tracking-wider uppercase italic">Save Prediction</span>
+<span class="material-symbols-outlined text-slate-900 font-bold group-hover:translate-x-1 transition-transform">bolt</span>
+</button>
+<!-- iOS Indicator Spacer -->
+<div class="h-4"></div>
+</div>
+</div>
+</body></html>

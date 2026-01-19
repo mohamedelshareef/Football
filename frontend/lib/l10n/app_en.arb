@@ -1,0 +1,6 @@
+{
+  "appTitle": "Game Prediction",
+  "@appTitle": {
+    "description": "The title of the application"
+  }
+}

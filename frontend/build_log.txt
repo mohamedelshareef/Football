@@ -1,0 +1,437 @@
+Compiling lib/main.dart for the Web...                          
+Unexpected wasm dry run failure (255):
+
+Unhandled exception:
+Unsupported operation: Cannot extract a file path from a org-dartlang-untranslatable-uri URI
+#0      _Uri.toFilePath (dart:core/uri.dart:3433)
+#1      DryRunSummarizer._lintChecks (package:dart2wasm/dry_run.dart:150)
+#2      DryRunSummarizer.summarize (package:dart2wasm/dry_run.dart:221)
+#3      compileToModule (package:dart2wasm/compile.dart:224)
+<asynchronous suspension>
+#4      generateWasm (package:dart2wasm/generate_wasm.dart:81)
+<asynchronous suspension>
+#5      main (file:///Volumes/Work/s/w/ir/x/w/sdk/pkg/dart2wasm/bin/dart2wasm.dart:10)
+<asynchronous suspension>
+
+Use --no-wasm-dry-run to disable these warnings.
+Target dart2js failed: ProcessException: Process exited abnormally with exit code 1:
+lib/features/teams/presentation/screens/create_team_screen.dart:88:35:
+Error: Can't find ']' to match '['.
+                        children: [
+                                  ^
+lib/features/teams/presentation/screens/create_team_screen.dart:85:32:
+Error: Can't find ')' to match '('.
+                    child: Form(
+                               ^
+lib/features/teams/presentation/screens/create_team_screen.dart:83:47:
+Error: Can't find ')' to match '('.
+                  child: SingleChildScrollView(
+                                              ^
+lib/features/teams/presentation/screens/create_team_screen.dart:82:25:
+Error: Can't find ')' to match '('.
+                Expanded(
+                        ^
+lib/features/teams/presentation/screens/create_team_screen.dart:26:19:
+Error: Can't find ']' to match '['.
+        children: [
+                  ^
+Error: Couldn't resolve the package 'fl_chart' in 'package:fl_chart/fl_chart.dart'.
+lib/features/admin/presentation/screens/admin_tournament_wizard_screen.dart:39:57:
+Error: Can't find ')' to match '('.
+    return BlocListener<TournamentBloc, TournamentState>(
+                                                        ^
+lib/features/matches/presentation/widgets/match_card.dart:6:25:
+Error: The final variable 'match' must be initialized.
+  final TournamentMatch match;
+                        ^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:7:22:
+Error: The final variable 'onTap' must be initialized.
+  final VoidCallback onTap;
+                     ^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:8:17:
+Error: The final variable 'homeFlagPath' must be initialized.
+  final String? homeFlagPath;
+                ^^^^^^^^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:9:17:
+Error: The final variable 'awayFlagPath' must be initialized.
+  final String? awayFlagPath;
+                ^^^^^^^^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:17:5:
+Error: Expected a function body or '=>'.
+  });
+    ^
+lib/features/matches/presentation/widgets/match_card.dart:298:1:
+Error: Expected a declaration, but got '}'.
+}
+^
+lib/features/teams/presentation/screens/team_details_screen.dart:4:8:
+Error: Not found: 'package:fl_chart/fl_chart.dart'
+import 'package:fl_chart/fl_chart.dart'; // Assuming we have fl_chart or we mock it.
+       ^
+lib/features/admin/data/repositories/payouts_repository.dart:2:8:
+Error: Error when reading 'lib/features/admin/data/entities/payout.dart': Error reading 'lib/features/admin/data/entities/payout.dart'  (No such file or directory)
+import '../entities/payout.dart';
+       ^
+lib/features/admin/data/repositories/payouts_repository.dart:10:15:
+Error: Type 'Payout' not found.
+  Future<List<Payout>> getPayouts() async {
+              ^^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:6:25:
+Error: Field 'match' should be initialized because its type 'TournamentMatch' doesn't allow null.
+ - 'TournamentMatch' is from 'package:frontend/features/matches/data/models/match.dart' ('lib/features/matches/data/models/match.dart').
+  final TournamentMatch match;
+                        ^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:7:22:
+Error: Field 'onTap' should be initialized because its type 'void Function()' doesn't allow null.
+  final VoidCallback onTap;
+                     ^^^^^
+lib/features/settings/presentation/screens/language_select_screen.dart:31:17:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+              ).blur(radius: 80),
+                ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/settings/presentation/screens/language_select_screen.dart:313:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/settings/presentation/screens/language_select_screen.dart:43:17:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+              ).blur(radius: 80),
+                ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/settings/presentation/screens/language_select_screen.dart:313:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/auth/presentation/screens/verification_screen.dart:119:21:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+                  ).blur(radius: 100),
+                    ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/auth/presentation/screens/verification_screen.dart:355:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/teams/presentation/screens/create_team_screen.dart:167:47:
+Error: Expected ')' before this.
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                                              ^
+lib/features/teams/presentation/screens/create_team_screen.dart:85:32:
+Error: Too many positional arguments: 0 allowed, but 2 found.
+                    child: Form(
+                               ^
+../../../flutter/packages/flutter/lib/src/widgets/form.dart:62:9:
+Info: Found this candidate, but the arguments don't match.
+  const Form({
+        ^^^^
+lib/features/teams/presentation/screens/create_team_screen.dart:295:17:
+Error: Expected ';' after this.
+                ),
+                ^
+lib/features/teams/presentation/screens/create_team_screen.dart:295:18:
+Error: Expected an identifier, but got ','.
+                ),
+                 ^
+lib/features/teams/presentation/screens/create_team_screen.dart:295:18:
+Error: Unexpected token ';'.
+                ),
+                 ^
+lib/features/teams/presentation/screens/create_team_screen.dart:386:17:
+Error: Expected ';' after this.
+                ),
+                ^
+lib/features/teams/presentation/screens/create_team_screen.dart:386:18:
+Error: Expected an identifier, but got ','.
+                ),
+                 ^
+lib/features/teams/presentation/screens/create_team_screen.dart:386:18:
+Error: Unexpected token ';'.
+                ),
+                 ^
+lib/features/teams/presentation/screens/create_team_screen.dart:387:15:
+Error: Expected an identifier, but got ']'.
+              ],
+              ^
+lib/features/teams/presentation/screens/create_team_screen.dart:386:18:
+Error: Expected ';' after this.
+                ),
+                 ^
+lib/features/teams/presentation/screens/create_team_screen.dart:387:15:
+Error: Unexpected token ';'.
+              ],
+              ^
+lib/features/teams/presentation/screens/create_team_screen.dart:387:16:
+Error: Expected an identifier, but got ','.
+              ],
+               ^
+lib/features/teams/presentation/screens/create_team_screen.dart:387:15:
+Error: Expected ';' after this.
+              ],
+              ^
+lib/features/teams/presentation/screens/create_team_screen.dart:387:16:
+Error: Unexpected token ';'.
+              ],
+               ^
+lib/features/teams/presentation/screens/create_team_screen.dart:388:13:
+Error: Expected an identifier, but got ')'.
+            ),
+            ^
+lib/features/teams/presentation/screens/create_team_screen.dart:387:16:
+Error: Expected ';' after this.
+              ],
+               ^
+lib/features/teams/presentation/screens/create_team_screen.dart:388:13:
+Error: Unexpected token ';'.
+            ),
+            ^
+lib/features/teams/presentation/screens/create_team_screen.dart:388:14:
+Error: Expected an identifier, but got ','.
+            ),
+             ^
+lib/features/teams/presentation/screens/create_team_screen.dart:388:13:
+Error: Expected ';' after this.
+            ),
+            ^
+lib/features/teams/presentation/screens/create_team_screen.dart:388:14:
+Error: Unexpected token ';'.
+            ),
+             ^
+lib/features/teams/presentation/screens/create_team_screen.dart:389:11:
+Error: Expected an identifier, but got ')'.
+          ),
+          ^
+lib/features/teams/presentation/screens/create_team_screen.dart:388:14:
+Error: Expected ';' after this.
+            ),
+             ^
+lib/features/teams/presentation/screens/create_team_screen.dart:389:11:
+Error: Unexpected token ';'.
+          ),
+          ^
+lib/features/teams/presentation/screens/create_team_screen.dart:389:12:
+Error: Expected an identifier, but got ','.
+          ),
+           ^
+lib/features/teams/presentation/screens/create_team_screen.dart:389:11:
+Error: Expected ';' after this.
+          ),
+          ^
+lib/features/teams/presentation/screens/create_team_screen.dart:389:12:
+Error: Unexpected token ';'.
+          ),
+           ^
+lib/features/teams/presentation/screens/create_team_screen.dart:390:9:
+Error: Expected an identifier, but got ']'.
+        ],
+        ^
+lib/features/teams/presentation/screens/create_team_screen.dart:389:12:
+Error: Expected ';' after this.
+          ),
+           ^
+lib/features/teams/presentation/screens/create_team_screen.dart:390:9:
+Error: Unexpected token ';'.
+        ],
+        ^
+lib/features/teams/presentation/screens/create_team_screen.dart:390:10:
+Error: Expected an identifier, but got ','.
+        ],
+         ^
+lib/features/teams/presentation/screens/create_team_screen.dart:390:9:
+Error: Expected ';' after this.
+        ],
+        ^
+lib/features/teams/presentation/screens/create_team_screen.dart:390:10:
+Error: Unexpected token ';'.
+        ],
+         ^
+lib/features/teams/presentation/screens/create_team_screen.dart:391:7:
+Error: Expected an identifier, but got ')'.
+      ),
+      ^
+lib/features/teams/presentation/screens/create_team_screen.dart:390:10:
+Error: Expected ';' after this.
+        ],
+         ^
+lib/features/teams/presentation/screens/create_team_screen.dart:391:7:
+Error: Unexpected token ';'.
+      ),
+      ^
+lib/features/teams/presentation/screens/create_team_screen.dart:391:8:
+Error: Expected an identifier, but got ','.
+      ),
+       ^
+lib/features/teams/presentation/screens/create_team_screen.dart:391:7:
+Error: Expected ';' after this.
+      ),
+      ^
+lib/features/teams/presentation/screens/create_team_screen.dart:391:8:
+Error: Unexpected token ';'.
+      ),
+       ^
+lib/features/teams/presentation/screens/create_team_screen.dart:392:5:
+Error: Expected an identifier, but got ')'.
+    )
+    ^
+lib/features/teams/presentation/screens/create_team_screen.dart:391:8:
+Error: Expected ';' after this.
+      ),
+       ^
+lib/features/teams/presentation/screens/create_team_screen.dart:392:5:
+Error: Unexpected token ';'.
+    )
+    ^
+lib/features/teams/presentation/screens/create_team_screen.dart:41:21:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+                  ).blur(radius: 80),
+                    ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/teams/presentation/screens/create_team_screen.dart:405:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/teams/presentation/screens/join_team_screen.dart:70:19:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+                ).blur(radius: 100),
+                  ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/teams/presentation/screens/join_team_screen.dart:296:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/teams/presentation/screens/team_lobby_screen.dart:68:25:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+                      ).blur(radius: 100),
+                        ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/teams/presentation/screens/team_lobby_screen.dart:625:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/profile/presentation/screens/profile_screen.dart:36:17:
+Error: The method 'blur' is defined in multiple extensions for 'BoxDecoration' and neither is more specific.
+ - 'BoxDecoration' is from 'package:flutter/src/painting/box_decoration.dart' ('../../../flutter/packages/flutter/lib/src/painting/box_decoration.dart').
+              ).blur(radius: 80),
+                ^^^^
+lib/core/theme/app_theme.dart:97:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/profile/presentation/screens/profile_screen.dart:554:17:
+Info: This is one of the extension members.
+  BoxDecoration blur({double radius = 0}) {
+                ^^^^
+lib/features/admin/presentation/screens/admin_tournament_wizard_screen.dart:97:68:
+Error: The method 'copyWith' isn't defined for the type 'Tournament'.
+ - 'Tournament' is from 'package:frontend/features/tournaments/data/models/tournament.dart' ('lib/features/tournaments/data/models/tournament.dart').
+                      final updatedTournament = widget.tournament!.copyWith(
+                                                                   ^^^^^^^^
+lib/features/admin/presentation/screens/admin_match_wizard_screen.dart:229:29:
+Error: No named parameter with the name 'homeTeamName'.
+                            homeTeamName: _homeTeamController.text,
+                            ^^^^^^^^^^^^
+lib/features/matches/presentation/bloc/match_bloc.dart:34:3:
+Info: Found this candidate, but the arguments don't match.
+  CreateMatch({
+  ^^^^^^^^^^^
+lib/features/admin/presentation/screens/admin_match_wizard_screen.dart:215:27:
+Error: The method 'UpdateMatch' isn't defined for the type '_AdminMatchWizardScreenState'.
+ - '_AdminMatchWizardScreenState' is from 'package:frontend/features/admin/presentation/screens/admin_match_wizard_screen.dart' ('lib/features/admin/presentation/screens/admin_match_wizard_screen.dart').
+                          UpdateMatch(
+                          ^^^^^^^^^^^
+lib/features/matches/presentation/screens/match_result_screen.dart:260:27:
+Error: Member not found: 'target'.
+                    Icons.target,
+                          ^^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:12:5:
+Error: Super-initializer formal parameters can only be used in generative constructors.
+    super.key,
+    ^^^^^
+lib/features/matches/presentation/widgets/match_card.dart:13:14:
+Error: Field formal parameters can only be used in a constructor.
+    required this.match,
+             ^^^^
+lib/features/matches/presentation/widgets/match_card.dart:14:14:
+Error: Field formal parameters can only be used in a constructor.
+    required this.onTap,
+             ^^^^
+lib/features/matches/presentation/widgets/match_card.dart:15:5:
+Error: Field formal parameters can only be used in a constructor.
+    this.homeFlagPath,
+    ^^^^
+lib/features/matches/presentation/widgets/match_card.dart:16:5:
+Error: Field formal parameters can only be used in a constructor.
+    this.awayFlagPath,
+    ^^^^
+lib/features/admin/data/repositories/payouts_repository.dart:12:42:
+Error: The getter 'Payout' isn't defined for the type 'PayoutsRepository'.
+ - 'PayoutsRepository' is from 'package:frontend/features/admin/data/repositories/payouts_repository.dart' ('lib/features/admin/data/repositories/payouts_repository.dart').
+    return (response as List).map((e) => Payout.fromJson(e)).toList();
+                                         ^^^^^^
+Error: Compilation failed.
+  Command: /Users/mohamedelshareef/flutter/bin/cache/dart-sdk/bin/dart compile js --platform-binaries=/Users/mohamedelshareef/flutter/bin/cache/flutter_web_sdk/kernel --invoker=flutter_tool -Ddart.vm.product=true -DFLUTTER_VERSION=3.38.6 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=8b87286849 -DFLUTTER_ENGINE_REVISION=78fc3012e4 -DFLUTTER_DART_VERSION=3.10.7 -DFLUTTER_WEB_USE_SKIA=true -DFLUTTER_WEB_USE_SKWASM=false -DFLUTTER_WEB_CANVASKIT_URL=https://www.gstatic.com/flutter-canvaskit/78fc3012e45889657f72359b005af7beac47ba3d/ --native-null-assertions --no-source-maps -O4 --minify -o /Users/mohamedelshareef/Desktop/LastAttempt/frontend/.dart_tool/flutter_build/1251c6ecfc2a5b1a40ec923e06dddcfb/app.dill --packages=/Users/mohamedelshareef/Desktop/LastAttempt/frontend/.dart_tool/package_config.json --cfe-only /Users/mohamedelshareef/Desktop/LastAttempt/frontend/.dart_tool/flutter_build/1251c6ecfc2a5b1a40ec923e06dddcfb/main.dart
+#0      RunResult.throwException (package:flutter_tools/src/base/process.dart:153:5)
+#1      _DefaultProcessUtils.run (package:flutter_tools/src/base/process.dart:379:19)
+<asynchronous suspension>
+#2      Dart2JSTarget.build (package:flutter_tools/src/build_system/targets/web.dart:207:5)
+<asynchronous suspension>
+#3      _BuildInstance._invokeInternal (package:flutter_tools/src/build_system/build_system.dart:895:9)
+<asynchronous suspension>
+#4      Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+<asynchronous suspension>
+#5      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:833:32)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+<asynchronous suspension>
+#7      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:833:32)
+<asynchronous suspension>
+#8      FlutterBuildSystem.build (package:flutter_tools/src/build_system/build_system.dart:653:16)
+<asynchronous suspension>
+#9      WebBuilder.buildWeb (package:flutter_tools/src/web/compile.dart:94:34)
+<asynchronous suspension>
+#10     BuildWebCommand.runCommand (package:flutter_tools/src/commands/build_web.dart:296:5)
+<asynchronous suspension>
+#11     FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1559:27)
+<asynchronous suspension>
+#12     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#13     CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+<asynchronous suspension>
+#14     FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:487:9)
+<asynchronous suspension>
+#15     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#16     FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:422:5)
+<asynchronous suspension>
+#17     run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:104:11)
+<asynchronous suspension>
+#18     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#19     main (package:flutter_tools/executable.dart:103:3)
+<asynchronous suspension>
+
+Compiling lib/main.dart for the Web...                              5.1s
+Error: Failed to compile application for the Web.

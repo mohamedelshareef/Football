@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>105 Biometric Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "accent-gold": "#FFD700",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface-dark": "#1d233c",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-active {
+            box-shadow: 0 0 30px 2px rgba(0, 194, 204, 0.3);
+        }
+        .pitch-lines {
+            background-image: radial-gradient(circle at center, transparent 0%, transparent 65%, rgba(0, 194, 204, 0.05) 66%, rgba(0, 194, 204, 0.05) 67%, transparent 68%);
+            background-size: 800px 800px;
+            background-position: center -400px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<div class="relative flex h-screen w-full flex-col items-center justify-between p-6 pitch-lines">
+<!-- Top Navigation -->
+<div class="w-full flex items-center justify-between pt-4">
+<div class="text-white/80 p-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10">
+<span class="material-symbols-outlined block" style="font-size: 24px;">arrow_back_ios_new</span>
+</div>
+<div class="flex items-center gap-1 bg-accent-gold/10 px-3 py-1 rounded-full border border-accent-gold/20">
+<span class="material-symbols-outlined text-accent-gold" style="font-size: 16px; font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="text-accent-gold text-xs font-bold tracking-widest">WORLD CUP 2026</span>
+</div>
+</div>
+<!-- Hero Section -->
+<div class="text-center mt-10">
+<h1 class="text-white tracking-tight text-[36px] font-bold leading-tight">
+                Welcome Back, <span class="text-accent-gold">Alex</span>
+</h1>
+<p class="text-white/60 font-body text-sm mt-2 tracking-wide">Ready for your next winning prediction?</p>
+</div>
+<!-- Central Biometric Scanner -->
+<div class="flex-1 flex flex-col items-center justify-center w-full">
+<div class="relative group cursor-pointer">
+<!-- Outer Ambient Glow Layers -->
+<div class="absolute inset-0 bg-primary/20 blur-[60px] rounded-full"></div>
+<!-- Main Scanner Housing -->
+<div class="relative w-48 h-48 rounded-full border border-primary/40 bg-background-dark flex items-center justify-center p-1 backdrop-blur-xl">
+<!-- Rotating/Inner border effect -->
+<div class="absolute inset-0 rounded-full border-2 border-dashed border-primary/20"></div>
+<!-- Inner Circle with Icon -->
+<div class="w-full h-full rounded-full bg-surface-dark border border-white/10 flex flex-col items-center justify-center glow-active">
+<span class="material-symbols-outlined text-primary" style="font-size: 80px; font-variation-settings: 'wght' 200;">face</span>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+<span class="text-primary font-body text-xs font-bold uppercase tracking-[0.2em]">Scanning Biometrics</span>
+<div class="flex gap-1">
+<div class="h-1 w-1 rounded-full bg-primary"></div>
+<div class="h-1 w-1 rounded-full bg-primary/40"></div>
+<div class="h-1 w-1 rounded-full bg-primary/20"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="w-full flex flex-col items-center gap-8 mb-8">
+<button class="flex flex-col items-center gap-1 group">
+<span class="text-white/80 font-body text-sm border-b border-white/20 pb-0.5 group-hover:text-primary group-hover:border-primary transition-colors">
+                    Use Mobile Number
+                </span>
+</button>
+<!-- Bottom Brand Info -->
+<div class="flex flex-col items-center gap-4">
+<!-- Abstract Stadium Motif / Image placeholder -->
+<div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<div class="flex items-center gap-2 opacity-40">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<p class="font-body text-[10px] uppercase tracking-widest text-white/60">Securely encrypted by 105 Sports Tech</p>
+</div>
+</div>
+</div>
+<!-- Decorative Background Element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none z-[-1] opacity-10">
+<div class="w-full h-full bg-no-repeat bg-center bg-contain" data-alt="Abstract football pitch lines and geometric patterns" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWN3UscOIZ4LoDRGfsjD_pYxMdfZqDeKatMWbVrbwE6qqckxMMLRUBCQ_ZZAGvQMlwcFOMDb4BC7L4OrTyoNOLkRR86h8CpKV2GV2HfbAYSEVAAXFEWnI2BGQ9yGplxxAjEPrAWtOt6xXJ44u3UR1rbeRG2ROjAoomWLJna7OUQ72RDdyw08sPJVH2fFW2tYqbGbCX_10T09SYGMx67isy2dnF8NvDR9sGFfIcZD7B-AWjH_WbnW2spfWgJHfK0eHOkUfzIlUMJS4');"></div>
+</div>
+</div>
+</body></html>

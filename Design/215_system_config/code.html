@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>215 System Config</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1773cf",
+                        "background-light": "#fafafa",
+                        "background-dark": "#17191c",
+                        "card-dark": "#262c36",
+                        "danger": "#ef4444",
+                        "success": "#10b981",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-blue { box-shadow: 0 0 15px rgba(23, 115, 207, 0.3); }
+        .glow-red { box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); }
+        .inner-border { border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-dark { background: rgba(38, 44, 54, 0.8); backdrop-filter: blur(8px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 glass-dark border-b border-white/10 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 hover:bg-white/5 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold tracking-tight">215 System Config</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">Admin Command Center</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined text-white p-2">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-danger opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-danger"></span>
+</span>
+</div>
+</div>
+</header>
+<main class="p-4 space-y-4">
+<!-- Global Controls Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-white text-xl font-bold tracking-tight">Global Controls</h2>
+<span class="text-[10px] bg-primary/20 text-primary px-2 py-1 rounded font-bold uppercase">System: Stable</span>
+</div>
+<!-- Kill Switch - High Visibility Action Panel -->
+<div class="p-5 rounded-xl bg-gradient-to-br from-[#2a1212] to-card-dark inner-border glow-red group">
+<div class="flex items-start justify-between mb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-danger">dangerous</span>
+<p class="text-white text-lg font-bold">Master Kill Switch</p>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed">Immediately freeze all predictions, betting lines, and financial transactions globally.</p>
+</div>
+</div>
+<!-- Safety Interlock Button -->
+<button class="w-full bg-danger hover:bg-danger/90 text-white font-bold py-4 rounded-lg flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">power_settings_new</span>
+<span>DEACTIVATE ALL SYSTEMS</span>
+</button>
+<p class="text-[10px] text-center mt-3 text-danger/60 uppercase font-bold tracking-widest">Double tap to confirm emergency protocol</p>
+</div>
+</section>
+<!-- Module Management Bento Grid -->
+<section class="space-y-4">
+<h3 class="text-white text-lg font-bold tracking-tight px-1">Module Management</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Maintenance Mode -->
+<div class="flex items-center justify-between bg-card-dark p-4 rounded-xl inner-border">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-warning/10 flex items-center justify-center text-warning">
+<span class="material-symbols-outlined">construction</span>
+</div>
+<div>
+<p class="text-white font-medium">Maintenance Mode</p>
+<p class="text-slate-400 text-xs">Redirect users to static page</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- API Sync -->
+<div class="flex items-center justify-between bg-card-dark p-4 rounded-xl inner-border glow-blue">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div>
+<p class="text-white font-medium">API Sports Feed</p>
+<p class="text-slate-400 text-xs">Real-time data ingestion active</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Chat Module -->
+<div class="flex items-center justify-between bg-card-dark p-4 rounded-xl inner-border">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-slate-700/50 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<div>
+<p class="text-white font-medium">Community Chat</p>
+<p class="text-slate-400 text-xs">Enable/Disable user chatroom</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Health Metrics Infrastructure Zone -->
+<section class="space-y-4 pb-8">
+<h3 class="text-white text-lg font-bold tracking-tight px-1">Infrastructure Health</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Server A -->
+<div class="bg-card-dark p-4 rounded-xl inner-border space-y-3">
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">US-EAST-01</p>
+<span class="flex h-2 w-2 rounded-full bg-success"></span>
+</div>
+<div class="flex items-end gap-1">
+<span class="text-2xl font-bold text-white tracking-tight">24</span>
+<span class="text-xs text-slate-400 mb-1">ms</span>
+</div>
+<div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-success h-full w-[12%]" style="width: 12%;"></div>
+</div>
+<p class="text-[10px] text-slate-500">Latency Peak: 38ms</p>
+</div>
+<!-- Server B -->
+<div class="bg-card-dark p-4 rounded-xl inner-border space-y-3">
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">EU-WEST-02</p>
+<span class="flex h-2 w-2 rounded-full bg-warning"></span>
+</div>
+<div class="flex items-end gap-1">
+<span class="text-2xl font-bold text-white tracking-tight">142</span>
+<span class="text-xs text-slate-400 mb-1">ms</span>
+</div>
+<div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-warning h-full w-[65%]" style="width: 65%;"></div>
+</div>
+<p class="text-[10px] text-slate-500">High Load: 82% CPU</p>
+</div>
+</div>
+<!-- Mini Logs Feed -->
+<div class="bg-[#111418] rounded-lg border border-white/5 p-3">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-xs text-slate-500">terminal</span>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Recent System Events</p>
+</div>
+<div class="space-y-1 font-mono text-[10px]">
+<div class="flex gap-2">
+<span class="text-primary">[14:22:01]</span>
+<span class="text-slate-300">API Gateway: Handshake successful.</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary">[14:21:45]</span>
+<span class="text-slate-300">Auth: Session validation refresh (x42).</span>
+</div>
+<div class="flex gap-2">
+<span class="text-warning">[14:20:12]</span>
+<span class="text-warning">DB: Latency spike detected on Query-Set B.</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 glass-dark border-t border-white/10 px-6 py-4 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">DASH</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="text-[10px] font-bold">CONFIG</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold">ANALYTICS</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">USERS</span>
+</div>
+</nav>
+<!-- Spacing for bottom nav -->
+<div class="h-24"></div>
+</body></html>

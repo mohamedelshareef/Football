@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding - Win Prizes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "accent-gold": "#FFD700",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface-dark": "#162e2f",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.3);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(to bottom, #FFD700, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bento-mesh {
+            background-image: radial-gradient(circle at 20% 20%, rgba(0, 194, 204, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<div class="relative flex h-screen w-full flex-col max-w-[430px] mx-auto overflow-hidden shadow-2xl">
+<!-- Top App Bar / Navigation -->
+<div class="flex items-center p-6 justify-between z-10">
+<button class="text-white/70 hover:text-white transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[24px]">chevron_left</span>
+<span class="text-sm font-medium">Back</span>
+</button>
+<div class="px-3 py-1 bg-white/5 rounded-full border border-white/10">
+<span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">Elite Tier</span>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col px-6 justify-center">
+<!-- Hero Illustration Container (Bento Box Style) -->
+<div class="relative w-full aspect-square @container mb-8">
+<div class="absolute inset-0 bg-surface-dark/40 rounded-xl border border-white/5 bento-mesh flex items-center justify-center overflow-hidden">
+<!-- Subtle Background Element -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at center, #00c2cc 0%, transparent 70%);"></div>
+<!-- Trophy & Rewards Visual (Represented via Styled Divs/Icons) -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="relative">
+<span class="material-symbols-outlined text-[140px] gold-text-gradient" style="font-variation-settings: 'FILL' 1, 'wght' 300;">
+                                trophy
+                            </span>
+<!-- Floating Reward Indicators -->
+<div class="absolute -top-4 -right-8 bg-primary/20 backdrop-blur-md p-3 rounded-lg border border-primary/40 rotate-12">
+<span class="material-symbols-outlined text-primary text-[28px]">confirmation_number</span>
+</div>
+<div class="absolute bottom-4 -left-10 bg-accent-gold/20 backdrop-blur-md p-3 rounded-lg border border-accent-gold/40 -rotate-12">
+<span class="material-symbols-outlined text-accent-gold text-[28px]">stars</span>
+</div>
+</div>
+</div>
+<!-- Decorative Radial Glow -->
+<div class="absolute -bottom-20 w-full h-40 bg-primary/20 blur-[60px] rounded-full"></div>
+</div>
+</div>
+<!-- Typography Block -->
+<div class="text-center space-y-4">
+<h1 class="text-white tracking-tight text-[40px] font-extrabold leading-[1.1] px-4">
+                    Win <span class="gold-text-gradient">Exclusive</span><br/>Prizes
+                </h1>
+<p class="text-white/60 text-lg font-body leading-relaxed px-6">
+                    Climb the global leaderboard and unlock rewards ranging from luxury merchandise to match tickets.
+                </p>
+</div>
+</div>
+<!-- Bottom Actions Section -->
+<div class="px-6 pb-12 pt-6 space-y-8 bg-gradient-to-t from-background-dark via-background-dark to-transparent">
+<!-- Page Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-2">
+<div class="h-1.5 w-6 rounded-full bg-white/10"></div>
+<div class="h-1.5 w-6 rounded-full bg-white/10"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary glow-effect"></div>
+</div>
+<!-- Primary CTA Button -->
+<button class="group relative w-full bg-primary hover:bg-primary/90 transition-all duration-300 py-5 rounded-xl flex items-center justify-center gap-3 overflow-hidden shadow-[0_10px_30px_-10px_rgba(0,194,204,0.5)]">
+<!-- Button Shine Effect -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+<span class="text-background-dark font-display font-bold text-lg tracking-widest uppercase">Get Started</span>
+<span class="material-symbols-outlined text-background-dark font-bold">arrow_forward</span>
+</button>
+<!-- Footer Meta -->
+<p class="text-[10px] text-center text-white/30 font-medium tracking-[0.1em] uppercase">
+                2026 World Cup Tournament Edition
+            </p>
+</div>
+</div>
+</body></html>

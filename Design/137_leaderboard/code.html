@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>137 Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0e111b",
+                        "card-dark": "#1A1D27",
+                        "gold": "#FFD700",
+                        "silver": "#C0C0C0",
+                        "bronze": "#CD7F32",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .podium-glow-gold {
+            box-shadow: 0 0 30px -5px rgba(255, 215, 0, 0.3);
+        }
+        .podium-glow-silver {
+            box-shadow: 0 0 25px -5px rgba(192, 192, 192, 0.2);
+        }
+        .podium-glow-bronze {
+            box-shadow: 0 0 25px -5px rgba(205, 127, 50, 0.2);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 dark:bg-white/10">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight">Leaderboard</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 dark:bg-white/10">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full pb-32">
+<!-- Segmented Tab Control -->
+<div class="px-4 py-4">
+<div class="flex h-12 items-center justify-center rounded-xl bg-slate-200 dark:bg-white/5 p-1 border border-slate-300 dark:border-white/10">
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 group">
+<input checked="" class="peer invisible w-0" name="scope" type="radio" value="global"/>
+<span class="z-10 text-sm font-bold transition-colors text-slate-500 dark:text-slate-400 peer-checked:text-white">Global</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-lg shadow-lg shadow-primary/20"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 group">
+<input class="peer invisible w-0" name="scope" type="radio" value="group"/>
+<span class="z-10 text-sm font-bold transition-colors text-slate-500 dark:text-slate-400 peer-checked:text-white">Group</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-lg"></div>
+</label>
+</div>
+</div>
+<!-- Podium Section (Bento Box) -->
+<div class="px-4 grid grid-cols-3 gap-3 items-end pt-4 pb-8">
+<!-- 2nd Place -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative group">
+<div class="w-20 h-20 rounded-full border-4 border-silver podium-glow-silver overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile picture of second place user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_bfUKDG4sz9P1cR2KI-yaOYqnejmdymGGzR0LGaUxmk7XCufXuwzw_uzlzx2Ngop22HyzVLuOZpyW-_oipYZ-mYklu6BQruI1QP22Hd-QauMGH7RR6lk-r7unsYQJ2KjFe4PHeOEJ2s6UM6Wt7cXO36V1_XkjtBn0-atP0VmAOvbHHY5yvxd9OFiEOgqTACoJxiedGM7IRStZHLlEXgl08IAyceKViCo-jQ9ZTbe32glb6h3lzTOTpnqLZDxbhMtXvq7RpLE_pLo"/>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-silver text-background-dark font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                        2nd
+                    </div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm truncate w-24">Marco Polo</p>
+<p class="text-primary font-extrabold text-xs">2,850 pts</p>
+</div>
+</div>
+<!-- 1st Place (Centerpiece) -->
+<div class="flex flex-col items-center gap-4 transform -translate-y-4">
+<div class="relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-gold animate-bounce">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">emoji_events</span>
+</div>
+<div class="w-28 h-28 rounded-full border-4 border-gold podium-glow-gold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile picture of first place winner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWZyxgaAyixIwZCpe89CmR-8uoOWBybcZ9voMJb3VWMm4LY-thpdkVWh5y4jepsRL3s0lme0sJ4ffRC7L2hwK53FBVemQUE51hA3e_aB1COVCoELME6U_0ZQsFeQHIVWJI2rEt3GSnpwjeSyw_95KYegdumLXaQ9LYd6Num-XoaWptACJJBLkZiw3NBeU5tvhU9ev4CtRGy8lKXhN-F9VK6LmH7UY3BRv9b0hfd-_uBNq-KY6OV1rDJsDjl9YsL6R1Z9FPYgLSmwQ"/>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gold text-background-dark font-bold text-xs px-3 py-1 rounded-full uppercase tracking-widest">
+                        Winner
+                    </div>
+</div>
+<div class="text-center">
+<p class="font-extrabold text-lg truncate w-28">Alex Sterling</p>
+<p class="text-primary font-black text-sm">3,120 pts</p>
+</div>
+</div>
+<!-- 3rd Place -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-4 border-bronze podium-glow-bronze overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile picture of third place user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdhiCZ27kKQ0ciFytg9opkeudSeL3eUSrn1zGLFAhmO_XXKvO6CTbmo9FRnRDqsk7pmYjQ_cSpwUT_ZVWY4cynFG8zEShla_P1I2sk4idXGlrsqOQXs96T5-7xA0CT95uLRMX-hwl2aMeWc0R1LsDTa9iZA8YMVzwMfannp6o-X70E57UszbxZMExzT-mAwPGXBYX_VT3fAPj1NSzBdQYC9nQYTAtvhP6ET1xHbBr-uc9NXVR4g_DrQ1bMufe-4PRmF5x4SOPtGAQ"/>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-bronze text-white font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                        3rd
+                    </div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm truncate w-24">Elena Rossi</p>
+<p class="text-primary font-extrabold text-xs">2,740 pts</p>
+</div>
+</div>
+</div>
+<!-- Vertical List Section -->
+<div class="px-4 space-y-3">
+<div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/5">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Rankings</h3>
+<span class="text-xs text-slate-400">Global Region</span>
+</div>
+<!-- List Item 4 -->
+<div class="flex items-center gap-4 bg-slate-100 dark:bg-card-dark p-3 rounded-xl border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-lg font-black text-slate-400 w-6">04</span>
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-300">
+<img class="w-full h-full object-cover" data-alt="User avatar rank 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl9qQfKadZ3LDmrITI6GWcMt21c0QK9_xq3XHm59a8JEknpwSEx2jeimFHtI4Xb0oGkNTcBcoVKOSq4opUseRoW1g2TpcVAvq6Dx1CmBtvoMBJkwf421SnmZEMaEEmZlcXLoKOaw_gD2GL_wyh2rjaEy-Zek92JBPBfXMO0Ic-OsDuYKwgTpIRucyjN634MXrI3FyW-MmV5NoJb5DsuwceWB_BN7aAhbtjA9tDd69noEVbJ4FOaymxg2B5gYaJRshW9BtYo3sMI7g"/>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">James Chen</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-green-500 text-xs">north</span>
+<span class="text-[10px] text-slate-400 uppercase">Up 2 spots</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-black text-sm">2,610</p>
+<p class="text-[10px] text-slate-400 uppercase font-bold">PTS</p>
+</div>
+</div>
+<!-- List Item 5 -->
+<div class="flex items-center gap-4 bg-slate-100 dark:bg-card-dark p-3 rounded-xl border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-lg font-black text-slate-400 w-6">05</span>
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-300">
+<img class="w-full h-full object-cover" data-alt="User avatar rank 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE-NpXug3Xz2z5Q99VPv5jDbF2g_JylH5q5dd1itbrvsGd2tc2908WM4Zf-Vuhg1-GV5-yeOE6jU0qvSgj_mkrj_KCdVYqqoHPqJJiCEY1ZQrL-fkJgbJ_tzevTNUeb2CQeKjZ1wpyAaZmSHY79gJ0xekEOKKds4Clf8uX19Mjw0ZovazAr1LphrYCjKEmTsQ6J8NR7ThFHA4emeSD-_cMtY3KGLEi0yh0RIppC9HiT4NXtQNi2XrqJWpgDXQ80r79SzwbvsMmAac"/>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Sarah Jenkins</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-slate-500 text-xs">remove</span>
+<span class="text-[10px] text-slate-400 uppercase">Steady</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-black text-sm">2,595</p>
+<p class="text-[10px] text-slate-400 uppercase font-bold">PTS</p>
+</div>
+</div>
+<!-- List Item 6 -->
+<div class="flex items-center gap-4 bg-slate-100 dark:bg-card-dark p-3 rounded-xl border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-lg font-black text-slate-400 w-6">06</span>
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-300">
+<img class="w-full h-full object-cover" data-alt="User avatar rank 6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYY7qNS4IjWdm5sZVHAJ0PP9UH22OXbBAJsR49Qq35POTDYGoNLRXGaGYxt9OjLE_2Up1rMgftfgRsvb2JO8Tr1D4Hxpn--sIHtuV-8HdmqGMhs_fvroGI_Ngqyvb3amIt0Pxk8dw12uRzU-on_cB0iM7YGXSy98tf0Exy_mO5ZDbPeeYN1XxNr0c-3DvcWsIu7hLkJkqY1DwySSjGxB1rmBzHMAKUoSPFaZLb0Z-IOZ__a8PU5MXb7IRowpBKIsXg40Cc94vchAk"/>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Marcus Drago</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-red-500 text-xs">south</span>
+<span class="text-[10px] text-slate-400 uppercase">Down 1 spot</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-black text-sm">2,480</p>
+<p class="text-[10px] text-slate-400 uppercase font-bold">PTS</p>
+</div>
+</div>
+<!-- List Item 7 -->
+<div class="flex items-center gap-4 bg-slate-100 dark:bg-card-dark p-3 rounded-xl border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-lg font-black text-slate-400 w-6">07</span>
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-300">
+<img class="w-full h-full object-cover" data-alt="User avatar rank 7" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwNIoOG0ildGsyBtFN3hDcnEcD-s-NyR3brOET5hcD22njLj0Svj6UQs-__thYtiDIttoEeam8uXJeeKRvXov7KLvR-BRgMqMMrhAyVhH4Q01CoEHR5VNjnawLHLwZhhFR5qQkekdjQgLJhnCLkhUThDtLgr-GkEQYVO4r9uSKAYxlVp2r_-SGSebDSYtmM56cxVsyfiGvSwH3hJtGnsTdCO3nJY9Du9EKkAYVCbvL5REdC67MAI5vB2-Ple5FH5-MaubDoc9qD-M"/>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Lila Vance</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-green-500 text-xs">north</span>
+<span class="text-[10px] text-slate-400 uppercase">Up 4 spots</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-black text-sm">2,320</p>
+<p class="text-[10px] text-slate-400 uppercase font-bold">PTS</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Current User Status Footer -->
+<footer class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-white/10">
+<div class="max-w-md mx-auto">
+<div class="flex items-center gap-4 bg-primary/10 dark:bg-primary/20 p-4 rounded-2xl border border-primary/30 ring-1 ring-primary/20">
+<div class="flex flex-col items-center justify-center bg-primary text-background-dark w-12 h-12 rounded-xl font-black text-lg">
+                    137
+                </div>
+<div class="flex-1">
+<p class="font-bold text-primary text-sm uppercase tracking-tight">Your Current Rank</p>
+<p class="font-extrabold text-lg leading-none">You (Alex S.)</p>
+</div>
+<div class="text-right">
+<p class="font-black text-xl text-primary">1,120</p>
+<p class="text-[10px] font-bold opacity-70 uppercase">Total Points</p>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

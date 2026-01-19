@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#111417",
+                        "card-dark": "#1D2124",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .unread-glow {
+            box-shadow: 0 0 8px rgba(0, 204, 197, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-black dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-black dark:text-white text-sm font-bold leading-tight tracking-[0.2em] flex-1 text-center pr-12">NOTIFICATIONS</h2>
+</div>
+</div>
+<div class="max-w-md mx-auto px-4 pb-20">
+<!-- Tabs -->
+<div class="mt-4 mb-6">
+<div class="flex border-b border-black/10 dark:border-white/10 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[2px] border-b-primary text-black dark:text-white pb-3 pt-2" href="#">
+<p class="text-xs font-bold tracking-widest uppercase">All</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[2px] border-b-transparent text-black/40 dark:text-white/40 pb-3 pt-2" href="#">
+<p class="text-xs font-bold tracking-widest uppercase">Matches</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[2px] border-b-transparent text-black/40 dark:text-white/40 pb-3 pt-2" href="#">
+<p class="text-xs font-bold tracking-widest uppercase">Rewards</p>
+</a>
+</div>
+</div>
+<!-- Section: Today -->
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-black/50 dark:text-white/50 text-[10px] font-bold uppercase tracking-[0.15em]">Today</h3>
+<span class="text-primary text-[10px] font-bold uppercase tracking-wider cursor-pointer">Mark all as read</span>
+</div>
+<!-- ListItem: Match Alert (Priority) -->
+<div class="relative mb-3 group">
+<div class="flex items-start gap-4 bg-white dark:bg-card-dark p-4 rounded-xl border border-black/5 dark:border-white/5 transition-all hover:border-primary/30">
+<div class="relative">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/10 shrink-0 size-12">
+<span class="material-symbols-outlined">sports_score</span>
+</div>
+<div class="absolute -top-1 -right-1 size-3 bg-primary rounded-full border-2 border-white dark:border-card-dark unread-glow"></div>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start mb-1">
+<p class="text-black dark:text-white text-xs font-bold uppercase tracking-wider">Match Starting Soon</p>
+<p class="text-black/40 dark:text-white/40 text-[10px] font-medium uppercase">15m ago</p>
+</div>
+<p class="text-black/70 dark:text-white/70 text-sm leading-relaxed mb-3">USA vs England kicks off in 15 minutes. Get your final predictions in to boost your ranking!</p>
+<div class="flex gap-2">
+<button class="bg-primary px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-tighter text-black">Make Prediction</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ListItem: Points Awarded -->
+<div class="relative mb-3 group">
+<div class="flex items-start gap-4 bg-white dark:bg-card-dark p-4 rounded-xl border border-black/5 dark:border-white/5 opacity-80">
+<div class="text-white/40 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 shrink-0 size-12">
+<span class="material-symbols-outlined text-yellow-500">military_tech</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start mb-1">
+<p class="text-black dark:text-white text-xs font-bold uppercase tracking-wider">Points Awarded</p>
+<p class="text-black/40 dark:text-white/40 text-[10px] font-medium uppercase">2h ago</p>
+</div>
+<p class="text-black/70 dark:text-white/70 text-sm leading-relaxed">Your prediction for Argentina vs France earned you <span class="text-primary font-bold">500 XP</span> and a Top 10% badge.</p>
+</div>
+</div>
+</div>
+<!-- Section: Yesterday -->
+<h3 class="text-black/50 dark:text-white/50 text-[10px] font-bold uppercase tracking-[0.15em] mb-4 mt-8">Yesterday</h3>
+<!-- ListItem: Chat Message -->
+<div class="relative mb-3 group">
+<div class="flex items-start gap-4 bg-white dark:bg-card-dark p-4 rounded-xl border border-black/5 dark:border-white/5 transition-all">
+<div class="relative">
+<div class="text-white/40 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 shrink-0 size-12 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar for Leo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsTzLyhkjYI_wWnjs-_terHnSsQGxbTPz4lLdFH4Actkl87-N2GHPCxy730Ku5g8z4EmjL-M6PyGhneJtfRRB7aaAO-oPRV1AeBoDM9tUw8UFsiNtlAq7ILxoyhWT3IwZJ5bBpFBftS5KyhFPaM3yGZs36ZeBkCJEth5Lw7k5nCNz2IEGsMnZl67fheyYoE8bnKm-0o2_9P_EJ1w_znvJ2r2Fwc99MELPxxhxstruQkJx9aqzTEIBsMfu3Z8J69FUvNwpMIdtoCp0"/>
+</div>
+<div class="absolute -top-1 -right-1 size-3 bg-primary rounded-full border-2 border-white dark:border-card-dark unread-glow"></div>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start mb-1">
+<p class="text-black dark:text-white text-xs font-bold uppercase tracking-wider">New Chat Message</p>
+<p class="text-black/40 dark:text-white/40 text-[10px] font-medium uppercase">Yesterday</p>
+</div>
+<p class="text-black/70 dark:text-white/70 text-sm leading-relaxed mb-3"><span class="font-bold text-black dark:text-white">Leo</span>: "Are we ready for the knockout stages? I've got my money on the underdogs."</p>
+<div class="flex gap-2">
+<button class="bg-black/5 dark:bg-white/5 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-tighter text-black/60 dark:text-white/60">Reply</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ListItem: Tournament Update -->
+<div class="relative mb-3 group">
+<div class="flex items-start gap-4 bg-white dark:bg-card-dark p-4 rounded-xl border border-black/5 dark:border-white/5 opacity-80">
+<div class="text-white/40 flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 shrink-0 size-12">
+<span class="material-symbols-outlined">emoji_events</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex justify-between items-start mb-1">
+<p class="text-black dark:text-white text-xs font-bold uppercase tracking-wider">Tournament Update</p>
+<p class="text-black/40 dark:text-white/40 text-[10px] font-medium uppercase">Yesterday</p>
+</div>
+<p class="text-black/70 dark:text-white/70 text-sm leading-relaxed">Knockout stage brackets are now live! Check the potential path to the finals.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Padding for iOS Home Indicator -->
+<div class="h-10"></div>
+</div>
+<!-- Tab Bar (Mockup for context) -->
+<div class="fixed bottom-0 left-0 right-0 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-black/5 dark:border-white/5 flex justify-around items-center py-4 px-6 z-50">
+<span class="material-symbols-outlined text-black/40 dark:text-white/40">home</span>
+<span class="material-symbols-outlined text-black/40 dark:text-white/40">leaderboard</span>
+<div class="size-12 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/20 -mt-10 border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-black font-bold">add</span>
+</div>
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="material-symbols-outlined text-black/40 dark:text-white/40">person</span>
+</div>
+</body></html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>127 Team Stats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#fafafa",
+                        "background-dark": "#16191d",
+                        "card-dark": "#23272d",
+                        "accent-blue": "#2e88c7"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-effect {
+            background: rgba(35, 39, 45, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .bento-large {
+            grid-column: span 2;
+        }
+        .radar-line {
+            stroke-dasharray: 4;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 glass-effect px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white cursor-pointer" data-icon="arrow_back_ios" data-size="24px">arrow_back_ios</span>
+</div>
+<h1 class="text-white text-lg font-extrabold tracking-tight uppercase">127 Team Stats</h1>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="ios_share" data-size="24px">ios_share</span>
+</button>
+</nav>
+<main class="p-4 max-w-md mx-auto space-y-6">
+<!-- Squad Summary Header -->
+<header class="flex items-center gap-5 p-4 rounded-xl bg-card-dark border border-white/5 shadow-2xl relative overflow-hidden group">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all"></div>
+<div class="relative w-24 h-24 rounded-lg overflow-hidden border-2 border-primary/30">
+<div class="w-full h-full bg-cover bg-center" data-alt="Futuristic esports team profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXQTmffUreY5I68RkzGbtNgSiJQ7Luzh_WtlckA5r1rlP-91VDXRlk1rvp-nX2mgA-dwBE56yljVY5l--syuSsYmsXzh2syDu9xK-k3mLWd8ayuPI2Fn0OTCVwFR7o7FTmWuGhYrFkghQUM83XkayOPxEhOinX6vqGV6rJaRsoqXJcYD7-Pmk2D3-Qf42rN4paVUCvlUd2IOXUUKLLfcixgQpTT1NGFuNSm7wpXFabBeBXrcK7SMeOoA6V2LN4DyyBIl1Bk3MNJR4");'></div>
+</div>
+<div class="flex flex-col">
+<span class="text-primary text-[10px] font-extrabold tracking-widest uppercase mb-1">Elite Division</span>
+<h2 class="text-white text-2xl font-extrabold leading-tight">Apex Predictors</h2>
+<div class="flex items-center gap-3 mt-1">
+<p class="text-slate-400 text-sm font-medium"><span class="text-white">Rank:</span> #1,240</p>
+<div class="w-1 h-1 rounded-full bg-slate-600"></div>
+<p class="text-slate-400 text-sm font-medium"><span class="text-white">XP:</span> 14.2k</p>
+</div>
+</div>
+</header>
+<!-- Bento Grid Analytics -->
+<div class="bento-grid">
+<!-- Quick Stats Tiles -->
+<div class="bg-card-dark p-5 rounded-xl border border-white/5 flex flex-col justify-between h-32">
+<p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Win Rate</p>
+<div class="flex flex-col">
+<span class="text-white text-3xl font-extrabold tracking-tight">68%</span>
+<span class="text-primary text-xs font-bold">+2.4% vs Avg</span>
+</div>
+</div>
+<div class="bg-card-dark p-5 rounded-xl border border-white/5 flex flex-col justify-between h-32">
+<p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Perfects</p>
+<div class="flex flex-col">
+<span class="text-white text-3xl font-extrabold tracking-tight">12</span>
+<span class="text-accent-blue text-xs font-bold">Top 1% Global</span>
+</div>
+</div>
+<!-- Radar Chart Module (Large) -->
+<section class="bento-large bg-card-dark rounded-xl border border-white/5 p-6 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-extrabold">Prediction Radar</h3>
+<p class="text-slate-400 text-xs font-medium">Categorical accuracy distribution</p>
+</div>
+<span class="bg-primary/20 text-primary px-2 py-1 rounded text-[10px] font-extrabold tracking-widest uppercase">Live Data</span>
+</div>
+<div class="relative w-full aspect-square flex items-center justify-center py-4">
+<!-- SVG Radar Mockup -->
+<svg class="w-full h-full max-h-64" viewbox="0 0 200 200">
+<!-- Grid Lines -->
+<polygon fill="none" points="100,20 180,80 150,170 50,170 20,80" stroke="#333" stroke-width="1"></polygon>
+<polygon fill="none" points="100,50 150,85 130,145 70,145 50,85" stroke="#333" stroke-width="1"></polygon>
+<polygon fill="none" points="100,80 120,95 110,120 90,120 80,95" stroke="#333" stroke-width="1"></polygon>
+<!-- Data Shape -->
+<polygon fill="rgba(0, 204, 197, 0.3)" points="100,30 170,85 130,160 80,150 40,70" stroke="#00ccc5" stroke-width="2"></polygon>
+<!-- Labels (Abstracted positions) -->
+<text fill="#999" font-family="Epilogue" font-size="8" font-weight="bold" text-anchor="middle" x="100" y="15">OUTCOME</text>
+<text fill="#999" font-family="Epilogue" font-size="8" font-weight="bold" text-anchor="end" x="195" y="85">MARGIN</text>
+<text fill="#999" font-family="Epilogue" font-size="8" font-weight="bold" text-anchor="middle" x="155" y="185">SCORERS</text>
+<text fill="#999" font-family="Epilogue" font-size="8" font-weight="bold" text-anchor="middle" x="45" y="185">CARDS</text>
+<text fill="#999" font-family="Epilogue" font-size="8" font-weight="bold" text-anchor="start" x="5" y="85">CORNERS</text>
+</svg>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-white/5">
+<div>
+<p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">Strength</p>
+<p class="text-white text-sm font-bold">Outcome Timing</p>
+</div>
+<div>
+<p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">Opportunity</p>
+<p class="text-white text-sm font-bold">Corner Count</p>
+</div>
+</div>
+</section>
+<!-- Points Progress Module (Large) -->
+<section class="bento-large bg-card-dark rounded-xl border border-white/5 p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-white text-lg font-extrabold">Points Progress</h3>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] text-slate-400 font-bold uppercase">You</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-slate-600"></div>
+<span class="text-[10px] text-slate-400 font-bold uppercase">Avg</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Bar Chart Rows -->
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] text-slate-500 font-bold mb-1">
+<span>MATCHDAY 14</span>
+<span class="text-white">+420 PTS</span>
+</div>
+<div class="w-full h-3 bg-white/5 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 85%"></div>
+</div>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="bg-slate-600 h-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] text-slate-500 font-bold mb-1">
+<span>MATCHDAY 13</span>
+<span class="text-white">+310 PTS</span>
+</div>
+<div class="w-full h-3 bg-white/5 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 65%"></div>
+</div>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="bg-slate-600 h-full" style="width: 50%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] text-slate-500 font-bold mb-1">
+<span>MATCHDAY 12</span>
+<span class="text-white">+550 PTS</span>
+</div>
+<div class="w-full h-3 bg-white/5 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 95%"></div>
+</div>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="bg-slate-600 h-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Metric Breakdown Section Header -->
+<div class="flex items-center justify-between pt-4">
+<h3 class="text-white text-xl font-extrabold tracking-tight">Match History</h3>
+<button class="text-primary text-xs font-bold uppercase tracking-widest">View All</button>
+</div>
+<!-- Recent Match Performance List -->
+<div class="space-y-3 pb-24">
+<div class="flex items-center justify-between p-4 bg-card-dark rounded-xl border-l-4 border-l-primary border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-white/5 rounded-lg">
+<span class="material-symbols-outlined text-slate-400" data-icon="stadium">stadium</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">GER vs ESP</p>
+<p class="text-slate-500 text-[10px] font-medium uppercase tracking-wider">Quarter Final • July 5</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-extrabold">+1,200</p>
+<div class="flex items-center justify-end gap-1">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<p class="text-primary text-[10px] font-bold uppercase">Perfect Score</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-card-dark rounded-xl border-l-4 border-l-accent-blue border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center bg-white/5 rounded-lg">
+<span class="material-symbols-outlined text-slate-400" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">ENG vs SUI</p>
+<p class="text-slate-500 text-[10px] font-medium uppercase tracking-wider">Quarter Final • July 6</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-extrabold">+450</p>
+<div class="flex items-center justify-end gap-1">
+<span class="w-1 h-1 rounded-full bg-accent-blue"></span>
+<p class="text-accent-blue text-[10px] font-bold uppercase">Outcome Hit</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Tab Bar -->
+<nav class="fixed bottom-0 w-full glass-effect border-t border-white/10 px-6 py-4 flex justify-between items-center z-50">
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="home" data-size="28px">home</span>
+</button>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted" data-size="28px">format_list_bulleted</span>
+</button>
+<div class="relative -top-8">
+<button class="bg-primary w-14 h-14 rounded-full shadow-[0_0_20px_rgba(0,204,197,0.5)] flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold" data-icon="add" data-size="32px">add</span>
+</button>
+</div>
+<button class="text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bar_chart" data-size="28px">bar_chart</span>
+</button>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="person" data-size="28px">person</span>
+</button>
+</nav>
+</body></html>

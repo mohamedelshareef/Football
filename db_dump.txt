@@ -1,0 +1,57 @@
+          section          
+---------------------------
+ --- USERS (Sample 10) ---
+(1 row)
+
+           displayName            |  phone   | totalPoints 
+----------------------------------+----------+-------------
+ User 23 (Rhinos Athletic)        | 90000023 |          11
+ User 15 (Falcons City)           | 90000015 |          11
+ User 4 (Eagles FC)               | 90000004 |          10
+ User 21 (Capt - Rhinos Athletic) | 90000021 |           9
+ User 18 (Tigers Town)            | 90000018 |           7
+ User 25 (Rhinos Athletic)        | 90000025 |           7
+ User 2 (Eagles FC)               | 90000002 |           7
+ User 5 (Eagles FC)               | 90000005 |           6
+ User 22 (Rhinos Athletic)        | 90000022 |           6
+ User 16 (Capt - Tigers Town)     | 90000016 |           6
+(10 rows)
+
+             section             
+---------------------------------
+ --- TEAM STANDINGS (Sample) ---
+(1 row)
+
+      name       |  code  | isPublic 
+-----------------+--------+----------
+ Eagles FC       | ZKUYJV | t
+ Lions United    | L1S2H1 | t
+ Falcons City    | FMAFUN | t
+ Tigers Town     | 2IORVX | t
+ Rhinos Athletic | SJUE1E | t
+ France          | 4SC5V3 | t
+ Germany         | SYSB1V | t
+ Spain           | 0YMKDJ | t
+ Italy           | 17CYIO | t
+ Brazil          | CQU34D | t
+(10 rows)
+
+              section              
+-----------------------------------
+ --- MATCH RESULTS (Sample 10) ---
+(1 row)
+
+  status   | homeScore | awayScore |  home   |  away   
+-----------+-----------+-----------+---------+---------
+ SCHEDULED |           |           | Morocco | Egypt
+ SCHEDULED |           |           | Korea   | Japan
+ SCHEDULED |           |           | Italy   | Brazil
+ SCHEDULED |           |           | Egypt   | Morocco
+ SCHEDULED |           |           | Japan   | Korea
+ SCHEDULED |           |           | Spain   | Italy
+ SCHEDULED |           |           | Morocco | Egypt
+ SCHEDULED |           |           | Korea   | Japan
+ SCHEDULED |           |           | Germany | Spain
+ SCHEDULED |           |           | Egypt   | Morocco
+(10 rows)
+

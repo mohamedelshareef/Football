@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>128 Home Dash - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface": "#1b2728",
+                        "accent-gold": "#FFD700"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(15, 34, 35, 0.85);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(154, 186, 188, 0.1);
+        }
+        .bento-card {
+            background: #1b2728;
+            border: 1px solid rgba(154, 186, 188, 0.1);
+            box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.3);
+        }
+        .ambient-glow {
+            position: relative;
+        }
+        .ambient-glow::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(0, 194, 204, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-white min-h-screen pb-24">
+<!-- Header Section -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-6 pb-2 justify-between sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-10 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30">
+<div class="bg-center bg-no-repeat aspect-square bg-cover w-full h-full" data-alt="User profile avatar close up" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGXTOICYb1fOBXmlx4Mcpz_xbTI07qA2vJzuJwV5UaKZfme9HvDywETSrHk19jbTxTv8oMaUGjFmCFi5dQ_ioxQ6sc8UB3crEnc5dkwKoNc-Z8yNUD3NJcVvMo8kXTT1DQcP5iUnErw0gVRwY4Va9aS9l3Nc1Hyb8utBuWi9Ss8lFJYNRXaZKjkfJsc8w9OnW5fj9OIXoN3dlUQt7wTic1CFiXNcGfS6KWitcxCkP_ivNqJLeBwTZusrSOd35nzV6pS3bLPvC9AJE");'>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-[#9ababc] uppercase tracking-widest font-bold">Welcome back</p>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Alex Rivera</h2>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-xl bg-surface text-white">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+</div>
+</header>
+<!-- Stats Bento Grid -->
+<div class="flex flex-wrap gap-4 px-6 py-4">
+<div class="flex min-w-[140px] flex-1 flex-col gap-2 rounded-xl border border-[#395456] p-4 bg-surface ambient-glow">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-accent-gold">emoji_events</span>
+<span class="text-[10px] bg-accent-gold/10 text-accent-gold px-2 py-0.5 rounded-full font-bold">TOP 5%</span>
+</div>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">#1,240</p>
+<p class="text-[#9ababc] text-xs font-medium uppercase tracking-wider">Global Rank</p>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-2 rounded-xl border border-[#395456] p-4 bg-surface ambient-glow">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">+240 XP</span>
+</div>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">4,250</p>
+<p class="text-[#9ababc] text-xs font-medium uppercase tracking-wider">Total Points</p>
+</div>
+</div>
+<!-- Hero 'Next Match' Section -->
+<div class="px-6 pb-2 pt-4">
+<h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+            Featured Match
+        </h3>
+<div class="flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-2xl bg-[#1b2728] border border-white/5">
+<div class="relative w-full h-48 bg-center bg-no-repeat bg-cover flex items-center justify-around px-8" data-alt="Wide shot of a stadium with motion blur" style='background-image: linear-gradient(rgba(15, 34, 35, 0.4), rgba(15, 34, 35, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBMOI7RqHg6UooXcZcxI7GcdATefVM26oG9MHVyXNntTEuGBfY4teHjeCAHG3kJVti3dHc4T045Sw8BBgB8JS_zuiV9GfdseakbEttZptmaoHp_n-2GrM66dQACDhqNexrvjN4e9RPpeqPRf0VljL4g6bnxpL0nSS6Z3EH-JBnOjCRlfYR9Oc3gxqU5LG_4m8XU6UQpobN_a-u3ofCarfJOCPAt47oMyC0EtGA_X57sXGtQDm3MOdwhSFpbTWDQvRrf7OoGzlirw4");'>
+<!-- Team A -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+<div class="size-10 bg-center bg-no-repeat bg-contain" data-alt="USA Flag Circle" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCl7NKpld6Pd5glPhMhafWlQd5m8aL4I74gfjDSxvuyGZLmQWfED8-J0WElOYEnFMut5QAaIY-7zz4wppTxOBSSllhl490TyDvq1ffJ2afOPSZ1ITZizJORPAwAy5-PSZyTPCNSlJnSSK1yH5U9d3Mgx5iUmYd-qip9-6Bq-tMcC_j6xBXqjTVpxOKqP68yYp68OTfw1Fv2Z4Smcsiv7wqlVELRw2K7uP5L2VlviwjITH0qp8xq-Q5AMTSBfjtk05HXAsdjqAJr34s')"></div>
+</div>
+<span class="text-white font-bold text-xs">USA</span>
+</div>
+<div class="text-primary font-black text-2xl italic">VS</div>
+<!-- Team B -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+<div class="size-10 bg-center bg-no-repeat bg-contain" data-alt="England Flag Circle" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPBH82TW-MolAE9BTBzLIoSjPdDiVacec4tK6vdQbefgI2zdd0nf1_v9_f5IWhzPYoaHfIgIUAygNfbrhxv4AJgpJ0yCWrjrwLsUaUnKTID0nW6oBfeEaUAYE5Ec0VB8vQS1FZbyxcw3umVWeyLdsOFy2DHv54Sx6AhghO9b3eNQ6BzdZb5dbyZpQGFq0ALHKBL55ZyDC84O4iStPC-q69dh4TDE_QVqobFQUjgyTLFVF_aKgIAwGouv_Qu_ozKKrYtE1W2RjJZ28')"></div>
+</div>
+<span class="text-white font-bold text-xs">ENG</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="text-[10px] text-white/60 font-bold uppercase tracking-tighter">MetLife Stadium • Group B</span>
+</div>
+</div>
+<div class="p-6 bg-[#1b2728]">
+<div class="flex justify-between items-center mb-6">
+<div>
+<p class="text-white text-xl font-bold leading-tight tracking-tight">USA vs. ENGLAND</p>
+<p class="text-primary text-xs font-bold mt-1">Predictions close soon</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-background-dark font-black px-6 py-3 rounded-xl transition-all shadow-lg shadow-primary/20">
+                        PREDICT
+                    </button>
+</div>
+<!-- Timer Component -->
+<div class="flex gap-3">
+<div class="flex flex-1 flex-col items-center gap-2">
+<div class="flex h-12 w-full items-center justify-center rounded-lg bg-background-dark/50 border border-white/5">
+<p class="text-white text-lg font-bold">02</p>
+</div>
+<p class="text-[#9ababc] text-[10px] font-bold uppercase tracking-widest">Hrs</p>
+</div>
+<div class="flex flex-1 flex-col items-center gap-2">
+<div class="flex h-12 w-full items-center justify-center rounded-lg bg-background-dark/50 border border-white/5">
+<p class="text-white text-lg font-bold">45</p>
+</div>
+<p class="text-[#9ababc] text-[10px] font-bold uppercase tracking-widest">Min</p>
+</div>
+<div class="flex flex-1 flex-col items-center gap-2">
+<div class="flex h-12 w-full items-center justify-center rounded-lg bg-background-dark/50 border border-white/5">
+<p class="text-white text-lg font-bold text-primary">12</p>
+</div>
+<p class="text-[#9ababc] text-[10px] font-bold uppercase tracking-widest">Sec</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Row -->
+<div class="px-6 py-6 overflow-x-auto no-scrollbar">
+<div class="flex gap-4 min-w-max">
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-2xl bg-surface border border-white/5 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary">card_giftcard</span>
+</div>
+<span class="text-[11px] font-bold text-[#9ababc]">Rewards</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-2xl bg-surface border border-white/5 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+</div>
+<span class="text-[11px] font-bold text-[#9ababc]">Rules</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-2xl bg-surface border border-white/5 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary">group_add</span>
+</div>
+<span class="text-[11px] font-bold text-[#9ababc]">Invite</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-2xl bg-surface border border-white/5 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<span class="text-[11px] font-bold text-[#9ababc]">History</span>
+</div>
+</div>
+</div>
+<!-- Live Feed Section -->
+<div class="px-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white text-lg font-bold leading-tight tracking-tight">Live Feed</h3>
+<button class="text-primary text-xs font-bold uppercase tracking-widest">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface border border-white/5">
+<div class="size-10 rounded-lg bg-background-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">trending_up</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-sm font-bold">Trending Prediction</p>
+<p class="text-[#9ababc] text-xs">78% of users predicted England to win by 2 goals.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface border border-white/5">
+<div class="size-10 rounded-lg bg-background-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-accent-gold text-xl">workspace_premium</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-sm font-bold">New Badge Unlocked!</p>
+<p class="text-[#9ababc] text-xs">You've reached 'Expert Predictor' status.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Persistent Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 h-20 glass-nav z-50 flex items-center justify-around px-4">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold uppercase">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ababc]">
+<span class="material-symbols-outlined">sports_soccer</span>
+<span class="text-[10px] font-bold uppercase">Matches</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ababc]">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-[10px] font-bold uppercase">Rank</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ababc]">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-bold uppercase">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9ababc]">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase">Profile</span>
+</button>
+</nav>
+<!-- Navigation Safe Area Spacing -->
+<div class="h-10 bg-transparent"></div>
+</body></html>

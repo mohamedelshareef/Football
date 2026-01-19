@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>109 OTP Error - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "error-red": "#E03636",
+                        "background-light": "#fafaf9",
+                        "background-dark": "#111317",
+                        "surface-dark": "#1C2026",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .modal-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<!-- Background Mock (The screen behind the modal) -->
+<div class="fixed inset-0 flex flex-col p-6 pointer-events-none opacity-40">
+<div class="flex items-center justify-between mb-8">
+<span class="material-symbols-outlined text-white">arrow_back_ios</span>
+<span class="font-bold text-lg">Verification</span>
+<div class="w-6"></div>
+</div>
+<div class="mt-12 space-y-4">
+<h1 class="text-3xl font-bold">Enter OTP</h1>
+<p class="text-gray-400">We sent a 6-digit code to your phone.</p>
+<div class="flex gap-3 mt-8">
+<div class="w-12 h-14 bg-surface-dark border border-gray-700 rounded-lg"></div>
+<div class="w-12 h-14 bg-surface-dark border border-gray-700 rounded-lg"></div>
+<div class="w-12 h-14 bg-surface-dark border border-gray-700 rounded-lg"></div>
+<div class="w-12 h-14 bg-surface-dark border border-primary/50 rounded-lg"></div>
+<div class="w-12 h-14 bg-surface-dark border border-gray-800 rounded-lg"></div>
+<div class="w-12 h-14 bg-surface-dark border border-gray-800 rounded-lg"></div>
+</div>
+</div>
+</div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-6 glass-blur bg-black/60">
+<!-- Modal Container -->
+<div class="w-full max-w-[340px] bg-surface-dark dark:bg-surface-dark rounded-xl modal-shadow overflow-hidden flex flex-col items-center">
+<!-- Handle (Decorative for BottomSheet style modal) -->
+<div class="w-full flex justify-center pt-3">
+<div class="h-1.5 w-10 rounded-full bg-white/10"></div>
+</div>
+<!-- Content Container -->
+<div class="p-8 flex flex-col items-center w-full">
+<!-- Refined Warning Icon -->
+<div class="mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-error-red/10 border border-error-red/20">
+<span class="material-symbols-outlined text-error-red !text-4xl" style="font-variation-settings: 'wght' 200;">
+                        report
+                    </span>
+</div>
+<!-- HeadlineText -->
+<h3 class="text-white tracking-tight text-2xl font-bold leading-tight text-center pb-2">
+                    Security Limit
+                </h3>
+<!-- BodyText -->
+<p class="text-gray-400 text-base font-normal leading-relaxed pb-8 text-center px-2">
+                    Too many attempts. Please try again later for your account protection.
+                </p>
+<!-- SingleButton -->
+<div class="w-full">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-primary text-background-dark text-base font-bold leading-normal tracking-wide transition-transform active:scale-95">
+<span class="truncate uppercase tracking-widest">OK</span>
+</button>
+</div>
+</div>
+<!-- World Cup Branding Accent -->
+<div class="w-full h-1 bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+</div>
+</div>
+<!-- Decorative Elements (Mobile UI indicators) -->
+<div class="fixed top-0 left-0 w-full h-12 flex items-center justify-between px-8 text-[11px] font-bold z-50 text-white/80">
+<div>9:41</div>
+<div class="flex gap-1.5 items-center">
+<span class="material-symbols-outlined !text-[14px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined !text-[14px]">wifi</span>
+<span class="material-symbols-outlined !text-[18px]">battery_full</span>
+</div>
+</div>
+<div class="fixed bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full z-50"></div>
+</body></html>

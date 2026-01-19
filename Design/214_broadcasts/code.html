@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Screen 214: Broadcasts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f9fafb",
+                        "background-dark": "#17191c",
+                        "surface-dark": "#1e2124",
+                        "border-dark": "#32373d",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .ios-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #32373d;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-border-dark">
+<div class="flex items-center p-4 justify-between max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="text-lg font-extrabold leading-tight tracking-tight">214 Broadcasts</h1>
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">New Campaign</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-full bg-surface-dark border border-border-dark text-white hover:border-primary transition-all">
+<span class="material-symbols-outlined">folder_open</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="flex-1 overflow-y-auto pb-32 max-w-xl mx-auto w-full px-4">
+<!-- Preview Indicator -->
+<div class="mt-6 mb-4 flex justify-between items-end">
+<div>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Draft Status</h3>
+<p class="text-xs text-slate-400">Autosaved 2m ago</p>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                Live Preview
+            </button>
+</div>
+<!-- Section: Content -->
+<section class="space-y-4">
+<!-- TextField: Notification Title -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold pl-1">Push Title</label>
+<div class="relative">
+<input class="w-full h-14 bg-white dark:bg-surface-dark border border-gray-200 dark:border-border-dark rounded-xl px-4 text-base focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-500" placeholder="e.g. 🏆 Big Win Expected Tonight!" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">24/50</div>
+</div>
+</div>
+<!-- Composer: Rich Text Editor -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold pl-1">Message Body</label>
+<div class="flex flex-col border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<!-- Toolbar -->
+<div class="flex items-center justify-between p-2 border-b border-gray-100 dark:border-border-dark bg-gray-50 dark:bg-black/20">
+<div class="flex items-center gap-1">
+<button class="p-2 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">format_bold</span>
+</button>
+<button class="p-2 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">format_italic</span>
+</button>
+<button class="p-2 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</button>
+<div class="w-px h-6 bg-gray-300 dark:bg-border-dark mx-1"></div>
+<button class="p-2 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span>
+</button>
+</div>
+<button class="px-2 py-1 text-[10px] font-bold bg-white dark:bg-border-dark rounded border border-gray-200 dark:border-white/10 uppercase tracking-tighter">
+                            Add Variable
+                        </button>
+</div>
+<!-- Text Area -->
+<div class="flex min-h-[160px]">
+<div class="w-12 pt-5 flex flex-col items-center border-r border-gray-100 dark:border-border-dark opacity-30">
+<span class="text-[10px] font-mono">1</span>
+<span class="text-[10px] font-mono">2</span>
+<span class="text-[10px] font-mono">3</span>
+</div>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 p-4 text-base resize-none placeholder:text-slate-600 custom-scrollbar" placeholder="Draft your broadcast message here..."></textarea>
+</div>
+<!-- Status Bar -->
+<div class="px-4 py-2 flex justify-between items-center text-[11px] text-slate-500 border-t border-gray-100 dark:border-border-dark">
+<span>Characters: 0/160</span>
+<span class="flex items-center gap-1"><span class="size-1.5 rounded-full bg-primary"></span> Editor Ready</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SectionHeader: Audience -->
+<div class="flex items-center justify-between mt-8 mb-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Target Audience</h3>
+<span class="text-[10px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">group</span>
+                12.4k REACH
+            </span>
+</div>
+<!-- Segment Cards -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-start p-4 rounded-xl border-2 border-primary bg-primary/5 text-left group transition-all">
+<div class="size-8 rounded-lg bg-primary flex items-center justify-center text-background-dark mb-3">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<span class="text-sm font-bold block">Active Users</span>
+<span class="text-[10px] opacity-70">Last 24 hours</span>
+</button>
+<button class="flex flex-col items-start p-4 rounded-xl border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark text-left hover:border-slate-500 transition-all">
+<div class="size-8 rounded-lg bg-gray-100 dark:bg-border-dark flex items-center justify-center text-slate-400 mb-3">
+<span class="material-symbols-outlined">stars</span>
+</div>
+<span class="text-sm font-bold block">VIP Tier</span>
+<span class="text-[10px] opacity-70">Paid subscribers</span>
+</button>
+</div>
+<!-- Delivery Logic -->
+<div class="mt-6 p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-border-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">schedule_send</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Delivery Timing</h4>
+<p class="text-xs text-slate-500">Send immediately</p>
+</div>
+</div>
+<div class="flex items-center bg-gray-100 dark:bg-black/30 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold rounded-md bg-white dark:bg-border-dark shadow-sm">NOW</button>
+<button class="px-3 py-1 text-xs font-bold text-slate-500">LATER</button>
+</div>
+</div>
+<!-- Advanced Options Accordion -->
+<div class="mt-4 border-t border-gray-200 dark:border-border-dark pt-4">
+<button class="w-full flex items-center justify-between text-slate-500">
+<span class="text-xs font-bold uppercase tracking-tighter">Advanced Filtering</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-200 dark:border-border-dark px-4 pt-4 pb-8 z-50">
+<div class="max-w-xl mx-auto flex gap-3">
+<button class="flex-1 h-14 rounded-xl border border-gray-200 dark:border-border-dark font-bold text-sm flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all">
+<span class="material-symbols-outlined text-xl">event</span>
+                Schedule
+            </button>
+<button class="flex-[2] h-14 rounded-xl bg-primary text-background-dark font-extrabold text-sm flex items-center justify-center gap-2 ios-shadow active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl">send</span>
+                Send Broadcast
+            </button>
+</div>
+</footer>
+<!-- Verification Banner (Contextual) -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none">
+<div class="bg-primary text-background-dark px-4 py-3 rounded-full flex items-center justify-between shadow-2xl opacity-0 animate-pulse">
+<span class="text-xs font-bold">Targeting 12.4k users</span>
+<span class="material-symbols-outlined text-sm">check_circle</span>
+</div>
+</div>
+</body></html>

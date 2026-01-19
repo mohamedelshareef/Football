@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Language Selection - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "card-dark": "#1d2e2f",
+                        "accent-gold": "#FFD700"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(29, 46, 47, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-card {
+            border: 1px solid #00c2cc;
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.2);
+        }
+        .ambient-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 194, 204, 0.15) 0%, rgba(15, 34, 35, 0) 70%);
+            z-index: -1;
+            filter: blur(40px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col overflow-x-hidden">
+<!-- Background Ambient Glows -->
+<div class="ambient-glow top-[-50px] left-[-100px]"></div>
+<div class="ambient-glow bottom-[100px] right-[-100px]"></div>
+<!-- Top Navigation -->
+<header class="flex items-center p-6 justify-between">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back_ios_new</span>
+</button>
+<div class="flex-1 text-center">
+<span class="text-xs font-bold tracking-[0.2em] uppercase opacity-50">Setup Profile</span>
+</div>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 flex flex-col px-6 pt-8 pb-12 max-w-lg mx-auto w-full">
+<!-- Hero Section -->
+<section class="text-center mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight leading-tight mb-4 dark:text-white">
+                Choose Your <br/><span class="text-primary">Language</span>
+</h1>
+<p class="text-gray-400 text-base max-w-[280px] mx-auto font-medium leading-relaxed">
+                Customize your World Cup 2026 experience.
+            </p>
+</section>
+<!-- Selection Area -->
+<div class="flex flex-col gap-5 mb-auto">
+<!-- English Bento Card -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="lang" type="radio" value="en"/>
+<div class="glass-card active-card peer-checked:active-card p-6 rounded-xl transition-all duration-300 flex items-center justify-between group-hover:bg-white/5">
+<div class="flex flex-col">
+<span class="text-2xl font-bold mb-1">English</span>
+<span class="text-xs text-primary font-semibold uppercase tracking-widest">Universal Mode</span>
+</div>
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-background-dark">
+<span class="material-symbols-outlined text-[20px] font-bold">check</span>
+</div>
+</div>
+</label>
+<!-- Arabic Bento Card -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="lang" type="radio" value="ar"/>
+<div class="glass-card border-transparent peer-checked:active-card p-6 rounded-xl transition-all duration-300 flex items-center justify-between group-hover:bg-white/5">
+<div class="flex flex-col">
+<span class="text-3xl font-bold mb-1" dir="rtl">العربية</span>
+<span class="text-xs text-gray-400 font-semibold uppercase tracking-widest">اللغة الرسمية</span>
+</div>
+<!-- Empty circle for unselected state -->
+<div class="flex items-center justify-center w-8 h-8 rounded-full border-2 border-white/10 opacity-0 peer-checked:opacity-100 peer-checked:bg-primary peer-checked:border-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[20px] font-bold text-background-dark">check</span>
+</div>
+<div class="absolute right-6 flex items-center justify-center w-8 h-8 rounded-full border-2 border-white/10 peer-checked:hidden"></div>
+</div>
+</label>
+</div>
+<!-- Visual Decorative Element (Stadium Shape) -->
+<div class="relative w-full h-32 mt-8 mb-8 overflow-hidden rounded-xl opacity-40">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/20 to-transparent"></div>
+<img class="w-full h-full object-cover" data-alt="Abstract aerial view of a futuristic sports stadium with glowing teal lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd0P3bIN3N9NvGI0cV3WrzRobdlm_GBKTtDnUQCuB6L0svOCxIWa6nnch3LJf3Kq1O4Z1eestI0nQRNT_phe_duQ-f922xD5WOxuc-7zKrp8MiAE6jS-ntNN8KsUTygeM9Avfoo6FvLGrfLG5PIIkXHZ6rk44WNFS6B5hrHH2y7N-_-JhaMmscXTqbCHJF3ErK6YtXDhtyC3f09aEYB0kMEmpT7wRf_A-ttchj5Ou4Mu8YQg2CtlmwxwQfkOnvAMuNC8nt1UWLYHw"/>
+</div>
+<!-- Action Button -->
+<div class="w-full">
+<button class="w-full bg-primary hover:bg-[#00e1eb] text-background-dark font-bold py-5 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-[0_10px_30px_-10px_rgba(0,194,204,0.4)]">
+<span class="text-lg">Continue</span>
+<span class="material-symbols-outlined font-bold">arrow_forward</span>
+</button>
+<p class="text-center text-[10px] text-gray-500 mt-6 uppercase tracking-[0.25em]">
+                Tournament Starts June 2026
+            </p>
+</div>
+</main>
+<!-- Navigation Bar (iOS Indicator Style) -->
+<div class="h-1.5 w-32 bg-white/20 rounded-full mx-auto mb-2 shrink-0"></div>
+</body></html>

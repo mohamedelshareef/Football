@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "accent-gold": "#FFD700",
+                        "surface-dark": "#1d233c",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"],
+                        "body": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(0, 194, 204, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 194, 204, 0.2);
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(0, 194, 204, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto bg-background-light dark:bg-background-dark">
+<!-- Top App Bar / Navigation -->
+<header class="flex items-center justify-between p-6 z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-background-dark text-xl font-bold">trophy</span>
+</div>
+<span class="font-bold tracking-tight text-lg uppercase">Strike</span>
+</div>
+<button class="text-primary text-sm font-bold leading-normal tracking-widest uppercase hover:opacity-80 transition-opacity">
+                Skip
+            </button>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 flex flex-col items-center justify-center px-6">
+<!-- Hero Visual Area -->
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-surface-dark mb-8 group shadow-2xl">
+<!-- Main Illustration Image -->
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dynamic football player kicking ball with digital overlay" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBc8SfZ0CDFDlK8kaCkelJgTvY74BhqKQbBV3tdunP2fUw6-Cpls-G2nlwZIeyOCoC4p_8WfPA5gmZy7Q8LuokNvwdtonxyM9SuwjJ4N8xfWxzpSmRZADT_loyB9HQYbHocbdxHe346elADpd8T2CV0iNyNecDHtLY0-GnhpfLfP69HKuN4HrybF4Ev1l3zRUJaIpu7rvQTDQUUxa_8sx-gP0K3csN0UzhCmdBZd48DNMt_qC_d_TKhBHoWNaGumujMdY7p5S1F3X4");'>
+</div>
+<!-- Dark Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent opacity-80"></div>
+<!-- Floating Cyber UI Elements -->
+<div class="absolute inset-0 p-6 flex flex-col justify-end gap-4">
+<!-- Prediction Card 1 -->
+<div class="glass-panel rounded-lg p-3 w-48 self-start transform -rotate-2 animate-float">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] uppercase font-bold text-primary/80">Match Winner</span>
+<span class="material-symbols-outlined text-xs text-accent-gold">stars</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">ARG</div>
+<div class="flex-1 h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">FRA</div>
+</div>
+</div>
+<!-- Prediction Card 2 -->
+<div class="glass-panel rounded-lg p-3 w-40 self-end transform rotate-3 shadow-xl">
+<div class="text-[10px] uppercase font-bold text-primary/80 mb-1">Final Score</div>
+<div class="text-xl font-bold flex items-center gap-2">
+<span>2</span>
+<span class="text-primary text-xs">-</span>
+<span>1</span>
+</div>
+<div class="absolute -top-2 -right-2 bg-primary rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-xs text-background-dark font-bold">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Typography Block -->
+<div class="text-center w-full max-w-sm">
+<h1 class="text-white tracking-tight text-[36px] font-bold leading-tight pb-4">
+                    Predict <span class="text-primary">&amp;</span> Win
+                </h1>
+<p class="text-slate-400 font-body text-base font-normal leading-relaxed px-2">
+                    Test your football intuition. Make accurate predictions on World Cup 2026 matches and climb the global leaderboard for exclusive rewards.
+                </p>
+</div>
+<!-- Page Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-3 py-8">
+<div class="h-1.5 w-6 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary glow-effect"></div>
+<div class="h-1.5 w-6 rounded-full bg-primary/20"></div>
+</div>
+</main>
+<!-- Footer Actions -->
+<footer class="p-6 pb-12">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold text-lg py-4 rounded-xl transition-all active:scale-[0.98] glow-effect flex items-center justify-center gap-2">
+                Continue
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+<!-- Decorative background elements -->
+<div class="absolute -bottom-20 -left-20 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+</div>
+</body></html>

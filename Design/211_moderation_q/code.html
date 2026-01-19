@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moderation Queue (211)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e2285c",
+                        "background-light": "#f4f4f6",
+                        "background-dark": "#1c1e22",
+                        "card-dark": "#262931",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .cyber-glow {
+            box-shadow: inset 0 0 12px rgba(226, 40, 92, 0.2), 0 0 20px rgba(226, 40, 92, 0.1);
+        }
+        .glass-panel {
+            background: rgba(38, 41, 49, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 glass-panel border-b border-white/5 px-4 py-4">
+<div class="flex items-center justify-between max-w-2xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">admin_panel_settings</span>
+<div>
+<h1 class="text-xl font-extrabold tracking-tight uppercase leading-none">Queue 211</h1>
+<p class="text-[10px] font-bold text-primary/80 tracking-[0.2em] uppercase">Security Level: High</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+<span class="text-primary text-sm font-bold tracking-tighter">211 PENDING</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Filters/Tabs -->
+<nav class="max-w-2xl mx-auto px-4 mt-4">
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-primary text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-primary/20">Critical (42)</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-white/5 text-slate-400 text-xs font-bold uppercase tracking-wider border border-white/5">Spam (156)</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-white/5 text-slate-400 text-xs font-bold uppercase tracking-wider border border-white/5">Harassment (13)</button>
+</div>
+</nav>
+<!-- Moderation List -->
+<main class="max-w-2xl mx-auto p-4 space-y-4 pb-24">
+<!-- Report Card 1 -->
+<div class="bg-card-dark rounded-xl border border-white/5 overflow-hidden shadow-2xl">
+<div class="p-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-yellow-500 text-sm">warning</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Misinformation</span>
+</div>
+<span class="text-[10px] font-medium text-slate-500">2m ago • Report #9482</span>
+</div>
+<div class="p-4">
+<div class="flex items-start gap-4 mb-4">
+<div class="w-10 h-10 rounded bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center border border-white/10 shrink-0">
+<span class="text-xs font-bold text-slate-400">U99</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-sm">@user_99</span>
+<span class="bg-primary/20 text-primary text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-tighter">5 Reports</span>
+</div>
+<div class="bg-black/20 rounded-lg p-3 border-l-2 border-primary">
+<p class="font-sans text-sm text-slate-200 leading-relaxed italic">"This game is rigged, don't trust the odds! Admin is taking our money and buying boats."</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4 text-[11px] text-slate-500 bg-white/5 px-3 py-2 rounded">
+<span class="material-symbols-outlined text-sm">flag</span>
+<span>Reported by <b class="text-slate-300">@mod_scout</b></span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-slate-700/50 hover:bg-slate-700 text-slate-300 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">visibility_off</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Ignore</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">delete</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Delete</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-primary text-white cyber-glow transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">block</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Ban</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Report Card 2 -->
+<div class="bg-card-dark rounded-xl border border-white/5 overflow-hidden shadow-2xl opacity-90">
+<div class="p-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500 text-sm">gavel</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Harassment</span>
+</div>
+<span class="text-[10px] font-medium text-slate-500">8m ago • Report #9481</span>
+</div>
+<div class="p-4">
+<div class="flex items-start gap-4 mb-4">
+<div class="w-10 h-10 rounded bg-gradient-to-br from-indigo-900 to-slate-900 flex items-center justify-center border border-white/10 shrink-0">
+<span class="text-xs font-bold text-indigo-400">BP</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-sm">@bet_pro_42</span>
+<span class="bg-slate-700/50 text-slate-400 text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-tighter">1 Report</span>
+</div>
+<div class="bg-black/20 rounded-lg p-3 border-l-2 border-slate-600">
+<p class="font-sans text-sm text-slate-200 leading-relaxed italic">"Get out of here you loser, you don't know anything about stats. Delete your account now."</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4 text-[11px] text-slate-500 bg-white/5 px-3 py-2 rounded">
+<span class="material-symbols-outlined text-sm">flag</span>
+<span>Reported by <b class="text-slate-300">@user_alpha</b></span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-slate-700/50 hover:bg-slate-700 text-slate-300 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">visibility_off</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Ignore</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">delete</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Delete</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-primary text-white cyber-glow transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">block</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Ban</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Report Card 3 (Phishing) -->
+<div class="bg-card-dark rounded-xl border border-white/5 overflow-hidden shadow-2xl">
+<div class="p-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">link_off</span>
+<span class="text-[10px] font-black uppercase tracking-widest text-slate-400">External Links / Phishing</span>
+</div>
+<span class="text-[10px] font-medium text-slate-500">12m ago • Report #9480</span>
+</div>
+<div class="p-4">
+<div class="flex items-start gap-4 mb-4">
+<div class="w-10 h-10 rounded bg-gradient-to-br from-emerald-900 to-slate-900 flex items-center justify-center border border-white/10 shrink-0">
+<span class="text-xs font-bold text-emerald-400">FK</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-bold text-sm">@free_kicks_bot</span>
+<span class="bg-primary text-white text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-tighter">URGENT</span>
+</div>
+<div class="bg-black/20 rounded-lg p-3 border-l-2 border-primary">
+<p class="font-sans text-sm text-slate-200 leading-relaxed italic">"Win $500 instantly! Just click here: http://get-free-coins.scam/auth?token=823"</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4 text-[11px] text-slate-500 bg-white/5 px-3 py-2 rounded">
+<span class="material-symbols-outlined text-sm">flag</span>
+<span>System Auto-Flag (Link Detector)</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-slate-700/50 hover:bg-slate-700 text-slate-300 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">visibility_off</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Ignore</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">delete</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Delete</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-primary text-white cyber-glow transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">block</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Ban</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<footer class="fixed bottom-0 left-0 right-0 glass-panel border-t border-white/5 pb-8 pt-2">
+<div class="max-w-2xl mx-auto px-6 flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">shield_person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Mod Queue</span>
+</button>
+<div class="w-12 h-12 -mt-8 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-background-dark">
+<span class="material-symbols-outlined text-white">bolt</span>
+</div>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Users</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Config</span>
+</button>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Screen 112: Enable Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f1f1f4",
+                        "background-dark": "#121216",
+                        "card-dark": "#1c1c21",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-effect {
+            background: rgba(28, 28, 33, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-subtle {
+            box-shadow: 0 0 40px -10px rgba(0, 204, 197, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center p-6 overflow-hidden">
+<!-- Abstract Background Element for Depth -->
+<div class="absolute top-[-10%] right-[-10%] w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-80 h-80 bg-primary/5 rounded-full blur-[120px]"></div>
+<!-- Header / Status Bar Area Mockup -->
+<div class="fixed top-0 w-full max-w-[430px] flex justify-between items-center p-6 z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</div>
+</div>
+<div class="text-xs font-medium tracking-widest uppercase opacity-40">Screen 112</div>
+</div>
+<!-- Main Content Card -->
+<div class="relative w-full max-w-[400px] glass-effect rounded-xl p-8 flex flex-col items-center glow-subtle">
+<!-- Hero Icon -->
+<div class="mb-8 relative">
+<div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full"></div>
+<div class="relative w-20 h-20 bg-primary/10 border border-primary/30 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1, 'wght' 300;">
+                        notifications_active
+                    </span>
+</div>
+</div>
+<!-- Headline -->
+<h1 class="text-3xl font-bold tracking-tight text-center mb-4 bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent">
+                Allow Alerts?
+            </h1>
+<!-- Body Text -->
+<p class="text-center text-slate-400 leading-relaxed mb-8 px-2">
+                Never miss a crucial match event. Get instant notifications for World Cup 2026 predictions, goal alerts, and real-time standings.
+            </p>
+<!-- Feature Checklist (Subtle) -->
+<div class="w-full space-y-4 mb-10">
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-lg border border-white/5">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">check</span>
+</div>
+<span class="text-sm font-medium text-slate-200">Real-time match updates</span>
+</div>
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-lg border border-white/5">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">check</span>
+</div>
+<span class="text-sm font-medium text-slate-200">Exclusive prediction tips</span>
+</div>
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-lg border border-white/5">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">check</span>
+</div>
+<span class="text-sm font-medium text-slate-200">Tournament leaderboards</span>
+</div>
+</div>
+<!-- CTA Actions -->
+<div class="w-full space-y-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 rounded-lg transition-all duration-300 shadow-lg shadow-primary/20 active:scale-[0.98]">
+                    Enable Notifications
+                </button>
+<button class="w-full bg-transparent hover:bg-white/5 text-slate-500 font-medium py-4 rounded-lg transition-all duration-300 active:scale-[0.98]">
+                    Maybe Later
+                </button>
+</div>
+</div>
+<!-- Footer Visual Reference -->
+<div class="fixed bottom-10 w-full max-w-[430px] px-10 text-center">
+<div class="flex justify-center gap-2 mb-4">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
+</div>
+<p class="text-[10px] text-slate-600 uppercase tracking-widest">Premium Tournament Experience</p>
+</div>
+<!-- Background Image/Pattern subtle integration -->
+<div class="fixed inset-0 -z-10 opacity-20 pointer-events-none">
+<div class="absolute inset-0 bg-[radial-gradient(#222_1px,transparent_1px)] [background-size:20px_20px]"></div>
+</div>
+</div>
+</body></html>

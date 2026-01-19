@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>207a Add Match - Premium Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f1f4f3",
+                        "background-dark": "#1d1d20",
+                        "surface-dark": "#2C2C30",
+                        "border-dark": "#395655",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+body {
+    font-family: "Epilogue", sans-serif
+    }
+select {
+    appearance: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBjSEi6WcBUiEntCVy3Ft6wU7-stH4JDuw_6MLn_QFkcUdRK1K3MZQKfLFJXSGUg8zHgtdXEJyaziFK7my-WOtQvfXZAI83Wk9-qDW6qTSopnOKMITEUkS7KSkvdxOoJ5UAe7xxQNAP3UaN-Ta_spaGA6WXi-hgNo06sF3RatAy5TosUqti9Ak5ALcbSKorQIN9gKY-dGNL2IY7BXHf3hYysXtyJ9d7DemrNOSS2k4ZI-hsXD701JxuOd-ZNsyPJ5-ZvzRcOrZh-Tc);
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-4">
+<!-- Modal Container -->
+<div class="w-full max-w-[440px] bg-white dark:bg-surface-dark rounded-xl shadow-2xl overflow-hidden border border-gray-200 dark:border-white/5">
+<!-- Header: TopAppBar Style -->
+<div class="flex items-center bg-white dark:bg-surface-dark p-4 pb-2 justify-between border-b border-gray-100 dark:border-white/5">
+<div class="text-gray-900 dark:text-white flex size-10 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Add Match</h2>
+<div class="flex w-10 items-center justify-end">
+<p class="text-primary text-base font-bold leading-normal tracking-tight cursor-pointer">Reset</p>
+</div>
+</div>
+<div class="p-2"></div>
+<!-- Headline -->
+<div class="px-6">
+<h3 class="text-gray-900 dark:text-white tracking-tight text-2xl font-extrabold leading-tight pb-2 pt-4">Match Details</h3>
+<p class="text-gray-500 dark:text-[#9abcbb] text-sm font-medium">Manually enter fixture data for the sports prediction feed.</p>
+</div>
+<!-- Form Content -->
+<div class="px-6 py-6 space-y-5">
+<!-- Team A Input -->
+<div class="flex flex-col w-full">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal pb-2 uppercase tracking-wider">Home Team (Team A)</p>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#1b2827] h-14 placeholder:text-gray-400 dark:placeholder:text-[#9abcbb] px-4 text-base font-normal leading-normal transition-all" placeholder="Search or enter team name" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-primary">search</span>
+</div>
+</div>
+<!-- Team B Input -->
+<div class="flex flex-col w-full">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal pb-2 uppercase tracking-wider">Away Team (Team B)</p>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#1b2827] h-14 placeholder:text-gray-400 dark:placeholder:text-[#9abcbb] px-4 text-base font-normal leading-normal transition-all" placeholder="Search or enter team name" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-primary">search</span>
+</div>
+</div>
+<!-- Date and Time Row -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal pb-2 uppercase tracking-wider">Match Date</p>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#1b2827] h-14 px-4 text-base font-normal leading-normal transition-all" type="date"/>
+</div>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal pb-2 uppercase tracking-wider">Kick-off</p>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#1b2827] h-14 px-4 text-base font-normal leading-normal transition-all" type="time"/>
+</div>
+</div>
+</div>
+<!-- Venue Input -->
+<div class="flex flex-col w-full">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal pb-2 uppercase tracking-wider">Venue / Stadium</p>
+<div class="relative">
+<input class="form-input flex w-full rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#1b2827] h-14 placeholder:text-gray-400 dark:placeholder:text-[#9abcbb] px-4 text-base font-normal leading-normal transition-all" placeholder="e.g. Wembley Stadium" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9abcbb]">location_on</span>
+</div>
+</div>
+<!-- Tournament Group Select -->
+<div class="flex flex-col w-full">
+<p class="text-gray-900 dark:text-white text-sm font-bold leading-normal pb-2 uppercase tracking-wider">Tournament Group</p>
+<select class="form-select flex w-full rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#1b2827] h-14 px-4 text-base font-normal leading-normal transition-all">
+<option disabled="" selected="" value="">Select tournament group</option>
+<option value="group-a">Group A</option>
+<option value="group-b">Group B</option>
+<option value="group-c">Group C</option>
+<option value="knockout">Knockout Stage</option>
+<option value="finals">Finals</option>
+</select>
+</div>
+</div>
+<!-- Footer / Action Area -->
+<div class="p-6 bg-gray-50 dark:bg-black/20 mt-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-extrabold text-lg py-4 rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">add_circle</span>
+                Save Match
+            </button>
+<p class="text-center text-xs text-gray-500 dark:text-[#9abcbb]/60 mt-4 font-medium uppercase tracking-[0.1em]">Premium Admin Interface 207a</p>
+</div>
+</div>
+</body></html>

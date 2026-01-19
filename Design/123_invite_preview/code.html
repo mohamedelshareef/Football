@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>123 Invite Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#ffffff",
+                        "background-dark": "#1c1e22",
+                        "surface-dark": "#2a2d34",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .tech-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 204, 197, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(0, 204, 197, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display">
+<div class="relative flex h-screen w-full flex-col overflow-hidden tech-grid">
+<!-- TopAppBar -->
+<nav class="flex items-center p-6 justify-between z-10">
+<div class="flex size-10 items-center justify-center rounded-full bg-surface-dark border border-white/10 text-white cursor-pointer hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-primary text-[10px] font-bold tracking-widest uppercase">Live Recruitment</span>
+</div>
+<div class="size-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/40">more_horiz</span>
+</div>
+</nav>
+<div class="flex-1 flex flex-col items-center justify-center px-6 pb-12">
+<!-- Hero Invitation Card -->
+<div class="w-full max-w-sm bg-surface-dark/40 backdrop-blur-xl border border-white/5 rounded-xl p-6 glow-effect">
+<!-- ProfileHeader / Team Identity -->
+<div class="flex flex-col items-center mb-8">
+<div class="relative">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-xl"></div>
+<div class="relative size-32 rounded-full border-2 border-primary p-1">
+<div class="h-full w-full rounded-full bg-center bg-cover border-4 border-background-dark" data-alt="Modern geometric team logo with teal accents" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqDgOYJbORt79ANLwlBY2jmXN18T_2nxA9Y0js0EXKg-18Hgo70zKd93CsJt7VKRW8Rlrc5Jc3JAQ6ThxL3_a6klj0LfMRAA2-EQWnBWB_Bqb9NLEXUHVM6zp8x25EBlDc5r7wpqM5yegreV6XzBO4ti6KjIv8BJrss9TLIBZfi2EaLzjdRdXuUP57k0qiTUrPru67pd5QqLK8E7rS7wqplBSqoeCu439pdlzLsz5TOLRPRkQlEoOdhRW-Xm3e1KMDvHPcXPEYD5E");'>
+</div>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-primary text-background-dark text-[10px] font-black px-3 py-0.5 rounded-full uppercase tracking-tighter">
+                            Rank #12
+                        </div>
+</div>
+<div class="mt-6 text-center">
+<p class="text-primary text-xs font-bold tracking-[0.2em] uppercase mb-2">New Alliance Request</p>
+<h1 class="text-white text-3xl font-extrabold leading-none tracking-tight">Strike Force Elite</h1>
+</div>
+</div>
+<!-- HeadlineText -->
+<div class="border-y border-white/5 py-6 mb-6">
+<p class="text-white/70 text-center text-base font-light leading-relaxed">
+                        "You've been hand-selected to join our roster for the upcoming <span class="text-white font-bold">World Cup 2026</span> campaign."
+                    </p>
+</div>
+<!-- Card: Invited By -->
+<div class="flex items-center gap-4 bg-background-dark/50 rounded-lg p-3 border border-white/5">
+<div class="size-12 rounded-lg bg-center bg-cover" data-alt="Professional profile photo of team captain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFRZJcYz01t3EjHXxQbcKpGYB6EoOOl7hj9nVjCXiiMw_1zTmuyOGyzaoyEwQFK6X6K7xWI8emHqqlKzmn879g_RnTyPMWUmdeyIhTGMNsjxHscykADTXiWU0ihYjjUloXMOqUF0k-UmE_QJ6EKeJ5mZtJu5y-1yTJV4akAmRnTGWCyBGeXW1LhLDWk66VdtHlA1147vUnkXHnbQ0lQBFOyuUOQH52KlfSB0ECbujAJsJAVlLbDXKVOBmQgBggUs-vE1C2N9bfIG8");'>
+</div>
+<div class="flex flex-col flex-1">
+<p class="text-white/40 text-[10px] font-bold uppercase tracking-wider">Invited By</p>
+<p class="text-white text-sm font-bold">Captain Marcus</p>
+<p class="text-primary text-[11px] font-medium">Verified Scout</p>
+</div>
+<button class="bg-white/5 hover:bg-white/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Action Hub -->
+<div class="w-full max-w-sm mt-8 space-y-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-black text-lg py-5 rounded-lg shadow-[0_8px_30px_rgb(0,204,197,0.3)] transition-all transform active:scale-[0.98]">
+                    ACCEPT INVITATION
+                </button>
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-dark/60 hover:bg-surface-dark border border-white/10 text-white/60 font-bold py-4 rounded-lg transition-all">
+                        DECLINE
+                    </button>
+<button class="flex-[0.3] bg-surface-dark/60 hover:bg-surface-dark border border-white/10 text-white/60 py-4 rounded-lg transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ListItem Contextual Footer -->
+<div class="absolute bottom-0 w-full bg-gradient-to-t from-background-dark to-transparent pt-12 pb-8 px-6">
+<div class="flex items-center justify-between border-t border-white/5 pt-6 opacity-60">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-full bg-white/5 size-8">
+<span class="material-symbols-outlined text-sm">trophy</span>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-white">FIFA World Cup 2026</p>
+<p class="text-[10px] text-white/50">Qualifiers Phase • Group B</p>
+</div>
+</div>
+<div class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-1 rounded">
+                    EXP: 23H 59M
+                </div>
+</div>
+</div>
+</div>
+</body></html>

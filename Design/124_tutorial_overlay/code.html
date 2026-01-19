@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#121416",
+                        "card-dark": "#1b2728",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .spotlight-glow {
+            box-shadow: 0 0 25px 5px rgba(0, 194, 204, 0.4);
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(8px);
+        }
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white overflow-hidden">
+<!-- Main App Background (Simulated/Dimmed) -->
+<div class="fixed inset-0 z-0 flex flex-col opacity-30 grayscale pointer-events-none">
+<!-- Top App Bar Mockup -->
+<div class="flex items-center bg-[#101818] p-4 pb-2 justify-between">
+<div class="text-white flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">World Cup 2026</h2>
+</div>
+<!-- Dashboard Content Mockup -->
+<div class="p-4 space-y-4">
+<div class="h-40 bg-[#1b2728] rounded-xl w-full"></div>
+<div class="flex gap-4">
+<div class="h-24 bg-[#1b2728] rounded-xl flex-1"></div>
+<div class="h-24 bg-[#1b2728] rounded-xl flex-1"></div>
+</div>
+<div class="h-64 bg-[#1b2728] rounded-xl w-full"></div>
+</div>
+</div>
+<!-- Tutorial Overlay Container -->
+<div class="fixed inset-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-sm flex flex-col">
+<!-- Header -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-white flex size-12 shrink-0 items-center">
+<!-- Empty for alignment -->
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12 font-display uppercase tracking-widest text-primary">Tutorial Guide</h2>
+</div>
+<div class="flex-1 overflow-y-auto px-4 py-6 space-y-8 flex flex-col justify-center max-w-md mx-auto w-full">
+<!-- Step 1 Spotlight Section -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-primary/20 rounded-2xl blur-xl spotlight-glow"></div>
+<div class="relative p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-2xl bg-[#1b2728] border border-primary/30">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="Digital representation of soccer match schedules" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsbyLT7yrjekEHIB9mVER5PMh0b8gvaAqUMR6GVj4yiRtzuQkmALbleb1B77NpXvN6xUuua9eKbP--hZetWMNImEdtECD-QpsYAzvFQo-eM962PEnGxyxxf6uSsbXMVeHrPN3M71-bzgIxSdctsrgXF41tVVi1eViThAikSzGFeKiS9Kmg5L1UbjTyHoW_C59s47aj0fVgQFgeOTFtKMK2tecPx9-f0yrSAY2RTQkpmPZbG38S4omzcxJCr0Zk_CNKeOT5beH0rb4");'>
+<div class="w-full h-full bg-gradient-to-t from-[#1b2728] to-transparent"></div>
+</div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-4 px-5">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">STEP 1/2</span>
+<span class="text-[#9ababc] text-xs font-medium uppercase tracking-widest">Strategy</span>
+</div>
+<p class="text-white text-xl font-extrabold leading-tight tracking-tight mb-2">Your Next Challenge</p>
+<div class="flex items-end gap-3 justify-between">
+<p class="text-[#9ababc] text-sm font-normal leading-relaxed">Stay ahead of the game. Track upcoming matches and submit your predictions before kickoff to climb the global leaderboard.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2 Spotlight Section -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-primary/10 rounded-2xl blur-lg"></div>
+<div class="relative p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-[#1b2728] border border-white/5">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="Glowing joker card icon for rewards" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAlQobEvDgEUDosPA--gEqvzhlaBtYxPQPF8fmbdjcCQ40qrp_8fE9Hz_kMRBpMG28n4D9xiJkhmKcU2JoXcI285RaxFcqSSxrYKMiGRvkxkWOsMv14BBO421sG3ye0uvR-PmqTGO81J2NVXAkENQHF8QJqcEMStAm0P4qZTy_46MLfzbkHerD-UtDjnM7K-JHe1WcBz94oMN0IzOdtzD0xHxnaAscdqkyaTJ4dDMghF6NrkEfeu5F5-YlnrQJyyMEXkf7-X9jSiII");'>
+<div class="w-full h-full bg-gradient-to-t from-[#1b2728] to-transparent"></div>
+</div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-4 px-5">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">STEP 2/2</span>
+<span class="text-[#9ababc] text-xs font-medium uppercase tracking-widest">Power Up</span>
+</div>
+<p class="text-white text-xl font-extrabold leading-tight tracking-tight mb-2">Unleash the Joker</p>
+<div class="flex items-end gap-3 justify-between">
+<p class="text-[#9ababc] text-sm font-normal leading-relaxed">Use your Joker on one match per round to earn 2x points. Choose your most certain outcome wisely to maximize gains!</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Progress Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-3 py-2">
+<div class="h-1.5 w-6 rounded-full bg-[#395456]"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary shadow-[0_0_8px_rgba(0,194,204,0.6)]"></div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="p-6 bg-gradient-to-t from-background-dark to-transparent pt-12">
+<div class="flex px-4 py-3 max-w-md mx-auto">
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 flex-1 bg-primary text-[#101818] text-lg font-extrabold leading-normal tracking-wider uppercase transition-all active:scale-95 shadow-[0_8px_20px_rgba(0,194,204,0.3)]">
+<span class="truncate">Finish Tutorial</span>
+</button>
+</div>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-8"></div>
+</div>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] pointer-events-none z-10"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[150px] pointer-events-none z-10"></div>
+</body></html>

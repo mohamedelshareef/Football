@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join Team - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#121416",
+                        "accent-gold": "#CC9A38",
+                        "surface-dark": "#1e2124",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-glow {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(0, 194, 204, 0.2);
+        }
+        .pitch-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Subtle Architectural Background -->
+<div class="absolute inset-0 pitch-grid pointer-events-none opacity-40"></div>
+<div class="absolute top-[-10%] right-[-10%] w-[60%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[50%] h-[30%] bg-accent-gold/5 rounded-full blur-[100px]"></div>
+<!-- Top Navigation -->
+<header class="relative z-10 flex items-center justify-between px-6 pt-12 pb-6">
+<button class="flex size-10 items-center justify-center rounded-full bg-white/5 backdrop-blur-md border border-white/10">
+<span class="material-symbols-outlined text-[20px]">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-accent-gold text-[16px] fill-current">workspace_premium</span>
+<span class="text-[10px] tracking-[0.3em] font-bold text-accent-gold/80 uppercase">Premium Access</span>
+</div>
+<h2 class="text-xs font-bold tracking-[0.25em] uppercase text-white/60">Join Team</h2>
+</div>
+<div class="size-10"></div> <!-- Spacer for symmetry -->
+</header>
+<!-- Main Content Area -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-start px-6 pt-8">
+<!-- Headline Section -->
+<div class="text-center mb-12">
+<h1 class="text-[32px] font-bold leading-tight tracking-tight mb-4">
+                    Enter <span class="text-primary">Invite Code</span>
+</h1>
+<p class="text-white/50 text-base font-normal max-w-[280px] mx-auto">
+                    Enter the 6-character code provided by your team captain to join the tournament.
+                </p>
+</div>
+<!-- Stylized Code Input -->
+<div class="flex justify-center w-full mb-12">
+<fieldset class="flex gap-3">
+<!-- Modular Input 1 -->
+<div class="relative group">
+<input class="flex h-16 w-12 text-center text-xl font-bold rounded-lg border-white/10 bg-white/5 glass-glow focus:ring-2 focus:ring-primary focus:border-primary active-glow transition-all duration-200 outline-none" maxlength="1" onkeyup="if(this.value.length==1) this.parentNode.nextElementSibling.querySelector('input').focus()" placeholder="•" type="text"/>
+</div>
+<!-- Modular Input 2 -->
+<div class="relative group">
+<input class="flex h-16 w-12 text-center text-xl font-bold rounded-lg border-white/10 bg-white/5 glass-glow focus:ring-2 focus:ring-primary focus:border-primary active-glow transition-all duration-200 outline-none" maxlength="1" onkeyup="if(this.value.length==1) this.parentNode.nextElementSibling.querySelector('input').focus()" placeholder="•" type="text"/>
+</div>
+<!-- Modular Input 3 -->
+<div class="relative group">
+<input class="flex h-16 w-12 text-center text-xl font-bold rounded-lg border-white/10 bg-white/5 glass-glow focus:ring-2 focus:ring-primary focus:border-primary active-glow transition-all duration-200 outline-none" maxlength="1" onkeyup="if(this.value.length==1) this.parentNode.nextElementSibling.querySelector('input').focus()" placeholder="•" type="text"/>
+</div>
+<!-- Modular Input 4 -->
+<div class="relative group">
+<input class="flex h-16 w-12 text-center text-xl font-bold rounded-lg border-white/10 bg-white/5 glass-glow focus:ring-2 focus:ring-primary focus:border-primary active-glow transition-all duration-200 outline-none" maxlength="1" onkeyup="if(this.value.length==1) this.parentNode.nextElementSibling.querySelector('input').focus()" placeholder="•" type="text"/>
+</div>
+<!-- Modular Input 5 -->
+<div class="relative group">
+<input class="flex h-16 w-12 text-center text-xl font-bold rounded-lg border-white/10 bg-white/5 glass-glow focus:ring-2 focus:ring-primary focus:border-primary active-glow transition-all duration-200 outline-none" maxlength="1" onkeyup="if(this.value.length==1) this.parentNode.nextElementSibling.querySelector('input').focus()" placeholder="•" type="text"/>
+</div>
+<!-- Modular Input 6 -->
+<div class="relative group">
+<input class="flex h-16 w-12 text-center text-xl font-bold rounded-lg border-white/10 bg-white/5 glass-glow focus:ring-2 focus:ring-primary focus:border-primary active-glow transition-all duration-200 outline-none" maxlength="1" placeholder="•" type="text"/>
+</div>
+</fieldset>
+</div>
+<!-- CTA Section -->
+<div class="w-full max-w-[400px] flex flex-col gap-6">
+<button class="relative group flex h-14 w-full items-center justify-center overflow-hidden rounded-xl bg-primary text-background-dark text-base font-bold tracking-[0.05em] uppercase shadow-[0_10px_30px_-10px_rgba(0,194,204,0.5)] active:scale-[0.98] transition-all">
+<span class="z-10">JOIN TOURNAMENT</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</button>
+<div class="text-center space-y-4">
+<button class="text-white/40 text-sm font-medium hover:text-white transition-colors">
+                        Where can I find the code?
+                    </button>
+<div class="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+<p class="text-sm text-white/50">
+                        Don't have a code? 
+                        <a class="text-accent-gold font-semibold ml-1 hover:underline" href="#">Request Access</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Dynamic Visual Flourish (Bottom) -->
+<footer class="relative z-10 flex flex-col items-center justify-center py-8">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full border border-white/5 bg-white/5 backdrop-blur-sm">
+<img alt="USA Flag" class="w-5 h-3.5 object-cover rounded-sm" data-alt="Small American flag icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJqM_cOU0CfRHUq4fA_TTShRMXbp2T7V7t9B2C7cVaKYrmOsO5x5EMzFVyMSiFuYkwd4LS2CIibdKtvu5-ZU0bkwmuC-2wDdRn_oD7Y544YN9W_ZIIZz8Hk_McryUD7kgB1Lar3Pxo4rPq6sy9mXqg2sKJYMvchLYADs--qXIrIOXgv2vb__7g-dP57tpaS2xTjp_EMWFpl0fmr8Unrx2xzxrg-ykqdUoEmna0taf65tupqb1KCXpV51q6rxjYe9sp9nGapok5RrE"/>
+<span class="text-[10px] font-bold tracking-widest text-white/40 uppercase">World Cup 2026 Edition</span>
+</div>
+</footer>
+</div>
+</body></html>

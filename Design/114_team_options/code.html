@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f4f5f6",
+                        "background-dark": "#0c1118",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.glass-card {
+    background: rgba(27, 39, 40, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 194, 204, 0.2);
+    position: relative
+    }
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 194, 204, 0.4), transparent, rgba(0, 194, 204, 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none
+    }
+.glow-effect {
+    box-shadow: 0 0 20px rgba(0, 194, 204, 0.05)
+    }
+.grain-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCZj5FmSCeqvwwK-AbCs8_U6FYmWCDlO1w_2ETb71-AeUCUtn_ZGjYpW6JeGClcU53TevOvMpbLv1UXLBmeCAD-ZA4SA-ZsHoRmfcurT7pe0Xhd4lc_4SSYi5o7NqA3AfQ58T0VdF2q5w_b6kf1VrJNi2xUO2KPO7B4lqjWnrdblue9iFvFbmIXIaF1EfPyK_V9RyVnu_qfV7ysQ68VEg4WlJEVk-jgjN4773YFnO_MoFE4ctM2SPqcefBVbtiwp-R2uNVJ91vdnQk);
+    opacity: 0.03
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Ambient Background Decoration -->
+<div class="fixed top-[-10%] right-[-10%] w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-80 h-80 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Top Navigation Bar -->
+<header class="flex items-center bg-transparent p-4 pb-2 justify-between z-10">
+<div class="text-white flex size-12 shrink-0 items-center justify-start cursor-pointer hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined !text-[24px]">arrow_back_ios_new</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Team Options</h2>
+<div class="size-12"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 gap-8 pb-20 relative z-10">
+<!-- Hero Header -->
+<div class="text-center space-y-2 mb-4">
+<h1 class="text-white text-4xl font-extrabold tracking-tight">Tournament Hub</h1>
+<p class="text-primary font-medium tracking-widest text-xs uppercase opacity-80">World Cup 2026</p>
+</div>
+<!-- Option 1: Create a Team -->
+<button class="w-full max-w-md group relative">
+<div class="glass-card glow-effect rounded-xl overflow-hidden p-8 flex flex-col items-center transition-all duration-300 group-active:scale-[0.98]">
+<div class="grain-texture absolute inset-0 pointer-events-none"></div>
+<div class="mb-6 relative">
+<div class="absolute inset-0 bg-primary blur-2xl opacity-20 scale-150"></div>
+<div class="relative w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
+<span class="material-symbols-outlined !text-[36px] text-primary">crown</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">Create a Team</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 text-center">
+                        Lead your squad to glory. Customize settings, manage roster, and invite others to compete.
+                    </p>
+<div class="flex items-center gap-2 text-primary font-bold text-sm">
+<span>START NEW LEAGUE</span>
+<span class="material-symbols-outlined !text-[18px]">arrow_forward</span>
+</div>
+</div>
+<!-- Glowing accent -->
+<div class="absolute -inset-px rounded-xl border border-primary/20 pointer-events-none"></div>
+</button>
+<!-- Option 2: Join a Team -->
+<button class="w-full max-w-md group relative">
+<div class="glass-card glow-effect rounded-xl overflow-hidden p-8 flex flex-col items-center transition-all duration-300 group-active:scale-[0.98]">
+<div class="grain-texture absolute inset-0 pointer-events-none"></div>
+<div class="mb-6 relative">
+<div class="absolute inset-0 bg-primary blur-2xl opacity-10 scale-150"></div>
+<div class="relative w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined !text-[36px] text-white/80">group_add</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">Join a Team</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 text-center">
+                        Join your friends or enter a public league using a unique code or invite link.
+                    </p>
+<div class="flex items-center gap-2 text-white/60 font-bold text-sm group-hover:text-primary transition-colors">
+<span>FIND A LEAGUE</span>
+<span class="material-symbols-outlined !text-[18px]">confirmation_number</span>
+</div>
+</div>
+</button>
+<!-- Footer Link -->
+<div class="mt-4 pt-4 border-t border-white/5 w-full max-w-xs text-center">
+<a class="text-slate-500 text-xs font-medium hover:text-primary transition-colors" href="#">
+                    Looking for World Cup 2026 Public Leagues?
+                </a>
+</div>
+</main>
+<!-- Bottom Tab Indicator (iOS Style) -->
+<div class="h-1.5 w-32 bg-white/10 rounded-full mx-auto mb-2 opacity-50"></div>
+</div>
+<!-- Background Images for Depth (Abstract Gradients) -->
+<div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+<div class="absolute top-[20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#1b2728] blur-[150px] opacity-30" data-alt="Deep cyan abstract light leak" style="background-image: radial-gradient(circle, rgba(0, 194, 204, 0.15) 0%, transparent 70%);"></div>
+</div>
+</body></html>

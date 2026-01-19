@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Screen 117: Join Error</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00ccc5",
+            "background-light": "#f9fafa",
+            "background-dark": "#111317",
+            "modal-surface": "#242830",
+          },
+          fontFamily: {
+            "display": ["Epilogue", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Epilogue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-effect {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .custom-shadow {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white overflow-hidden">
+<!-- Background Content (Simulated underlying sports app) -->
+<div class="relative min-h-screen w-full flex flex-col p-6 opacity-40 blur-sm">
+<div class="flex items-center justify-between mb-8">
+<div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-white">menu</span>
+</div>
+<div class="text-lg font-bold">Tournaments</div>
+<div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-white">notifications</span>
+</div>
+</div>
+<div class="bg-zinc-800/50 rounded-xl p-6 mb-4">
+<div class="flex justify-between items-center mb-4">
+<span class="text-sm font-medium opacity-60">Your Team</span>
+<span class="text-primary text-sm font-bold">Live</span>
+</div>
+<div class="text-3xl font-extrabold mb-1">World Cup 2026</div>
+<p class="opacity-60 text-sm">Join a private squad to start predicting.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-32 bg-zinc-800/50 rounded-xl"></div>
+<div class="h-32 bg-zinc-800/50 rounded-xl"></div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 glass-effect p-4">
+<!-- Modal Container -->
+<div class="relative w-full max-w-md bg-modal-surface rounded-xl overflow-hidden custom-shadow animate-in slide-in-from-bottom duration-300">
+<!-- BottomSheetHandle (visual affordance) -->
+<div class="flex h-5 w-full items-center justify-center">
+<div class="h-1.5 w-12 rounded-full bg-zinc-700"></div>
+</div>
+<!-- Content Section -->
+<div class="px-8 pt-8 pb-4 flex flex-col items-center">
+<!-- Luxury Error Icon -->
+<div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'wght' 300">error</span>
+</div>
+</div>
+<!-- HeadlineText -->
+<h3 class="text-white font-display text-2xl font-extrabold leading-tight text-center pb-3">Join Error</h3>
+<!-- BodyText -->
+<p class="text-zinc-400 font-display text-base font-normal leading-relaxed text-center px-2">
+          The team code for the <span class="text-white font-medium">World Cup 2026</span> tournament is either full or invalid. Please check with the organizer and try again.
+        </p>
+</div>
+<!-- ButtonGroup -->
+<div class="px-6 py-6 space-y-3">
+<button class="flex w-full items-center justify-center rounded-xl h-14 bg-primary text-[#101818] text-base font-extrabold tracking-wide active:scale-[0.98] transition-transform">
+<span class="truncate">RETRY</span>
+</button>
+<button class="flex w-full items-center justify-center rounded-xl h-12 bg-transparent text-zinc-500 text-sm font-bold tracking-wide active:opacity-60 transition-opacity">
+<span class="truncate">DISMISS</span>
+</button>
+</div>
+<!-- Bottom Spacer for iOS Home Indicator -->
+<div class="h-4"></div>
+</div>
+</div>
+<!-- Screen Identifier Decor -->
+<div class="fixed top-6 right-6 z-[60] opacity-30 select-none">
+<div class="text-[10px] font-mono tracking-widest text-zinc-500 border border-zinc-700 px-2 py-1 rounded">
+      SCR_117_ERROR
+    </div>
+</div>
+</body></html>

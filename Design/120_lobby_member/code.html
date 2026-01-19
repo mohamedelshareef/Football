@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>120 Lobby Member</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00c2cc",
+                        "background-light": "#f0f4f5",
+                        "background-dark": "#0f181a",
+                        "accent-violet": "#B082D9",
+                        "accent-crimson": "#D63D64",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(16, 25, 27, 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(0, 194, 204, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-button-danger {
+            background: rgba(214, 61, 100, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(214, 61, 100, 0.4);
+        }
+        .status-pulse {
+            animation: pulse-violet 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-violet {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .bg-mesh {
+            background-color: #0f181a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 194, 204, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(176, 130, 217, 0.1) 0px, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden antialiased">
+<div class="relative min-h-screen flex flex-col bg-mesh pb-24">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 px-6 pt-8 pb-4 bg-background-dark/40 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white">
+<span class="material-symbols-outlined !text-[20px]">arrow_back_ios_new</span>
+</button>
+<div>
+<p class="text-[10px] uppercase tracking-[0.2em] text-primary font-bold opacity-80">World Cup 2026</p>
+<h1 class="text-xl font-bold tracking-tight">The Predicters</h1>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white">
+<span class="material-symbols-outlined !text-[24px]">info</span>
+</button>
+</div>
+</header>
+<!-- Progress/Status Banner -->
+<section class="px-6 py-4">
+<div class="glass-card rounded-xl p-5 border-primary/30">
+<div class="flex justify-between items-end mb-3">
+<div>
+<p class="text-xs text-primary/80 font-medium uppercase tracking-wider mb-1">Recruitment</p>
+<h3 class="text-lg font-bold">4 of 6 Members Joined</h3>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold text-white">66<span class="text-sm font-normal text-primary/60">%</span></span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full shadow-[0_0_12px_rgba(0,194,204,0.6)]" style="width: 66%;"></div>
+</div>
+</div>
+</section>
+<!-- Status Message -->
+<div class="px-6 py-2 flex items-center gap-3">
+<div class="size-2 rounded-full bg-accent-violet status-pulse shadow-[0_0_8px_rgba(176,130,217,0.8)]"></div>
+<p class="text-accent-violet text-sm font-medium tracking-wide">Waiting for Captain to Start Match...</p>
+</div>
+<!-- Member List Container -->
+<section class="px-6 mt-4 flex-1">
+<h2 class="text-xs font-bold text-white/40 uppercase tracking-[0.15em] mb-4 ml-1">Current Squad</h2>
+<div class="flex flex-col gap-3">
+<!-- Member Card: You -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between border-primary/40">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="size-14 rounded-full border-2 border-primary p-0.5">
+<div class="size-full rounded-full bg-center bg-cover" data-alt="User avatar of Alex Rivera" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB17urP38HAEgtyJYjYOjXQnW0UAlNmWLLlU1WnehfoR8Pn82ZDbqzVXU9pPMby8bTH50yHUFuQiXrf5rcS80Oc1-qAJdYQ7DZyBLHbqLYLvvM4ZyZjXtroSMfrf-TfewBUH9a8_Jc43j2ifwVg_tnphngvJAm0F9WIklv9QE4JB7ek-t3C2FyhXQfr6I1GXAgAVYEdDWpWJW7JJVwIEN65y-BzTI-IzuRz5PiQ2TLTCs6uCrWKYq1uT2FL1wUvuux7kixpqaV9EhM');"></div>
+</div>
+<div class="absolute -bottom-1 -right-1 size-5 bg-[#0bda50] border-2 border-[#10191B] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined !text-[12px] text-white font-bold">check</span>
+</div>
+</div>
+<div>
+<p class="text-base font-bold text-white">Alex Rivera <span class="text-[10px] ml-1 px-1.5 py-0.5 rounded bg-primary/20 text-primary uppercase font-bold tracking-tighter">You</span></p>
+<p class="text-primary/60 text-xs font-medium uppercase tracking-wide">Member</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-white/40 uppercase font-bold mb-1">Status</span>
+<p class="text-[10px] font-bold text-[#0bda50] uppercase tracking-widest">Ready</p>
+</div>
+</div>
+<!-- Member Card: Captain -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between opacity-90 border-white/5">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="size-14 rounded-full border border-white/20 p-0.5">
+<div class="size-full rounded-full bg-center bg-cover" data-alt="Captain avatar profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQJrHWuVX7QKtceTcN1qcKxYzs3ez6rVSAirXn39yGdbbRhfxOiaF4E4zwcls4NKl2BaGb3VXpSzy29GIt6hWm364rlC2EZOnyP26C2BmId_4uVm_C-Lcrp1DqjMhVOqc-ORGG6Hdw3OELxbsN_LB8lg4-NNr19QLeyCYOJfSUt6IlTeZEZdLz29-mxVDRVZNeG_pp2NTOn0AvzcTO2NsFfnm6F_1XC7RkAWJfsmplund_wxFMlMJ7qDVmPN_v1TIsNKGGDXfweUI');"></div>
+</div>
+<div class="absolute -bottom-1 -right-1 size-5 bg-accent-violet border-2 border-[#10191B] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined !text-[12px] text-white font-bold">stars</span>
+</div>
+</div>
+<div>
+<p class="text-base font-semibold text-white/90">Jordan Smith</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wide">Team Captain</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-white/40 uppercase font-bold mb-1">Status</span>
+<div class="flex gap-0.5">
+<div class="size-1 rounded-full bg-accent-violet/50 animate-bounce" style="animation-delay: 0s;"></div>
+<div class="size-1 rounded-full bg-accent-violet/50 animate-bounce" style="animation-delay: 0.2s;"></div>
+<div class="size-1 rounded-full bg-accent-violet/50 animate-bounce" style="animation-delay: 0.4s;"></div>
+</div>
+</div>
+</div>
+<!-- Member Card: Others -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between opacity-80 border-white/5">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full border border-white/10 p-0.5">
+<div class="size-full rounded-full bg-center bg-cover opacity-80" data-alt="Teammate avatar three" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcG-DH77c763VDly7yJv9cce6-NoRKMtQe-5UhaUWrPOmGQuu-gNPfo0_2wKCssFRVQCzDJhhmJbg9T4WqVl6A9g0SmJLgJDy6zRtQfWyOdo610AvWuYPxueK50U904_EtCh7s0RBqwH4TW9VVlwbcjWYh7ayKZD-1vFk4IhDSDpz8O6q_LywDOW6UhGywpyG6_xxJaeuRhJraeEM4ru76wquaM0s9Vc-Mp6oFaIXtWMvlF2cVBNw626obJsCw1ufMDmF5yL2fA_0');"></div>
+</div>
+<div>
+<p class="text-base font-semibold text-white/80">Elena Rodriguez</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wide">Member</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-white/40 uppercase font-bold mb-1">Status</span>
+<p class="text-[10px] font-bold text-[#0bda50]/70 uppercase tracking-widest">Ready</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex items-center justify-between opacity-80 border-white/5">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full border border-white/10 p-0.5">
+<div class="size-full rounded-full bg-center bg-cover opacity-80" data-alt="Teammate avatar four" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTMTo9HyyioCYvAcFAM9YLZ9miP_CS_QptQvgnu0O8g-vtJEtUyDpPPf3u7_v12ehfD9atQaZ7BTAmcbqqRh2EXZENL6ID4YAVIlzwxnuYhRmxUgVjZQLbcrlHAQI8O_jPjavIHCKBMMZhqw_sfK0eezJS0vWSnAcs1844ITa2lkHMqHojaOfi_d0ceFesGiMtqFHQxgKmx15Stz1S0BvukPycm_jNK9P9jpvjEo5nzWDjlzWQvP23-gBXYVdcg7TqFzGpqpztWZA');"></div>
+</div>
+<div>
+<p class="text-base font-semibold text-white/80">Marcus Chen</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wide">Member</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-white/40 uppercase font-bold mb-1">Status</span>
+<p class="text-[10px] font-bold text-[#0bda50]/70 uppercase tracking-widest">Ready</p>
+</div>
+</div>
+<!-- Empty Slot -->
+<div class="border-2 border-dashed border-white/10 rounded-xl p-4 flex items-center gap-4 bg-white/[0.02]">
+<div class="size-14 rounded-full border border-dashed border-white/20 flex items-center justify-center text-white/20">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white/30 uppercase tracking-widest">Waiting for player...</p>
+<p class="text-[10px] text-white/20 font-medium">Slot 5 of 6</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Footer -->
+<footer class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-dark via-background-dark/90 to-transparent">
+<button class="glass-button-danger w-full py-4 rounded-xl flex items-center justify-center gap-3 transition-transform active:scale-[0.98]">
+<span class="material-symbols-outlined text-accent-crimson !text-[20px]">logout</span>
+<span class="text-accent-crimson font-bold uppercase tracking-widest text-sm">Leave Team</span>
+</button>
+</footer>
+<!-- Decorative elements -->
+<div class="fixed top-1/4 -left-20 size-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-1/4 -right-20 size-64 bg-accent-violet/5 rounded-full blur-[100px] pointer-events-none"></div>
+</div>
+</body></html>

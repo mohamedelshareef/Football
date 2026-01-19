@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Screen 139: Search Team</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f9fafa",
+                        "background-dark": "#15181A",
+                        "surface-dark": "#282F33",
+                        "surface-muted": "#1E2326"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .search-inner-glow:focus-within {
+            box-shadow: inset 0 0 8px rgba(0, 204, 197, 0.15), 0 0 12px rgba(0, 204, 197, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex justify-center">
+<!-- Mobile Container (Phone Form Factor) -->
+<div class="w-full max-w-[430px] min-h-screen flex flex-col bg-background-light dark:bg-background-dark relative overflow-hidden shadow-2xl">
+<!-- Status Bar Space (iOS) -->
+<div class="h-12 w-full"></div>
+<!-- Top Navigation -->
+<header class="flex items-center justify-between px-6 py-4">
+<button class="flex items-center justify-center size-10 rounded-full bg-surface-muted/50 dark:bg-surface-muted hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-2xl text-slate-800 dark:text-white">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Search Team</h1>
+<button class="flex items-center justify-center size-10 rounded-full bg-surface-muted/50 dark:bg-surface-muted hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-2xl text-slate-800 dark:text-white">tune</span>
+</button>
+</header>
+<!-- Search Header Area -->
+<div class="px-6 py-4">
+<div class="relative group search-inner-glow transition-all duration-300 rounded-xl">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-2xl">search</span>
+</div>
+<input class="block w-full pl-12 pr-12 py-4 bg-white dark:bg-surface-dark border-2 border-transparent focus:border-primary/50 rounded-xl text-base font-medium placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-0 transition-all" placeholder="Search for a team..." type="text" value="Arge"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+<button class="flex items-center justify-center size-6 rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto px-6 pb-10">
+<!-- Recent Searches -->
+<section class="mt-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Recent Searches</h3>
+<button class="text-xs font-semibold text-primary hover:underline">Clear All</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-surface-muted rounded-full border border-slate-200 dark:border-slate-800">
+<span class="text-sm font-medium">Brazil</span>
+<span class="material-symbols-outlined text-xs text-slate-400">close</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-surface-muted rounded-full border border-slate-200 dark:border-slate-800">
+<span class="text-sm font-medium">France</span>
+<span class="material-symbols-outlined text-xs text-slate-400">close</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-surface-muted rounded-full border border-slate-200 dark:border-slate-800">
+<span class="text-sm font-medium">Germany</span>
+<span class="material-symbols-outlined text-xs text-slate-400">close</span>
+</div>
+</div>
+</section>
+<!-- Real-time Results (Suggested Teams) -->
+<section class="mt-10">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Suggested Teams</h3>
+<div class="space-y-3">
+<!-- Result Item 1 -->
+<div class="group flex items-center p-4 bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-800 rounded-xl hover:border-primary/40 transition-all cursor-pointer shadow-sm">
+<div class="size-12 rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden flex-shrink-0 border border-slate-200 dark:border-slate-700">
+<img alt="Argentina Flag" class="w-full h-full object-cover" data-alt="National flag of Argentina with sun icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY3_8hxrY0z8Ud6Wles_r1Pr4hcyX3ur5R7b5DPTHaS4fq7zeAmE_hy5XEDCDsXc_bS_B6vcwcuV88P6TPFuHLi5JUeN4pFCbytAaitM58l4FOzvEJJo4LSbqM3HZANUGsjk-Q5B8z1RqbkRC4zSct_0oVVlHMtbT-yyi5LYc6FzN9nnL-7XGvVr5zyPg0v9v_mAcMYOfbr2XJxrlHMBtSeC9WpElXJFEfncx-s11onaWaQWbfmmaa-0pu-aepjiB9kjg2oCUbhz0"/>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-center">
+<span class="text-primary font-bold">Arge</span><span class="font-bold">ntina</span>
+<span class="ml-2 px-1.5 py-0.5 bg-primary/10 text-primary text-[10px] font-black uppercase rounded">Top Tier</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Group C • CONMEBOL</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Result Item 2 -->
+<div class="group flex items-center p-4 bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-800 rounded-xl hover:border-primary/40 transition-all cursor-pointer shadow-sm">
+<div class="size-12 rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden flex-shrink-0 border border-slate-200 dark:border-slate-700">
+<img alt="Algeria Flag" class="w-full h-full object-cover" data-alt="National flag of Algeria green and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnnvFisGRVmq5vK1_wpJKJzo8GF-LRfdiR9uaGIbRqz84xHRlu_6t3JGhoQ2GHW5BR08lGkp7SGsBOcwc3Hyj77S38kGM46EmlgF1ZOT7W4S-TLeYHuR7-HlVaVXsiDMU-TjnSjnhG-W_dDZDtuk4zmf-I8CpJInlahNXae5VxNXPspZ7b93m__3mMS8xYQ1Zgh3ysTFSWFccTpYKDygkzXe53-NZXWmMUn71DbDLWsql9eqMa3UlVKmMwitUkVtynLEsSNEbnfHg"/>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-center">
+<span class="text-primary font-bold">Alge</span><span class="font-bold">ria</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Qualifiers • CAF</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Result Item 3 -->
+<div class="group flex items-center p-4 bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-800 rounded-xl hover:border-primary/40 transition-all cursor-pointer shadow-sm">
+<div class="size-12 rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden flex-shrink-0 border border-slate-200 dark:border-slate-700">
+<img alt="American Samoa Flag" class="w-full h-full object-cover" data-alt="National flag of American Samoa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9QWC4uiXg0IosyVkVvWxjYJWmHxOCB53BnXOaDkcaMTGYP-oH0AQNh3V2Kuk23hGmZz9_6LlQcars3hPl6m7f8Uc-E0Nk8T7IFw2b6LJA5lcwfn6dxQatX_DMwfupi4SOpef9U0T_r0HzgJLKHzGRoFWzYE2RBy2YBB6mbWKIbT6JKrtWj_Ep476B2CA-ORiQt5UrkUKuN5P7E6bInOT43DAmOsQ7yy-ixG3xRMVj-MrkYD3Vio5vHaxNG1EmlX9um5o2q7fUUlY"/>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-center">
+<span class="font-bold">American S</span><span class="text-primary font-bold">amoa</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Qualifiers • OFC</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Top Contenders Shortcut -->
+<section class="mt-10 mb-8">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Top Contenders</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col items-center p-4 bg-surface-muted/30 dark:bg-surface-muted/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">military_tech</span>
+</div>
+<span class="text-sm font-bold">World Rankings</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface-muted/30 dark:bg-surface-muted/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<span class="text-sm font-bold">Browse Groups</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Navigation Tab Bar (Simulated) -->
+<nav class="sticky bottom-0 w-full h-20 bg-white/80 dark:bg-background-dark/80 ios-blur border-t border-slate-200 dark:border-slate-800 flex items-center justify-around px-6 pb-2">
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-[10px] font-bold uppercase mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined text-2xl">search</span>
+<span class="text-[10px] font-bold uppercase mt-1">Search</span>
+</div>
+<div class="relative -mt-8">
+<div class="size-14 rounded-full bg-primary shadow-lg shadow-primary/40 flex items-center justify-center border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-white text-3xl">add</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined text-2xl">analytics</span>
+<span class="text-[10px] font-bold uppercase mt-1">Predictions</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-bold uppercase mt-1">Profile</span>
+</div>
+</nav>
+<!-- Home Indicator (iOS) -->
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-800 dark:bg-slate-400 rounded-full opacity-20"></div>
+</div>
+</body></html>

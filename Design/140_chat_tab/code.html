@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chat Tab - Golden Goal Squad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#00ccc5",
+                "background-light": "#f5f8f8",
+                "background-dark": "#0f2323",
+                "surface-dark": "#1a2e2e",
+                "bubble-other": "#273a39",
+              },
+              fontFamily: {
+                "display": ["Epilogue", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .chat-bg-pattern {
+            background-image: radial-gradient(#00ccc5 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.03;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display">
+<div class="flex flex-col h-screen max-w-md mx-auto relative overflow-hidden shadow-2xl border-x border-white/5">
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center p-4 justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/30 overflow-hidden">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div class="absolute -bottom-0.5 -right-0.5 size-3 bg-green-500 rounded-full border-2 border-background-dark"></div>
+</div>
+<div>
+<h2 class="text-white text-base font-bold leading-tight tracking-tight">Golden Goal Squad</h2>
+<p class="text-[11px] text-primary font-medium tracking-wider uppercase opacity-80">World Cup 2026 • 12 Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-white/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 text-white/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Chat Content Area -->
+<main class="flex-1 overflow-y-auto p-4 space-y-6 relative">
+<div class="absolute inset-0 chat-bg-pattern pointer-events-none"></div>
+<!-- Date Divider -->
+<div class="flex justify-center my-4">
+<span class="text-[11px] font-bold text-white/30 tracking-[0.2em] uppercase bg-white/5 px-3 py-1 rounded-full">Match Day 14</span>
+</div>
+<!-- Incoming Message -->
+<div class="flex items-end gap-3 group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 shrink-0 ring-1 ring-white/10" data-alt="User avatar of a young man smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyB1v1C7OdbsWdXZeNDCCW66LzaASJjhNqaNh4xW_u44XbGBNvshiKf3cVvgRqio6BOA9Ldf3X3yJmGwWIN2mtnge-eHU8Kyxiu3M-9IzzsV-liaMxQvkfuWKbSAggi7JDt6yznwo9N3YtaxZZ9lFhIZ-65ebu3M2p_jhukPB7cCVaH8QJ7V2zZOaIUTWOqGjLOMT-WRvx1wxk75CRFsFKtPSXKE4rCYbT39L5sgGgSzTRt9_bL9WmNuTppByyM-VrtnTdG5bTFM0");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start max-w-[80%]">
+<span class="text-[#9abcbb] text-[11px] font-bold ml-1">Alex_Predictions</span>
+<div class="relative group/bubble">
+<p class="text-[15px] font-normal leading-relaxed rounded-2xl rounded-bl-none px-4 py-3 bg-surface-dark text-white border border-white/5 shadow-lg">
+                            Who's picking Argentina for the opener? I think they have a solid chance against the underdog.
+                        </p>
+<span class="text-[10px] text-white/30 mt-1 block">10:42 AM</span>
+</div>
+</div>
+</div>
+<!-- Outgoing Message -->
+<div class="flex items-end gap-3 justify-end group">
+<div class="flex flex-1 flex-col gap-1 items-end max-w-[80%]">
+<span class="text-[#9abcbb] text-[11px] font-bold mr-1">You</span>
+<div class="relative">
+<p class="text-[15px] font-normal leading-relaxed rounded-2xl rounded-br-none px-4 py-3 bg-primary text-background-dark shadow-lg shadow-primary/10">
+                            Definitely Argentina. Their midfield is too strong this year! Plus Messi is in peak mentor mode.
+                        </p>
+<div class="flex items-center justify-end gap-1 mt-1">
+<span class="text-[10px] text-white/30 block">10:44 AM</span>
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Long Press Action Simulation (Visible in UI for demo) -->
+<div class="flex items-end gap-3 group relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 shrink-0 ring-1 ring-white/10" data-alt="User avatar of a woman with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBku9NEK9rsnttn8KJIgVVZKp4o5w_wzaUMqIjvlW2Q9hD2l_1TA4egVqiKiKU-Ay-ojRnG5fDRjQl4XExUeUYAi5sElAxaacbzNrHAP_w3vSTXCuIBDOvLaAQj2mgdXzsGcYRoASwz7-lAzqAOtcaGgCLgH38Z55lls5GdZIe0eqG1Ivirwu1zrA2qB4mQfpAGFqGsD9A0Xj1sZv_SXLJ-USj_iZ_QgPAc_LhAWkJGCentdvMIs08lBayxsrH-4O7ojNHkO-SQp0A");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start max-w-[80%]">
+<span class="text-[#9abcbb] text-[11px] font-bold ml-1">Jordan_Fan88</span>
+<div class="relative">
+<p class="text-[15px] font-normal leading-relaxed rounded-2xl rounded-bl-none px-4 py-3 bg-surface-dark text-white border border-white/5 shadow-lg ring-2 ring-primary/40">
+                            I'm playing it safe with a draw. Don't want to lose points early in the tournament.
+                        </p>
+<!-- Report Overlay (Context Menu simulation) -->
+<div class="absolute -top-12 left-0 z-20 flex bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 shadow-2xl overflow-hidden scale-100 transition-all origin-bottom-left">
+<button class="flex items-center gap-2 px-4 py-2 hover:bg-red-500/20 text-red-400 transition-colors">
+<span class="material-symbols-outlined text-sm">flag</span>
+<span class="text-xs font-bold uppercase tracking-wider">Report Message</span>
+</button>
+</div>
+<span class="text-[10px] text-white/30 mt-1 block">10:45 AM</span>
+</div>
+</div>
+</div>
+<!-- Another Incoming -->
+<div class="flex items-end gap-3 group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 shrink-0 ring-1 ring-white/10" data-alt="User avatar of a man with a beard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBE-3E-eerh2fBIyWIIy-C46vNEt16FWaUpscsO1PmrRFxiQadRP2KcS2xn6Kx3M7q8mzVSlmKspPKOIKzonVAy9ysU99qkvQywFSD_LAP9vBkRVvoWFHgU7CmKjAqorNCnB0RLDGg6pOYTbJ8Kh98rW9Z3kAUO-mmnoLwRgysWXa7NBkh2O-w-aWQ-u4jPaNs3brWkasPu5DqAz4VKFN06yCMl3Ew3TQjgAvqg3LQEEH-5EYexPLBPrF2IZVLH2sL95rXhqtwVNyA");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start max-w-[80%]">
+<span class="text-[#9abcbb] text-[11px] font-bold ml-1">Marco_Stats</span>
+<div class="relative">
+<p class="text-[15px] font-normal leading-relaxed rounded-2xl rounded-bl-none px-4 py-3 bg-surface-dark text-white border border-white/5 shadow-lg">
+                            Stats say 74% win probability for ARG. Draw is risky Jordan! 📊
+                        </p>
+<span class="text-[10px] text-white/30 mt-1 block">10:48 AM</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Input Bar -->
+<footer class="bg-background-light dark:bg-background-dark/95 backdrop-blur-xl border-t border-white/5 p-4 ios-safe-bottom">
+<div class="flex items-center gap-3">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/5 text-white/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="relative flex-1">
+<input class="w-full bg-white/5 border-none rounded-2xl px-4 py-3 text-sm text-white placeholder-white/30 focus:ring-1 focus:ring-primary/50" placeholder="Message squad..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center size-8 text-white/40 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">mood</span>
+</button>
+</div>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-background-dark shadow-lg shadow-primary/20 transition-transform active:scale-90">
+<span class="material-symbols-outlined font-bold">send</span>
+</button>
+</div>
+<!-- Safe Area Indicator for iOS style -->
+<div class="h-2"></div>
+</footer>
+</div>
+</body></html>

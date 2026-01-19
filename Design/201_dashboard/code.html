@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>201 Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2323",
+                        "surface-dark": "#1a3131",
+                        "surface-dark-alt": "#273a39",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen pb-24">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+<div class="flex items-center justify-between p-4 max-w-md mx-auto">
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary font-bold">dashboard_2</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight">201 Dashboard</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-white/10">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="size-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="Admin user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsFZgKDbc3l_VaEQECR13W7D9dZA7NJk9Nnh6rfGQkDZrDWj1fdWR1Fpb1JRWK05a--IyPiGPfz19jaa_aYSib0PQJD6Qu8VdjFkdCMukyzebkxB04VFanYiXRVFgAHUAYPS8Di2HTwy1AYbIEae1RXUKtRYS6Eryr5cDTyeJqVPtpoxUgnwhUD5jStSt4osIWSwuSdpDS_awwkz5dBdxSCNnX4THtFhnV_lAJxr8RIl6aiD_tI33_F-eP0Mom6WEbxLs9DQRXQMA"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto p-4 space-y-6">
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Total Users -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-white/5 flex flex-col justify-between h-36">
+<div>
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">+5.2%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Total Users</p>
+</div>
+<p class="text-2xl font-bold">12,540</p>
+</div>
+<!-- Active Predictions -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-white/5 flex flex-col justify-between h-36">
+<div>
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">online_prediction</span>
+<span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">+1.8%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Predictions</p>
+</div>
+<p class="text-2xl font-bold">842</p>
+</div>
+<!-- Live Matches -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-white/5 flex flex-col justify-between h-36 border-l-4 border-l-primary">
+<div>
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">sports_soccer</span>
+<div class="flex items-center gap-1 bg-red-500/10 px-2 py-0.5 rounded-full">
+<span class="size-1.5 rounded-full bg-red-500 animate-pulse"></span>
+<span class="text-[10px] font-bold text-red-500 uppercase tracking-wider">Live</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Live Matches</p>
+</div>
+<p class="text-2xl font-bold">12</p>
+</div>
+<!-- Revenue -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-200 dark:border-white/5 flex flex-col justify-between h-36">
+<div>
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Revenue</p>
+</div>
+<p class="text-2xl font-bold">$45.2k</p>
+</div>
+</section>
+<!-- Main Chart Section -->
+<section class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden">
+<div class="p-5 flex justify-between items-end">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest">Growth Analytics</h3>
+<p class="text-3xl font-bold mt-1">$45,200 <span class="text-sm text-primary font-normal ml-1">v. last month</span></p>
+</div>
+<div class="flex gap-1 mb-1">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+</div>
+<!-- Sleek Line Chart -->
+<div class="px-5 pb-6">
+<div class="relative h-40 w-full">
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Gradient Fill -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00ccc5" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#00ccc5" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 Q10,75 20,40 T40,60 T60,20 T80,50 T100,30 L100,100 L0,100 Z" fill="url(#chartGradient)"></path>
+<!-- Main Path -->
+<path d="M0,80 Q10,75 20,40 T40,60 T60,20 T80,50 T100,30" fill="none" stroke="#00ccc5" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Data Points -->
+<circle cx="20" cy="40" fill="#00ccc5" r="2.5" stroke="white" stroke-width="1"></circle>
+<circle cx="60" cy="20" fill="#00ccc5" r="2.5" stroke="white" stroke-width="1"></circle>
+</svg>
+<div class="absolute bottom-[-10px] w-full flex justify-between px-1 text-[10px] font-bold text-slate-400">
+<span>WK 01</span>
+<span>WK 02</span>
+<span>WK 03</span>
+<span>WK 04</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Row -->
+<section>
+<div class="flex items-center justify-between px-1 mb-3">
+<h3 class="text-lg font-bold">Quick Actions</h3>
+<button class="text-primary text-xs font-bold flex items-center gap-1">
+                    MANAGE <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
+<button class="flex-none flex flex-col items-center gap-2 group">
+<div class="size-16 rounded-2xl bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add_circle</span>
+</div>
+<span class="text-xs font-medium">Add Match</span>
+</button>
+<button class="flex-none flex flex-col items-center gap-2 group">
+<div class="size-16 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white flex items-center justify-center group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">campaign</span>
+</div>
+<span class="text-xs font-medium">Broadcast</span>
+</button>
+<button class="flex-none flex flex-col items-center gap-2 group">
+<div class="size-16 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white flex items-center justify-center group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">verified_user</span>
+</div>
+<span class="text-xs font-medium">Verification</span>
+</button>
+<button class="flex-none flex flex-col items-center gap-2 group">
+<div class="size-16 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white flex items-center justify-center group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+</div>
+<span class="text-xs font-medium">Payouts</span>
+</button>
+<button class="flex-none flex flex-col items-center gap-2 group">
+<div class="size-16 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white flex items-center justify-center group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">tune</span>
+</div>
+<span class="text-xs font-medium">Settings</span>
+</button>
+</div>
+</section>
+<!-- Live Matches Feed -->
+<section class="space-y-3">
+<h3 class="text-lg font-bold px-1">Active Match Monitoring</h3>
+<!-- Match Card 1 -->
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center gap-4">
+<div class="flex -space-x-3">
+<div class="size-10 rounded-full border-2 border-white dark:border-surface-dark bg-slate-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Team A logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr0HnB066joh-Z9-UuQD0Eoim0K6GSPYVV-dpsqf016KMzyYkCpDOKA1XyWboyoD-x3JiHhKA_dtT7L2zKbVUu6SFe9VUsm1NsiojWBuN1E3NkOJTzGHLExm7jjVrETi3ao7F1J6pLNBgunhJ3Q_bZ6Rdub5pwS8oiZltpDz4kUV2uz6-IQb0mtdBj3DTJWXWJPXP8pgy8khe9Ble9cpLWdsf7i6KmMuL2Zx0jq0xlX_EAAZSn5rSA6GNJeH4i9hZMs0a-TTswu3c"/>
+</div>
+<div class="size-10 rounded-full border-2 border-white dark:border-surface-dark bg-slate-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Team B logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpOTlI6lr2MEWGjJrPPzjV6nLEYVVP9aiN2X42x2HYupaB8nsP4TlqlW62XlEk8Pt8ytCTQmfpTxqk3TcNHoqODbCe2xMYlcqM9hFORWGMgSh39we7uR5MCan0nWgPwkm7Ob5nDS12sjI96X4QcILbkoDk4GZsrvRAaCb1dPYpjyjlXulkyPUyUVm9ees8YXLAQQ64_cGF_obKGbd-r4BnbkBSqVBEF5nWNflCdw1V4iRZoRUbpIZOafiCgMBnYbxSHZIctbzaJb0"/>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Manchester vs Liverpool</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Premier League • 78'</p>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold font-mono">2 - 1</div>
+<div class="text-[10px] font-bold text-primary uppercase">Active Beta</div>
+</div>
+</div>
+<!-- Match Card 2 -->
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center gap-4">
+<div class="flex -space-x-3">
+<div class="size-10 rounded-full border-2 border-white dark:border-surface-dark bg-slate-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Team C logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj-vtgzGgI17Lbo54iYfjLnWAUHXy4BvRwv5mL0gmYpgql_mxQxz7I7dKxsNfqz52QS7IlFuNmCGUfxxzC1me8gu1xF0SkF-7BQZeJ_Hg4o9bkgJyNX0kS41-dW24iebnE2qIm2pxCodgR-9oaI23QI6N4RRr40-uv4kjhjzovVLpWUVMNLi77bGai4gapkCUh8mq3Ej5LWiI_mktAloAm7HzuuioCzhphVsbly6pt0FmFYBV3xW_WAJt0BdN7NUJlOj0v6cJGw5s"/>
+</div>
+<div class="size-10 rounded-full border-2 border-white dark:border-surface-dark bg-slate-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Team D logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP8XUnbkMbCM9OFQJ2t_ml_cn4Dn8kwiUkIFpXeiHDDK-70AOjiLPxBRXdRberAyOab29c4D7BEB-LF0IEQzuX8zQ50dhnelQah4RrbHMnjcyHsHPEUZWjUoPv3mi-G3mjIPXu1Y0dLA054gSnmGQvNLbTUAy2hRryRtfQUqiK5s4sazcBn4NmyKLFvR4vEp8UZu6iE6zS9kovICPyPb0dnvTXJZDWaw4n2TRfWbuiPeyWjW8Ggr_6tUvuO2PugND1F2QRt3j1myU"/>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Lakers vs Warriors</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">NBA Regular • Q4 2:12</p>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold font-mono">102 - 98</div>
+<div class="text-[10px] font-bold text-primary uppercase">Critical</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-white/10 pb-6 pt-2">
+<div class="max-w-md mx-auto flex justify-around items-center px-4">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl font-fill">grid_view</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-2xl">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Metrics</span>
+</button>
+<div class="relative -top-6">
+<button class="size-14 rounded-full bg-primary text-white shadow-xl shadow-primary/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Support</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Admin</span>
+</button>
+</div>
+</nav>
+<!-- Map Context Decorator (Hidden but metadata compliant) -->
+<div class="hidden" data-location="London, UK" style="https://lh3.googleusercontent.com/aida-public/AB6AXuC-3arydeJjiZJJt0QU8lbLdQfTLR2-B4Z_w0KMfwMSRv-bgKD2RoJWGEeocPorGdUATfE3P4CSnfUyIa1vSfjtR5RGwcl1bMR5EeDBtucmIqZrddibWZ0g31sXQaqSgZ8YsX4gOgHzcnv_T3ydR1nl-zj2gXvyWtaNIVFxvYL46Z3XztoHM18KYrF_lIQBmWK2qyua8EdxoKNPZwfP-ZLsgg4ZAgAP4aewN7SKeWgRNVkTJRPpQZKOw_s07zoF67lbs7PYy9wl2C8"></div>
+</body></html>

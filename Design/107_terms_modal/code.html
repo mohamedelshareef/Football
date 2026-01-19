@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>107 Terms Modal - World Cup 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f2f2f3",
+                        "background-dark": "#18181b",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom scrollbar for legal text readability */
+        .legal-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .legal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .legal-scroll::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 flex items-center justify-center min-h-screen p-0 m-0">
+<!-- Mock Background App Screen (Simulating the screen behind the modal) -->
+<div class="fixed inset-0 z-0 bg-slate-950 flex flex-col items-center justify-center opacity-40">
+<div class="p-8 text-center">
+<h1 class="text-4xl font-bold text-white mb-4">World Cup 2026</h1>
+<p class="text-slate-400">Join the prediction league today.</p>
+</div>
+</div>
+<!-- Screen 107: Terms Modal Container -->
+<div class="relative z-10 w-full max-w-[430px] h-[92vh] mt-[8vh] bg-[#1c1c1f] rounded-t-xl flex flex-col shadow-2xl overflow-hidden border-t border-white/5">
+<!-- BottomSheetHandle Style Top -->
+<div class="flex flex-col items-stretch bg-[#1c1c1f]">
+<div class="flex h-5 w-full items-center justify-center">
+<div class="h-1 w-10 rounded-full bg-white/20"></div>
+</div>
+</div>
+<!-- TopAppBar (Modified for Modal) -->
+<div class="flex items-center px-4 pb-2 justify-between border-b border-white/5">
+<div class="w-12"></div> <!-- Spacer for centering title -->
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center py-2">Terms &amp; Conditions</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center h-10 w-10 rounded-full hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Headline & Meta Info -->
+<div class="flex flex-col pt-6 px-6">
+<h3 class="text-white tracking-tight text-2xl font-bold leading-tight">Legal Agreement</h3>
+<p class="text-primary text-sm font-medium leading-normal pt-1">Last updated: June 2024</p>
+</div>
+<!-- Scrollable Legal Content Area -->
+<div class="flex-1 overflow-y-auto px-6 py-4 legal-scroll">
+<div class="space-y-6">
+<!-- Introduction -->
+<div class="space-y-3">
+<p class="text-slate-300 text-[15px] font-normal leading-relaxed">
+                        Welcome to the Premium World Cup 2026 Sports Prediction App. By using this service, you agree to the following terms regarding eligibility, prediction rules, and account management.
+                    </p>
+</div>
+<!-- Section 1 -->
+<div class="space-y-3">
+<h4 class="text-white text-lg font-bold">1. Eligibility</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+                        You must be at least 18 years of age (or the legal age of majority in your jurisdiction) to participate in any prediction leagues that offer rewards. Residents of certain restricted territories are not permitted to engage in paid prediction tiers.
+                    </p>
+</div>
+<!-- Section 2 -->
+<div class="space-y-3">
+<h4 class="text-white text-lg font-bold">2. Prediction Rules</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+                        All predictions must be submitted no later than 5 minutes prior to the official kickoff time of the respective match. Once submitted, predictions for specific match outcomes cannot be altered. Points are awarded based on accuracy as defined in the "Rules &amp; Scoring" section of the app.
+                    </p>
+</div>
+<!-- Section 3 -->
+<div class="space-y-3">
+<h4 class="text-white text-lg font-bold">3. Account Integrity</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+                        Users are allowed one (1) unique account per person. The use of automated bots, scripts, or multiple accounts to manipulate leaderboard standings will result in immediate disqualification and permanent account suspension without refund of any premium fees.
+                    </p>
+</div>
+<!-- Section 4 -->
+<div class="space-y-3">
+<h4 class="text-white text-lg font-bold">4. Liability &amp; Disclaimers</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+                        The App provides sports analysis and prediction tools for entertainment purposes. While we strive for accuracy, we do not guarantee match outcomes. The Premium World Cup 2026 Sports Prediction App is not responsible for any financial losses incurred through external betting sites.
+                    </p>
+</div>
+<!-- Footer Link -->
+<div class="pt-4">
+<a class="text-primary text-sm font-semibold underline underline-offset-4" href="#">Read Full Privacy Policy</a>
+</div>
+<!-- Bottom Padding for Scroll -->
+<div class="h-8"></div>
+</div>
+</div>
+<!-- Sticky Footer Action -->
+<div class="p-6 bg-[#1c1c1f] border-t border-white/5">
+<button class="w-full h-14 bg-primary text-slate-950 font-bold text-base rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 active:scale-[0.98] transition-all">
+                I Accept and Continue
+            </button>
+<p class="text-center text-slate-500 text-xs mt-4 px-4 leading-snug">
+                By tapping Accept, you agree to our Terms of Service and data usage as described in our Privacy Policy.
+            </p>
+</div>
+<!-- iOS Home Indicator Space -->
+<div class="h-6"></div>
+</div>
+</body></html>

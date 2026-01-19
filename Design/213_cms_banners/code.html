@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>213 CMS Banners - Premium Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ccc5",
+                        "background-light": "#f9fafb",
+                        "background-dark": "#1c1e22",
+                        "card-dark": "#2F3238",
+                        "text-muted": "#999999",
+                        "accent-dark": "#101818"
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .inner-glow {
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            background-color: rgba(28, 30, 34, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 glass-header border-b border-white/5 px-4 py-4">
+<div class="flex items-center justify-between max-w-4xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">dashboard_customize</span>
+</div>
+<div>
+<h1 class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Screen 213</h1>
+<h2 class="text-lg font-extrabold leading-tight">CMS / Banners</h2>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-background-dark px-4 py-2.5 rounded-lg flex items-center gap-2 transition-all active:scale-95 shadow-[0_0_20px_rgba(0,204,197,0.3)]">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+<span class="text-sm font-bold tracking-tight">Add New</span>
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto p-4 space-y-6 pb-24">
+<!-- Tabs Component -->
+<div class="flex items-center gap-6 border-b border-white/10 px-2 overflow-x-auto no-scrollbar">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-white pb-3 pt-2 whitespace-nowrap" href="#">
+<p class="text-sm font-bold leading-normal">Active (12)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-text-muted pb-3 pt-2 whitespace-nowrap" href="#">
+<p class="text-sm font-medium leading-normal">Scheduled (4)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-text-muted pb-3 pt-2 whitespace-nowrap" href="#">
+<p class="text-sm font-medium leading-normal">Expired</p>
+</a>
+</div>
+<!-- Section Header -->
+<div class="flex items-center justify-between pt-2">
+<h3 class="text-white text-base font-bold tracking-tight flex items-center gap-2">
+                Current Active Banners
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</h3>
+<div class="text-text-muted flex gap-2">
+<span class="material-symbols-outlined cursor-pointer hover:text-white transition-colors">filter_list</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white transition-colors">grid_view</span>
+</div>
+</div>
+<!-- Adaptive Grid System -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Banner Card 1 -->
+<div class="bg-card-dark rounded-xl overflow-hidden border border-white/5 inner-glow group relative">
+<div class="relative aspect-video w-full overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Cinematic sports stadium banner for Premier League finals" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDNkZU1zm5IEiLHOqljfNTAEg-NP49QCuZR8OvUmZY-w7LtxLkIIW2CVDumdgzGjCskRHpf-imvXyS_pjSwsSCx-AKW8OZ6-651i8l4BtSmtS6pWn0MKNYX2wOvySTH_PYy6KsVmzRQhWCmZgWFU6O4VzH_K2zmVilM9Limb7g6kEJtbXIFYxhjbOstARrVHOTYDP_IjL5deNzxpUnGk09ICgl9QCxc23ss3I-wwntFSeRD39KkCnRdE75IGqrMkfSsZwdXDYd1CsA");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 bg-primary/90 text-background-dark text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Live</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-white font-bold text-base leading-tight">Premier League Finals</h4>
+<div class="flex flex-col mt-1">
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Uploaded: 24 Oct 2023
+                                </span>
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">event_busy</span>
+                                    Exp: 30 Oct 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex gap-1">
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Card 2 -->
+<div class="bg-card-dark rounded-xl overflow-hidden border border-white/5 inner-glow group relative">
+<div class="relative aspect-video w-full overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Abstract neon deposit bonus promotional graphic" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDui6ZwIiPTbuPnnFWCQT7wYhVzGoOmFPrr0K01skhwuKGZ4OMu8AzHTt6Ko9Ld6_5NK52OULyOrOncmzc3wqEu0WiqlRNc2XYKOM1CsN_zu8_hZE5uSz8iskKgDXhtULZL9ReXUTB5IQvovMdMSi70PrWuM6UAzkT2aWBbZiQYYOEWmQqsGn1EFqB-y9pfoRq4X7Tatz7Lod3h7by18B7NscuFQi8_8wnohkN7__0gYjcuuvn7UdIA4pWh_-m9LYKWkHEDpnTMx0M");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 bg-primary/90 text-background-dark text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Live</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-white font-bold text-base leading-tight">Weekend Deposit Bonus</h4>
+<div class="flex flex-col mt-1">
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Uploaded: 22 Oct 2023
+                                </span>
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">event_busy</span>
+                                    Exp: 25 Oct 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex gap-1">
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Card 3 (Inactive Example) -->
+<div class="bg-card-dark opacity-60 rounded-xl overflow-hidden border border-white/5 inner-glow group relative">
+<div class="relative aspect-video w-full overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover grayscale" data-alt="Basketball game highlights promotional banner" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6xNQyNnZKRrlV0n6OD_yet9J-Xr0XBnZu9aStKNfT0qJ1IjHeSOCEE2kcQi1s6twcD9_YdXOKYUB_Y6vuBxasvVqbiZLs3n5prhjPRgHVFqQeo--22UYLDYQI9Xz-ZiZBUhwvwviidIlRqX4QB-D_rGxN8u3LDLNs2YB6A8mP3AISejB-l7ErqI5dTxYuXe9k0mYYgvR8gFac4zHwoJwvOxBdZ5Rms6ZIKEHDZ5F9G930qb04UNuppDecm--BROpxVDUKT5-Cwgk");'></div>
+<div class="absolute inset-0 bg-black/60"></div>
+<div class="absolute top-3 left-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Paused</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-white font-bold text-base leading-tight">NBA Playoffs 2024</h4>
+<div class="flex flex-col mt-1">
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Uploaded: 15 Oct 2023
+                                </span>
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">event_busy</span>
+                                    Exp: 20 Nov 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex gap-1">
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Card 4 -->
+<div class="bg-card-dark rounded-xl overflow-hidden border border-white/5 inner-glow group relative">
+<div class="relative aspect-video w-full overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Football stadium bright lights promo banner" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkxvapZTyvaiczlRgKK9xMnaddhZy38Nx7sWAnk79m7OrMlbGPm8AvRBhKDBTbQVcxf-RszJdXYjmhTRkhOttnK6eFpiG_2RU_36h6ZddKeKUyILHzfKFQKZfAzO6uWvDM-o5oFdTq4RSISSyIDpYamfMeNyYPnAk3HDjEG62AE44oIrynvvqcTmYJd97-B0htDjkzd5wqPX0SwO5uQK6ac7goB0wh4e71lgcja-I-5S6oIcBdXUGwYRhk5Jp3IndIi_SHnQqBs_o");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 bg-primary/90 text-background-dark text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Live</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-white font-bold text-base leading-tight">Champions League Promo</h4>
+<div class="flex flex-col mt-1">
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Uploaded: 10 Oct 2023
+                                </span>
+<span class="text-text-muted text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">event_busy</span>
+                                    Exp: 01 Nov 2023
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex gap-1">
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Section -->
+<div class="flex flex-col items-center justify-center gap-4 py-8">
+<p class="text-text-muted text-sm font-medium">Showing 4 of 12 active banners</p>
+<div class="flex gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="w-2 h-2 rounded-full bg-white/20"></span>
+<span class="w-2 h-2 rounded-full bg-white/20"></span>
+</div>
+<button class="text-white/70 hover:text-white flex items-center gap-2 border border-white/10 px-6 py-2 rounded-full text-sm font-bold transition-all hover:bg-white/5">
+                View All
+                <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Floating Action Button for Mobile -->
+<div class="fixed bottom-6 right-6 sm:hidden">
+<button class="flex items-center justify-center rounded-full size-14 bg-primary text-background-dark shadow-[0_8px_30px_rgba(0,204,197,0.4)] transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[28px] font-bold">add</span>
+</button>
+</div>
+</body></html>
