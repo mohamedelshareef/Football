@@ -55,11 +55,19 @@ import '../../features/admin/presentation/screens/cms_banners_screen.dart';
 import '../../features/admin/presentation/screens/broadcast_screen.dart';
 import '../../features/admin/presentation/screens/audit_logs_screen.dart';
 import '../../features/wallet/presentation/screens/wallet_screen.dart';
+import '../../features/wallet/presentation/screens/transactions_screen.dart';
+
+import '../../features/predictions/presentation/screens/prediction_history_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
   routes: [
     GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+    // ... existing routes
+    GoRoute(
+      path: '/predictions/history',
+      builder: (context, state) => const PredictionHistoryScreen(),
+    ),
     GoRoute(path: '/splash', builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: '/language',
@@ -104,6 +112,10 @@ final appRouter = GoRouter(
     ),
     GoRoute(path: '/wallet', builder: (context, state) => const WalletScreen()),
     GoRoute(
+      path: '/wallet/transactions',
+      builder: (context, state) => const TransactionsScreen(),
+    ),
+    GoRoute(
       path: '/tournaments',
       builder: (context, state) => const TournamentSelectScreen(),
     ),
@@ -146,17 +158,24 @@ final appRouter = GoRouter(
       },
     ),
     GoRoute(
-      path: '/matches/:tournamentId',
-      builder: (context, state) {
-        final tournamentId = state.pathParameters['tournamentId']!;
-        return MatchListScreen(tournamentId: tournamentId);
-      },
-    ),
-    GoRoute(
       path: '/matches/predict',
       builder: (context, state) {
         final match = state.extra as TournamentMatch;
         return PredictMatchScreen(match: match);
+      },
+    ),
+    GoRoute(
+      path: '/matches/result',
+      builder: (context, state) {
+        final match = state.extra as TournamentMatch?;
+        return MatchResultScreen(match: match);
+      },
+    ),
+    GoRoute(
+      path: '/matches/:tournamentId',
+      builder: (context, state) {
+        final tournamentId = state.pathParameters['tournamentId']!;
+        return MatchListScreen(tournamentId: tournamentId);
       },
     ),
     GoRoute(
@@ -274,13 +293,6 @@ final appRouter = GoRouter(
           builder: (context, state) => const AuditLogsScreen(),
         ),
       ],
-    ),
-    GoRoute(
-      path: '/matches/result',
-      builder: (context, state) {
-        final match = state.extra as TournamentMatch?;
-        return MatchResultScreen(match: match);
-      },
     ),
   ],
 );

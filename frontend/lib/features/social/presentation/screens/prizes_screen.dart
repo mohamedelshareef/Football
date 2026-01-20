@@ -41,6 +41,10 @@ class PrizesScreen extends StatelessWidget {
                       ),
                     ),
                     IconButton(
+                      icon: const Icon(Icons.home, color: Colors.white),
+                      onPressed: () => context.go('/'),
+                    ),
+                    IconButton(
                       icon: const Icon(Icons.share, color: Colors.white),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(

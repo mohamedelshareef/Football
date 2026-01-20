@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/match.dart';
+import '../../../predictions/data/models/prediction.dart';
 
 class MatchCard extends StatelessWidget {
   final TournamentMatch match;
   final VoidCallback onTap;
   final String? homeFlagPath;
   final String? awayFlagPath;
+  final Prediction?
+  userPrediction; // Type dynamic to avoid circular import if needed, or better: Prediction?
 
   MatchCard({
     super.key,
@@ -15,6 +18,7 @@ class MatchCard extends StatelessWidget {
     required this.onTap,
     this.homeFlagPath,
     this.awayFlagPath,
+    this.userPrediction,
   });
 
   @override
@@ -25,8 +29,14 @@ class MatchCard extends StatelessWidget {
 
     final isLive = match.status == 'LIVE';
 
+    final isScheduled = match.status == 'SCHEDULED';
+    final hasPrediction = userPrediction != null;
+
+    // Disable tap if scheduled and already predicted
+    final canTap = !isScheduled || !hasPrediction;
+
     return GestureDetector(
-      onTap: onTap,
+      onTap: canTap ? onTap : null,
       child: Container(
         margin: const EdgeInsets.only(bottom: 16),
         decoration: BoxDecoration(
@@ -35,9 +45,7 @@ class MatchCard extends StatelessWidget {
           border: Border.all(color: AppTheme.textWhite.withValues(alpha: 0.05)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(
-                alpha: 0.2,
-              ), // Black is fine for shadow
+              color: Colors.black.withValues(alpha: 0.2),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -74,7 +82,7 @@ class MatchCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         const Text(
-                          'LIVE 75\'', // Text should be dynamic in reality
+                          'LIVE 75\'',
                           style: TextStyle(
                             color: AppTheme.error,
                             fontSize: 10,
@@ -86,8 +94,77 @@ class MatchCard extends StatelessWidget {
                   ),
                 ),
 
-              // Notification Icon (Upcoming)
-              if (!isLive && match.status == 'SCHEDULED')
+              // Predicted Badge (Scheduled)
+              if (isScheduled && hasPrediction)
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppTheme.success.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppTheme.success.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.check_circle,
+                          color: AppTheme.success,
+                          size: 12,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          'PREDICTED: ${userPrediction!.homeScore}-${userPrediction!.awayScore}',
+                          style: TextStyle(
+                            color: AppTheme.success,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+              // Finished Match - User Prediction Display
+              if (match.status == 'FINISHED' && hasPrediction)
+                Positioned(
+                  top: 12,
+                  left:
+                      12, // Left side to allow right side for points if we want
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          'Your Pick: ${userPrediction!.homeScore} - ${userPrediction!.awayScore}',
+                          style: TextStyle(
+                            color: AppTheme.textLight,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      // Points badge could go here if available in Prediction model
+                    ],
+                  ),
+                ),
+
+              // Notification Icon (Upcoming & Not Predicted)
+              if (isScheduled && !hasPrediction)
                 Positioned(
                   top: 8,
                   right: 8,

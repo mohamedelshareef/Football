@@ -6,6 +6,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/squad_bloc.dart';
+import '../../data/repositories/squads_repository.dart';
 
 class SquadLobbyScreen extends StatefulWidget {
   final String teamId;
@@ -17,10 +18,21 @@ class SquadLobbyScreen extends StatefulWidget {
 }
 
 class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
+  Squad? _selectedSquad;
+  String? _currentUserId;
+
   @override
   void initState() {
     super.initState();
+    _loadData();
+  }
+
+  void _loadData() {
     context.read<SquadBloc>().add(LoadMySquads());
+    final authState = context.read<AuthBloc>().state;
+    if (authState is AuthAuthenticated) {
+      _currentUserId = authState.user.id;
+    }
   }
 
   @override
@@ -32,291 +44,541 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
           if (state is SquadLoading) {
             return const Center(child: CircularProgressIndicator());
           } else if (state is SquadLoaded) {
-            final team = state.squads.firstWhere(
-              (t) => t.id == widget.teamId,
-              orElse: () => state.squads.first,
-            );
-
-            // Determine if current user is captain (mock logic for now or derive from ID)
-            // Ideally: final isCaptain = team.captainId == currentUserId;
-            // For UI demo, we'll assume TRUE for now to show controls,
-            // or we need auth state to get userId.
-            // Let's get userId from AuthBloc
-            final authState = context.read<AuthBloc>().state;
-            String? currentUserId;
-            if (authState is AuthAuthenticated) {
-              currentUserId = authState.user.id;
+            if (state.squads.isEmpty) {
+              return _buildEmptyState(context);
             }
 
-            final isCaptain =
-                currentUserId != null && team.captainId == currentUserId;
+            // Auto-select squad if only one exists or if teamId is passed (and valid)
+            Squad? squadToShow;
 
-            return Stack(
-              children: [
-                // Background Mesh/Glow
-                Positioned(
-                  top: -100,
-                  right: -100,
-                  child: Opacity(
-                    opacity: 0.1,
-                    child: Container(
-                      width: 400,
-                      height: 400,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppTheme.primary,
-                      ).withBlur(radius: 100),
-                    ),
-                  ),
-                ),
+            // Try to find the requested teamId
+            if (widget.teamId.isNotEmpty && widget.teamId != 'lobby') {
+              squadToShow = state.squads
+                  .where((s) => s.id == widget.teamId)
+                  .firstOrNull;
+            }
 
-                SafeArea(
-                  child: Column(
-                    children: [
-                      // Nav Bar
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 16,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            IconButton(
-                              onPressed: () => context.go('/'), // Home
-                              icon: const Icon(
-                                Icons.arrow_back_ios_new,
-                                color: AppTheme.textWhite,
-                              ),
-                            ),
-                            Column(
-                              children: [
-                                const Text(
-                                  'Squad Lobby',
-                                  style: TextStyle(
-                                    color: AppTheme.textWhite,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Row(
-                                  children: [
-                                    Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: const BoxDecoration(
-                                        color: AppTheme.success,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      'ACTIVE TOURNAMENT',
-                                      style: TextStyle(
-                                        color: AppTheme.textWhite.withValues(
-                                          alpha: 0.5,
-                                        ),
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            IconButton(
-                              onPressed: () => context.push('/settings'),
-                              icon: const Icon(
-                                Icons.settings,
-                                color: AppTheme.textWhite,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+            // Fallback to selected squad in state
+            squadToShow ??= _selectedSquad;
 
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(horizontal: 24),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Captain / Member Status Card
-                              if (isCaptain) ...[
-                                _buildCaptainHero(context, team.code),
-                              ] else ...[
-                                _buildMemberStatus(context),
-                              ],
+            // Fallback to first squad if only one exists and none selected
+            if (squadToShow == null && state.squads.length == 1) {
+              squadToShow = state.squads.first;
+            }
 
-                              const SizedBox(height: 32),
-
-                              // Members Header
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  RichText(
-                                    text: TextSpan(
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppTheme.textWhite,
-                                      ),
-                                      children: [
-                                        const TextSpan(text: 'Squad Members '),
-                                        TextSpan(
-                                          text: '1/6',
-                                          style: TextStyle(
-                                            color: AppTheme.primary,
-                                          ),
-                                        ), // Mock count
-                                      ],
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Text(
-                                      'Waiting for 5 more',
-                                      style: TextStyle(
-                                        color: AppTheme.textWhite.withValues(
-                                          alpha: 0.4,
-                                        ),
-                                        fontSize: 12,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 16),
-
-                              // Mock Members List
-                              _buildMemberTile(
-                                name: isCaptain ? 'You' : 'Captain',
-                                isCaptain: true,
-                                isOnline: true,
-                                avatarPath: 'assets/images/avatars/captain.png',
-                              ),
-                              // We can assume user is alone for now if new team
-                              _buildEmptySlot(),
-                              _buildEmptySlot(),
-                              _buildEmptySlot(),
-                              _buildEmptySlot(),
-                              _buildEmptySlot(),
-
-                              const SizedBox(height: 32),
-
-                              // Actions
-                              if (isCaptain) ...[
-                                // Captain Actions if any specifically
-                              ],
-
-                              ElevatedButton.icon(
-                                onPressed: () =>
-                                    context.push('/chat/${team.id}'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppTheme.surfaceDark,
-                                  foregroundColor: AppTheme.textWhite,
-                                  minimumSize: const Size(double.infinity, 56),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                    side: BorderSide(
-                                      color: AppTheme.textWhite.withValues(
-                                        alpha: 0.1,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                icon: const Icon(Icons.chat_bubble_outline),
-                                label: const Text('SQUAD CHAT'),
-                              ),
-                              const SizedBox(height: 16),
-
-                              if (!isCaptain)
-                                TextButton.icon(
-                                  icon: const Icon(
-                                    Icons.exit_to_app,
-                                    color: AppTheme.error,
-                                  ),
-                                  label: const Text(
-                                    'Leave Squad',
-                                    style: TextStyle(color: AppTheme.error),
-                                  ),
-                                  onPressed: () {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) => AlertDialog(
-                                        backgroundColor: AppTheme.surfaceDark,
-                                        title: const Text(
-                                          'Leave Squad?',
-                                          style: TextStyle(
-                                            color: AppTheme.textWhite,
-                                          ),
-                                        ),
-                                        content: Text(
-                                          'Are you sure you want to leave this squad? You will need an invite code to rejoin.',
-                                          style: TextStyle(
-                                            color: AppTheme.textWhite
-                                                .withValues(alpha: 0.7),
-                                          ),
-                                        ),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () => context.pop(),
-                                            child: const Text(
-                                              'CANCEL',
-                                              style: TextStyle(
-                                                color: AppTheme.textWhite,
-                                              ),
-                                            ),
-                                          ),
-                                          TextButton(
-                                            onPressed: () {
-                                              context.pop();
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Left squad (Simulated)',
-                                                  ),
-                                                ),
-                                              );
-                                              context.go('/');
-                                            },
-                                            child: const Text(
-                                              'LEAVE',
-                                              style: TextStyle(
-                                                color: AppTheme.error,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-
-                              const SizedBox(height: 40),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
+            // If we have a squad to show, show detail. Otherwise show list.
+            if (squadToShow != null) {
+              return _buildSquadDetail(context, squadToShow);
+            } else {
+              return _buildMySquadsList(context, state.squads);
+            }
           } else if (state is SquadError) {
             return Center(
-              child: Text(
-                'Error: ${state.message}',
-                style: const TextStyle(color: AppTheme.textWhite),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Error: ${state.message}',
+                    style: const TextStyle(color: AppTheme.textWhite),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: _loadData,
+                    child: const Text('Retry'),
+                  ),
+                ],
               ),
             );
           }
           return const Center(child: CircularProgressIndicator());
         },
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.group_off, size: 64, color: AppTheme.textLight),
+          const SizedBox(height: 16),
+          const Text(
+            "No Squads Found",
+            style: TextStyle(
+              color: AppTheme.textWhite,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            "Join or create a squad to get started.",
+            style: TextStyle(color: AppTheme.textLight),
+          ),
+          const SizedBox(height: 24),
+          ElevatedButton(
+            onPressed: () => context.go('/squads/create'),
+            child: const Text("Create Squad"),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+            onPressed: () => context.go('/squads/join'),
+            child: const Text("Join Existing Squad"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMySquadsList(BuildContext context, List<Squad> squads) {
+    return Stack(
+      children: [
+        _buildBackground(),
+        SafeArea(
+          child: Column(
+            children: [
+              _buildHeader(
+                context,
+                title: "My Squads",
+                showBack: true,
+                onBackPressed: () => context.go('/'),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  itemCount: squads.length,
+                  itemBuilder: (context, index) {
+                    final squad = squads[index];
+                    final memberCount = squad.members?.length ?? 0;
+                    final totalPoints =
+                        squad.members?.fold(
+                          0,
+                          (sum, m) => sum! + (m.user?.totalPoints ?? 0),
+                        ) ??
+                        0;
+
+                    return Card(
+                      color: AppTheme.surfaceDark,
+                      margin: const EdgeInsets.only(bottom: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: InkWell(
+                        onTap: () {
+                          setState(() {
+                            _selectedSquad = squad;
+                          });
+                        },
+                        borderRadius: BorderRadius.circular(16),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 50,
+                                height: 50,
+                                decoration: BoxDecoration(
+                                  color: AppTheme.primary.withValues(
+                                    alpha: 0.2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.shield,
+                                  color: AppTheme.primary,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      squad.name,
+                                      style: const TextStyle(
+                                        color: AppTheme.textWhite,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      "$memberCount Members",
+                                      style: TextStyle(
+                                        color: AppTheme.textWhite.withValues(
+                                          alpha: 0.6,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    totalPoints.toString(),
+                                    style: const TextStyle(
+                                      color: AppTheme.primary,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const Text(
+                                    "PTS",
+                                    style: TextStyle(
+                                      color: AppTheme.textLight,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: ElevatedButton.icon(
+                  onPressed: () => context.push('/squads/create'),
+                  icon: const Icon(Icons.add),
+                  label: const Text("Create New Squad"),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 50),
+                    backgroundColor: AppTheme.primary,
+                    foregroundColor: Colors.black,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSquadDetail(BuildContext context, Squad team) {
+    // Sort members by total points descending
+    final sortedMembers = List<SquadMember>.from(team.members ?? []);
+    sortedMembers.sort(
+      (a, b) => (b.user?.totalPoints ?? 0).compareTo(a.user?.totalPoints ?? 0),
+    );
+
+    final isCaptain =
+        _currentUserId != null && team.captainId == _currentUserId;
+    final totalSquadPoints = sortedMembers.fold(
+      0,
+      (sum, m) => sum + (m.user?.totalPoints ?? 0),
+    );
+
+    // Back logic: if we have multiple squads, go back to list. Else go home.
+    final canGoBackToList =
+        widget.teamId ==
+        'lobby'; // If entered via /squads/lobby, assume browsing
+
+    return Stack(
+      children: [
+        _buildBackground(),
+        SafeArea(
+          child: Column(
+            children: [
+              _buildHeader(
+                context,
+                title: team.name,
+                showBack: true,
+                onBackPressed: () {
+                  if (_selectedSquad != null) {
+                    setState(() {
+                      _selectedSquad = null;
+                    });
+                  } else {
+                    context.go('/');
+                  }
+                },
+              ),
+
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Total Points Card
+                      _buildTotalPointsCard(totalSquadPoints),
+                      const SizedBox(height: 24),
+
+                      // Captain Invite Code (Only if Captain)
+                      if (isCaptain) ...[
+                        _buildCaptainHero(context, team.code),
+                        const SizedBox(height: 24),
+                      ],
+
+                      // Recruit Progress
+                      _buildRecruitProgress(team),
+
+                      const SizedBox(height: 32),
+
+                      // Members Header
+                      const Text(
+                        "Leaderboard",
+                        style: TextStyle(
+                          color: AppTheme.textWhite,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Dynamic Members List sorted by Rank
+                      if (sortedMembers.isNotEmpty) ...[
+                        ...sortedMembers.asMap().entries.map((entry) {
+                          final index = entry.key;
+                          final member = entry.value;
+                          final isMe = member.userId == _currentUserId;
+                          final isMemberCaptain = member.role == 'CAPTAIN';
+
+                          return _buildMemberTile(
+                            rank: index + 1,
+                            name: isMe
+                                ? 'You'
+                                : (member.user?.displayName ?? 'Unknown'),
+                            points: member.user?.totalPoints ?? 0,
+                            isCaptain: isMemberCaptain,
+                            isMe: isMe,
+                            squadId: team.id,
+                            memberId: member.id,
+                            avatarPath: member.user?.photoUrl,
+                            canRemove:
+                                isCaptain &&
+                                !isMe, // Captain can remove others, not self here
+                          );
+                        }),
+                        // Fill remaining slots
+                        ...List.generate(
+                          5 - sortedMembers.length,
+                          (index) => _buildEmptySlot(),
+                        ),
+                      ] else ...[
+                        // Fallback (Should not happen if data is correct)
+                        const Text(
+                          "No members found.",
+                          style: TextStyle(color: AppTheme.textLight),
+                        ),
+                      ],
+
+                      const SizedBox(height: 32),
+
+                      // Actions
+                      ElevatedButton.icon(
+                        onPressed: () => context.push('/chat/${team.id}'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppTheme.surfaceDark,
+                          foregroundColor: AppTheme.textWhite,
+                          minimumSize: const Size(double.infinity, 56),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: BorderSide(
+                              color: AppTheme.textWhite.withValues(alpha: 0.1),
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.chat_bubble_outline),
+                        label: const Text('SQUAD CHAT'),
+                      ),
+                      const SizedBox(height: 16),
+                      if (!isCaptain)
+                        TextButton.icon(
+                          icon: const Icon(
+                            Icons.exit_to_app,
+                            color: AppTheme.error,
+                          ),
+                          label: const Text(
+                            'Leave Squad',
+                            style: TextStyle(color: AppTheme.error),
+                          ),
+                          onPressed: () => _confirmLeaveSquad(context, team.id),
+                        ),
+                      const SizedBox(height: 40),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBackground() {
+    return Positioned(
+      top: -100,
+      right: -100,
+      child: Opacity(
+        opacity: 0.1,
+        child: Container(
+          width: 400,
+          height: 400,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppTheme.primary,
+            boxShadow: const [
+              BoxShadow(blurRadius: 100, color: AppTheme.primary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(
+    BuildContext context, {
+    required String title,
+    required bool showBack,
+    VoidCallback? onBackPressed,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          if (showBack)
+            IconButton(
+              onPressed: onBackPressed ?? () => context.pop(),
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                color: AppTheme.textWhite,
+              ),
+            )
+          else
+            const SizedBox(width: 48),
+
+          Text(
+            title,
+            style: const TextStyle(
+              color: AppTheme.textWhite,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+
+          IconButton(
+            onPressed: () => context.push('/settings'),
+            icon: const Icon(Icons.settings, color: AppTheme.textWhite),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTotalPointsCard(int totalPoints) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [AppTheme.primary, AppTheme.primary.withValues(alpha: 0.7)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.primary.withValues(alpha: 0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          const Text(
+            "TOTAL SQUAD POINTS",
+            style: TextStyle(
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            totalPoints.toString(),
+            style: const TextStyle(
+              color: Colors.black,
+              fontSize: 48,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRecruitProgress(Squad team) {
+    final memberCount = team.members?.length ?? 0;
+    final progress = memberCount / 5;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppTheme.surfaceDark.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'MEMBERS',
+                    style: TextStyle(
+                      color: AppTheme.primary.withValues(alpha: 0.8),
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '$memberCount/5 Joined',
+                    style: const TextStyle(
+                      color: AppTheme.textWhite,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                '${(progress * 100).toInt()}%',
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 6,
+              backgroundColor: Colors.black,
+              color: AppTheme.primary,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -335,11 +597,6 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
             offset: const Offset(0, 10),
           ),
         ],
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppTheme.surfaceDark, const Color(0xFF151b1c)],
-        ),
       ),
       child: Column(
         children: [
@@ -422,130 +679,27 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          ElevatedButton.icon(
-            onPressed: () {
-              Clipboard.setData(
-                ClipboardData(
-                  text: 'Join my squad on GamePrediction! Code: $code',
-                ),
-              );
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Squad Link Copied to Clipboard!'),
-                ),
-              );
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppTheme.primary,
-              foregroundColor: AppTheme.backgroundDark,
-              minimumSize: const Size(double.infinity, 56),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              elevation: 0,
-            ),
-            icon: const Icon(Icons.share),
-            label: const Text(
-              'Share Squad Link',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMemberStatus(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceDark.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'RECRUITMENT',
-                      style: TextStyle(
-                        color: AppTheme.primary.withValues(alpha: 0.8),
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.0,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      '1 of 6 Members Joined',
-                      style: TextStyle(
-                        color: AppTheme.textWhite,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              Flexible(
-                child: RichText(
-                  text: const TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '16',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      TextSpan(
-                        text: '%',
-                        style: TextStyle(fontSize: 14, color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: const LinearProgressIndicator(
-              value: 0.16,
-              minHeight: 6,
-              backgroundColor: Colors.black,
-              color: AppTheme.primary,
-            ),
-          ),
         ],
       ),
     );
   }
 
   Widget _buildMemberTile({
+    required int rank,
     required String name,
+    required int points,
     required bool isCaptain,
-    required bool isOnline,
+    required bool isMe,
+    required String squadId,
+    required String memberId,
     String? avatarPath,
+    bool canRemove = false,
   }) {
     ImageProvider? imageProvider;
     if (avatarPath != null && avatarPath.isNotEmpty) {
       if (avatarPath.startsWith('http')) {
         imageProvider = CachedNetworkImageProvider(avatarPath);
-      } else if (avatarPath.startsWith('assets/')) {
+      } else {
         imageProvider = AssetImage(avatarPath);
       }
     }
@@ -554,12 +708,30 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceDark.withValues(alpha: 0.4),
+        color: isMe
+            ? AppTheme.primary.withValues(alpha: 0.1)
+            : AppTheme.surfaceDark.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+        border: Border.all(
+          color: isMe
+              ? AppTheme.primary.withValues(alpha: 0.5)
+              : Colors.white.withValues(alpha: 0.05),
+        ),
       ),
       child: Row(
         children: [
+          // Rank
+          SizedBox(
+            width: 30,
+            child: Text(
+              "#$rank",
+              style: TextStyle(
+                color: rank == 1 ? const Color(0xFFFFD700) : AppTheme.textLight,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
           Container(
             width: 48,
             height: 48,
@@ -587,9 +759,11 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
                     Flexible(
                       child: Text(
                         name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
+                          decoration: isMe ? TextDecoration.underline : null,
+                          decorationColor: AppTheme.primary,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -617,90 +791,26 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
                     ],
                   ],
                 ),
-                if (isOnline)
-                  Row(
-                    children: [
-                      Container(
-                        width: 6,
-                        height: 6,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF0BDA54),
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      const Text(
-                        'Online',
-                        style: TextStyle(
-                          color: Color(0xFF0BDA54),
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  )
-                else
-                  Text(
-                    'Offline',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 12,
-                    ),
+                Text(
+                  "$points pts",
+                  style: const TextStyle(
+                    color: AppTheme.textLight,
+                    fontSize: 12,
                   ),
+                ),
               ],
             ),
           ),
-          IconButton(
-            onPressed: () {
-              showModalBottomSheet(
-                context: context,
-                backgroundColor: AppTheme.surfaceDark,
-                builder: (context) => Container(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ListTile(
-                        leading: const Icon(Icons.person, color: Colors.white),
-                        title: const Text(
-                          'View Profile',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                        onTap: () {
-                          context.pop();
-                          context.push('/profile'); // Could pass userId
-                        },
-                      ),
-                      if (isCaptain)
-                        ListTile(
-                          leading: const Icon(
-                            Icons.remove_circle_outline,
-                            color: Colors.redAccent,
-                          ),
-                          title: const Text(
-                            'Remove from Team',
-                            style: TextStyle(color: Colors.redAccent),
-                          ),
-                          onTap: () {
-                            context.pop();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Remove member functionality coming soon',
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                    ],
-                  ),
-                ),
-              );
-            },
-            icon: Icon(
-              Icons.more_vert,
-              color: Colors.white.withValues(alpha: 0.4),
+
+          if (canRemove)
+            IconButton(
+              icon: const Icon(
+                Icons.remove_circle_outline,
+                color: Colors.redAccent,
+              ),
+              onPressed: () =>
+                  _confirmRemoveMember(context, squadId, memberId, name),
             ),
-          ),
         ],
       ),
     );
@@ -717,6 +827,9 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
       ),
       child: Row(
         children: [
+          // Empty Rank Space
+          const SizedBox(width: 30),
+
           Container(
             width: 48,
             height: 48,
@@ -755,10 +868,83 @@ class _SquadLobbyScreenState extends State<SquadLobbyScreen> {
       ),
     );
   }
-}
 
-extension BlurExtension on BoxDecoration {
-  BoxDecoration blur({double radius = 0}) {
-    return this; // Placeholder
+  void _confirmLeaveSquad(BuildContext context, String squadId) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surfaceDark,
+        title: const Text(
+          'Leave Squad?',
+          style: TextStyle(color: AppTheme.textWhite),
+        ),
+        content: Text(
+          'Are you sure you want to leave this squad? You will need an invite code to rejoin.',
+          style: TextStyle(color: AppTheme.textWhite.withValues(alpha: 0.7)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => context.pop(),
+            child: const Text(
+              'CANCEL',
+              style: TextStyle(color: AppTheme.textWhite),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              context.pop();
+              context.read<SquadBloc>().add(LeaveSquad(squadId));
+              // We let the BLoc listener logic handle navigation if needed,
+              // but since we refresh the list, we can just clear selection and go to list.
+              setState(() {
+                _selectedSquad = null;
+              });
+            },
+            child: const Text('LEAVE', style: TextStyle(color: AppTheme.error)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmRemoveMember(
+    BuildContext context,
+    String squadId,
+    String memberId,
+    String name,
+  ) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surfaceDark,
+        title: Text(
+          'Remove $name?',
+          style: const TextStyle(color: AppTheme.textWhite),
+        ),
+        content: Text(
+          'Are you sure you want to remove this member?',
+          style: TextStyle(color: AppTheme.textWhite.withValues(alpha: 0.7)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => context.pop(),
+            child: const Text(
+              'CANCEL',
+              style: TextStyle(color: AppTheme.textWhite),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              context.pop();
+              context.read<SquadBloc>().add(RemoveMember(squadId, memberId));
+            },
+            child: const Text(
+              'REMOVE',
+              style: TextStyle(color: AppTheme.error),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

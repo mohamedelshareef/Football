@@ -119,6 +119,10 @@ class _ChatViewState extends State<TeamChatView> {
         ),
         actions: [
           IconButton(
+            icon: const Icon(Icons.home, color: Colors.white70),
+            onPressed: () => context.go('/'),
+          ),
+          IconButton(
             icon: const Icon(Icons.search, color: Colors.white70),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(

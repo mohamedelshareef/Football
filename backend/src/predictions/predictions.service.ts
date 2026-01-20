@@ -16,7 +16,7 @@ export class PredictionsService {
     @InjectRepository(Prediction)
     private readonly predictionRepository: Repository<Prediction>,
     private readonly matchesService: MatchesService,
-  ) {}
+  ) { }
 
   async submitPrediction(
     userId: string,
@@ -78,6 +78,10 @@ export class PredictionsService {
   }
 
   async getMyPredictions(userId: string): Promise<Prediction[]> {
-    return this.predictionRepository.find({ where: { userId } });
+    return this.predictionRepository.find({
+      where: { userId },
+      relations: ['match'],
+      order: { createdAt: 'DESC' },
+    });
   }
 }

@@ -86,7 +86,19 @@ class _LanguageSelectScreenState extends State<LanguageSelectScreen> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 40), // Balance
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.home,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                                onPressed: () => context.go('/'),
+                                style: IconButton.styleFrom(
+                                  backgroundColor: Colors.white.withOpacity(
+                                    0.05,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),

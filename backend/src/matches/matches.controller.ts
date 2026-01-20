@@ -3,10 +3,11 @@ import {
   Get,
   Post,
   Patch,
-  Body,
   Param,
+  Body,
   Query,
   UseGuards,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { MatchesService } from './matches.service';
 import { Match, MatchStatus } from './entities/match.entity';

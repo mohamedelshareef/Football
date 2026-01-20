@@ -1,42 +1,43 @@
 #!/bin/bash
+set -e
 
-# Master Testing Script
-# Orchestrates unit and E2E tests for Backend and Frontend
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-NC='\033[0m' # No Color
-
-echo "Starting Master Testing Protocol..."
-
-# Function to run a stage
-run_stage() {
-    echo -e "\n${GREEN}=== Running Stage: $1 ===${NC}"
-    eval "$2"
-    if [ $? -eq 0 ]; then
-        echo -e "${GREEN}Stage $1 PASSED${NC}"
-    else
-        echo -e "${RED}Stage $1 FAILED${NC}"
-        exit 1
-    fi
-}
+echo "🚀 Starting Master Testing Suite..."
+echo "=================================================="
 
 # 1. Backend Unit Tests
-echo -e "\n--- Backend Testing ---"
+echo "🧪 [1/3] Running Backend Unit Tests..."
 cd backend
-run_stage "Backend Unit Tests" "npm test"
-run_stage "Backend E2E Tests" "npm run test:e2e"
-cd ..
-
-# 2. Frontend Tests 
-echo -e "\n--- Frontend Testing ---"
-cd frontend
-# Check if flutter is available, otherwise skip (for safety in some environments)
-if command -v flutter &> /dev/null; then
-    run_stage "Frontend Tests" "flutter test"
+if npm test; then
+    echo "✅ Backend Unit Tests PASSED"
 else
-    echo -e "${RED}Flutter not found in PATH. Skipping frontend tests.${NC}"
+    echo "❌ Backend Unit Tests FAILED"
+    exit 1
 fi
+
+# 2. Backend E2E Tests
+echo "🧪 [2/3] Running Backend E2E Tests..."
+if npm run test:e2e; then
+    echo "✅ Backend E2E Tests PASSED"
+else
+    echo "❌ Backend E2E Tests FAILED"
+    exit 1
+fi
+
 cd ..
 
-echo -e "\n${GREEN}ALL PROPOSED MASTER TESTS PASSED!${NC}"
+# 3. Frontend Tests
+echo "🧪 [3/3] Running Frontend Tests..."
+cd frontend
+if flutter test; then
+    echo "✅ Frontend Tests PASSED"
+else
+    echo "❌ Frontend Tests FAILED"
+    exit 1
+fi
+
+cd ..
+
+echo "=================================================="
+echo "🎉 ALL TESTS PASSED! APPLICATION IS READY FOR RELEASE."
+echo "=================================================="
+exit 0

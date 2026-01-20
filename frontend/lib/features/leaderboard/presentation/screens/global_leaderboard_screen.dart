@@ -132,6 +132,10 @@ class _GlobalLeaderboardScreenState extends State<GlobalLeaderboardScreen> {
             ),
           ),
           IconButton(
+            icon: const Icon(Icons.home, size: 20, color: Colors.white),
+            onPressed: () => context.go('/'),
+          ),
+          IconButton(
             icon: const Icon(Icons.share, size: 20, color: Colors.white),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(

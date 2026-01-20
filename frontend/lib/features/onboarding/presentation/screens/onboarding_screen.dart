@@ -54,18 +54,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Padding(
                   padding: const EdgeInsets.all(24.0),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TextButton(
-                        onPressed: () => context.go('/login'),
-                        child: Text(
-                          'SKIP',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 1.5,
-                          ),
+                      IconButton(
+                        onPressed: () {
+                          if (_currentPage > 0) {
+                            _controller.previousPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                            );
+                          } else {
+                            // Assuming context.pop() might not work if root, but safe to try or go home
+                            if (context.canPop()) context.pop();
+                          }
+                        },
+                        icon: const Icon(
+                          Icons.arrow_back_ios_new,
+                          color: Colors.white,
                         ),
+                      ),
+                      Row(
+                        children: [
+                          IconButton(
+                            onPressed: () => context.go('/'),
+                            icon: const Icon(Icons.home, color: Colors.white),
+                          ),
+                          TextButton(
+                            onPressed: () => context.go('/login'),
+                            child: Text(
+                              'SKIP',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.5),
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

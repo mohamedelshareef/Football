@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/match_bloc.dart';
+import '../../../predictions/presentation/bloc/prediction_bloc.dart';
+import '../../../predictions/data/models/prediction.dart';
 import '../widgets/match_card.dart';
 
 class MatchListScreen extends StatefulWidget {
@@ -16,15 +18,25 @@ class MatchListScreen extends StatefulWidget {
 }
 
 class _MatchListScreenState extends State<MatchListScreen> {
-  final String _selectedFilter = 'All Matches';
+  String _selectedFilter = 'All Matches';
+  String _selectedStage = 'Group Stage';
+  String _searchQuery = '';
+  late TextEditingController _searchController;
 
   @override
   void initState() {
     super.initState();
+    _searchController = TextEditingController();
     context.read<MatchBloc>().add(LoadMatches(widget.tournamentId));
+    context.read<PredictionBloc>().add(LoadMyPredictions());
   }
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,8 +56,17 @@ class _MatchListScreenState extends State<MatchListScreen> {
             // Main Content
             Expanded(
               child: BlocBuilder<MatchBloc, MatchState>(
-                builder: (context, state) {
-                  return _buildMatchContent(state);
+                builder: (context, matchState) {
+                  return BlocBuilder<PredictionBloc, PredictionState>(
+                    builder: (context, predictionState) {
+                      List<Prediction> myPredictions = [];
+                      if (predictionState is PredictionLoaded) {
+                        myPredictions = predictionState.predictions;
+                      }
+
+                      return _buildMatchContent(matchState, myPredictions);
+                    },
+                  );
                 },
               ),
             ),
@@ -54,9 +75,7 @@ class _MatchListScreenState extends State<MatchListScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: Colors.white.withOpacity( 0.1)),
-          ),
+          border: Border(top: BorderSide(color: Colors.white.withOpacity(0.1))),
         ),
         child: BottomNavigationBar(
           backgroundColor: AppTheme.backgroundDark,
@@ -73,7 +92,7 @@ class _MatchListScreenState extends State<MatchListScreen> {
                 // Already here
                 break;
               case 2:
-                context.go('/squad/join'); // Or intelligent redirect to lobby
+                context.go('/squad/join');
                 break;
               case 3:
                 context.go('/profile');
@@ -142,10 +161,11 @@ class _MatchListScreenState extends State<MatchListScreen> {
             children: [
               IconButton(
                 onPressed: () => context.go('/'),
+                tooltip: 'Home',
                 icon: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity( 0.05),
+                    color: Colors.white.withOpacity(0.05),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
@@ -156,17 +176,18 @@ class _MatchListScreenState extends State<MatchListScreen> {
                 ),
               ),
               const SizedBox(width: 8),
+              // History Button
               IconButton(
-                onPressed: () => context.push('/notifications'),
+                onPressed: () => context.push('/predictions/history'),
+                tooltip: 'My Predictions',
                 icon: Container(
-                  width: 40,
-                  height: 40,
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF26292d),
-                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.white.withOpacity(0.05),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
-                    Icons.notifications_none,
+                    Icons.history,
                     color: Colors.white,
                     size: 20,
                   ),
@@ -188,9 +209,9 @@ class _MatchListScreenState extends State<MatchListScreen> {
             child: Container(
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFF273a39).withOpacity( 0.4),
+                color: const Color(0xFF273a39).withOpacity(0.4),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white.withOpacity( 0.05)),
+                border: Border.all(color: Colors.white.withOpacity(0.05)),
               ),
               child: Row(
                 children: [
@@ -199,6 +220,12 @@ class _MatchListScreenState extends State<MatchListScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: TextField(
+                      controller: _searchController,
+                      onChanged: (value) {
+                        setState(() {
+                          _searchQuery = value;
+                        });
+                      },
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         hintText: 'Search teams...',
@@ -207,6 +234,20 @@ class _MatchListScreenState extends State<MatchListScreen> {
                       ),
                     ),
                   ),
+                  if (_searchQuery.isNotEmpty)
+                    IconButton(
+                      icon: Icon(
+                        Icons.clear,
+                        color: AppTheme.textLight,
+                        size: 20,
+                      ),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() {
+                          _searchQuery = '';
+                        });
+                      },
+                    ),
                 ],
               ),
             ),
@@ -225,24 +266,31 @@ class _MatchListScreenState extends State<MatchListScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: tabs.length,
         itemBuilder: (context, index) {
-          final isSelected = index == 0;
-          return Container(
-            margin: const EdgeInsets.only(right: 24),
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(
-                  color: isSelected ? AppTheme.primary : Colors.transparent,
-                  width: 3,
+          final isSelected = tabs[index] == _selectedStage;
+          return InkWell(
+            onTap: () {
+              setState(() {
+                _selectedStage = tabs[index];
+              });
+            },
+            child: Container(
+              margin: const EdgeInsets.only(right: 24),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: isSelected ? AppTheme.primary : Colors.transparent,
+                    width: 3,
+                  ),
                 ),
               ),
-            ),
-            child: Center(
-              child: Text(
-                tabs[index],
-                style: TextStyle(
-                  color: isSelected ? Colors.white : AppTheme.textLight,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
+              child: Center(
+                child: Text(
+                  tabs[index],
+                  style: TextStyle(
+                    color: isSelected ? Colors.white : AppTheme.textLight,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             ),
@@ -252,10 +300,11 @@ class _MatchListScreenState extends State<MatchListScreen> {
     );
   }
 
-  Widget _buildMatchContent(MatchState state) {
+  Widget _buildMatchContent(MatchState state, List<Prediction> predictions) {
     if (state is MatchLoading) {
       return const Center(child: CircularProgressIndicator());
     } else if (state is MatchError) {
+      // ... error handling
       return Center(
         child: Text(
           'Error: ${state.message}',
@@ -263,11 +312,51 @@ class _MatchListScreenState extends State<MatchListScreen> {
         ),
       );
     } else if (state is MatchLoaded) {
-      if (state.matches.isEmpty) {
+      // Create a map for fast lookup
+      final predictionMap = {for (var p in predictions) p.match.id: p};
+
+      // Filter Logic
+      final filteredMatches = state.matches.where((match) {
+        // ... (existing filter logic preserved)
+        // 1. Stage (Default null to Group Stage)
+        final matchStage = match.stage ?? 'Group Stage';
+        if (matchStage != _selectedStage) return false;
+
+        // 2. Status
+        if (_selectedFilter == 'Live') {
+          if (match.status != 'LIVE') return false;
+        } else if (_selectedFilter == 'Upcoming') {
+          if (match.status == 'FINISHED') return false;
+        }
+
+        // 3. Search
+        if (_searchQuery.isNotEmpty) {
+          final query = _searchQuery.toLowerCase();
+          final home = match.homeTeam.name.toLowerCase();
+          final away = match.awayTeam.name.toLowerCase();
+          return home.contains(query) || away.contains(query);
+        }
+
+        return true;
+      }).toList();
+
+      if (filteredMatches.isEmpty) {
         return Center(
-          child: Text(
-            'No matches found.',
-            style: TextStyle(color: AppTheme.textLight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.sports_soccer, size: 48, color: AppTheme.textLight),
+              const SizedBox(height: 16),
+              Text(
+                'No matches found for $_selectedStage',
+                style: TextStyle(color: AppTheme.textLight),
+              ),
+              if (_selectedFilter != 'All Matches')
+                Text(
+                  'in $_selectedFilter',
+                  style: TextStyle(color: AppTheme.textLight, fontSize: 12),
+                ),
+            ],
           ),
         );
       }
@@ -281,11 +370,14 @@ class _MatchListScreenState extends State<MatchListScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               children: [
-                _buildFilterChip('All Matches', true),
+                _buildFilterChip(
+                  'All Matches',
+                  _selectedFilter == 'All Matches',
+                ),
                 const SizedBox(width: 8),
-                _buildFilterChip('Live', false),
+                _buildFilterChip('Live', _selectedFilter == 'Live'),
                 const SizedBox(width: 8),
-                _buildFilterChip('Upcoming', false),
+                _buildFilterChip('Upcoming', _selectedFilter == 'Upcoming'),
               ],
             ),
           ),
@@ -293,13 +385,15 @@ class _MatchListScreenState extends State<MatchListScreen> {
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: state.matches.length,
+              itemCount: filteredMatches.length,
               itemBuilder: (context, index) {
-                final match = state.matches[index];
+                final match = filteredMatches[index];
+
+                // Group by Date header logic - requires matching against *filtered* list
                 final showDateHeader =
                     index == 0 ||
                     !_isSameDay(
-                      state.matches[index - 1].startTime,
+                      filteredMatches[index - 1].startTime,
                       match.startTime,
                     );
 
@@ -313,7 +407,7 @@ class _MatchListScreenState extends State<MatchListScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              DateFormat('EEEE, MMM d').format(match.startTime),
+                              _formatDateHeader(match.startTime),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 18,
@@ -329,8 +423,8 @@ class _MatchListScreenState extends State<MatchListScreen> {
                                 color: const Color(0xFF26292d),
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              child: const Text(
-                                'GROUP STAGE',
+                              child: Text(
+                                (match.stage ?? 'GROUP STAGE').toUpperCase(),
                                 style: TextStyle(
                                   color: AppTheme.primary,
                                   fontSize: 10,
@@ -344,14 +438,9 @@ class _MatchListScreenState extends State<MatchListScreen> {
 
                     MatchCard(
                       match: match,
+                      userPrediction: predictionMap[match.id],
                       onTap: () {
-                        try {
-                          context.push('/matches/predict', extra: match);
-                        } catch (e) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Navigation Error: $e')),
-                          );
-                        }
+                        context.push('/matches/predict', extra: match);
                       },
                       homeFlagPath: _getFlagAsset(match.homeTeam.name),
                       awayFlagPath: _getFlagAsset(match.awayTeam.name),
@@ -367,22 +456,45 @@ class _MatchListScreenState extends State<MatchListScreen> {
     return const SizedBox.shrink();
   }
 
+  String _formatDateHeader(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final matchDate = DateTime(date.year, date.month, date.day);
+
+    if (matchDate == today) {
+      return 'Today';
+    } else if (matchDate == tomorrow) {
+      return 'Tomorrow';
+    } else {
+      return DateFormat('EEEE, MMM d').format(date);
+    }
+  }
+
   Widget _buildFilterChip(String label, bool isSelected) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isSelected ? AppTheme.primary : const Color(0xFF26292d),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity( 0.05)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isSelected ? AppTheme.backgroundDark : Colors.white,
-          fontWeight: FontWeight.bold,
-          fontSize: 12,
-          letterSpacing: 0.5,
+    return InkWell(
+      onTap: () {
+        setState(() {
+          _selectedFilter = label;
+        });
+      },
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: isSelected ? AppTheme.primary : const Color(0xFF26292d),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white.withOpacity(0.05)),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? AppTheme.backgroundDark : Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+            letterSpacing: 0.5,
+          ),
         ),
       ),
     );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
-import 'package:fl_chart/fl_chart.dart'; // Assuming we have fl_chart or we mock it.
 // If fl_chart is not available, I will use a CustomPainter or simpler placeholder.
 // Given the prompt "don't stop until you complete all designs", and I can't check dependencies easily without reading pubspec (which I did earlier, fl_chart wasn't explicitly there but often is standard).
 // I'll use a CustomPainter for the chart to be safe and dependency-free.
@@ -90,6 +89,10 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.home, color: Colors.white),
+                      onPressed: () => context.go('/'),
                     ),
                     IconButton(
                       icon: const Icon(Icons.ios_share, color: Colors.white),

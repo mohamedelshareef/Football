@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, In } from 'typeorm';
 import { Squad } from './entities/squad.entity';
 import { SquadMember, SquadRole } from './entities/squad-member.entity';
 
@@ -83,8 +83,18 @@ export class SquadsService {
     async findMySquads(userId: string): Promise<Squad[]> {
         const memberships = await this.membersRepository.find({
             where: { userId },
-            relations: ['squad'],
+            select: ['squadId'],
         });
-        return memberships.map(m => m.squad);
+
+        const squadIds = memberships.map(m => m.squadId);
+
+        if (squadIds.length === 0) {
+            return [];
+        }
+
+        return this.squadsRepository.find({
+            where: { id: In(squadIds) },
+            relations: ['members', 'members.user'],
+        });
     }
 }

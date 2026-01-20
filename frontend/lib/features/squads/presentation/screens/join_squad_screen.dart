@@ -140,7 +140,10 @@ class _JoinSquadScreenState extends State<JoinSquadScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(width: 40),
+                        IconButton(
+                          icon: const Icon(Icons.home, color: Colors.white),
+                          onPressed: () => context.go('/'),
+                        ),
                       ],
                     ),
                   ),

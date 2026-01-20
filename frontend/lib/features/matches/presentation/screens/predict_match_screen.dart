@@ -122,10 +122,93 @@ class _PredictMatchScreenState extends State<PredictMatchScreen> {
                                     ),
                                   ),
                                   const SizedBox(height: 16),
-                                  const Text(
-                                    'Advanced analytics and head-to-head stats coming soon.',
-                                    style: TextStyle(color: Colors.white70),
-                                    textAlign: TextAlign.center,
+                                  // Mock Stats Table
+                                  Table(
+                                    border: TableBorder.all(
+                                      color: Colors.white.withOpacity(0.1),
+                                    ),
+                                    children: [
+                                      TableRow(
+                                        decoration: BoxDecoration(
+                                          color: AppTheme.primary.withOpacity(
+                                            0.2,
+                                          ),
+                                        ),
+                                        children: const [
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Text(
+                                              'Head-to-Head',
+                                              style: TextStyle(
+                                                color: AppTheme.primary,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Center(
+                                              child: Text(
+                                                'Wins',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const TableRow(
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Text(
+                                              'Home Team',
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Center(
+                                              child: Text(
+                                                '4',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const TableRow(
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Text(
+                                              'Away Team',
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Center(
+                                              child: Text(
+                                                '2',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
                                   const SizedBox(height: 24),
                                   ElevatedButton(
@@ -134,7 +217,7 @@ class _PredictMatchScreenState extends State<PredictMatchScreen> {
                                       backgroundColor: AppTheme.primary,
                                     ),
                                     child: const Text(
-                                      'Got it',
+                                      'Close',
                                       style: TextStyle(color: Colors.black),
                                     ),
                                   ),
@@ -622,8 +705,6 @@ class _PredictMatchScreenState extends State<PredictMatchScreen> {
         ),
       );
       context.pop();
-      // For visual verification flow:
-      context.push('/matches/result', extra: widget.match);
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

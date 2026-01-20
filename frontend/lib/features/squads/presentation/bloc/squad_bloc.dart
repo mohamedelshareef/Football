@@ -94,5 +94,47 @@ class SquadBloc extends Bloc<SquadEvent, SquadState> {
         emit(SquadError(e.toString()));
       }
     });
+
+    on<LeaveSquad>((event, emit) async {
+      emit(SquadLoading());
+      try {
+        await repository.leaveSquad(event.squadId);
+        // After leaving, we might want to navigate away or reload.
+        // For now, reload my squads (which should exclude the left one)
+        add(LoadMySquads());
+        // We emit a generic success so UI can react (e.g. navigate to home)
+        emit(
+          SquadOperationSuccess(
+            Squad(id: 'left', name: '', code: '', tournamentId: ''),
+          ),
+        );
+      } catch (e) {
+        emit(SquadError(e.toString()));
+      }
+    });
+
+    on<RemoveMember>((event, emit) async {
+      // Optimistic update or reload? Reload is safer.
+      try {
+        await repository.removeMember(event.squadId, event.userId);
+        add(LoadMySquads());
+        // We can emit a specific state if needed, but staying in Loaded is usually preferred if we just refresh.
+        // However, we are emitting Loading first, so we need to go back to Loaded.
+        // LoadMySquads will handle that.
+      } catch (e) {
+        emit(SquadError(e.toString()));
+      }
+    });
   }
+}
+
+class LeaveSquad extends SquadEvent {
+  final String squadId;
+  LeaveSquad(this.squadId);
+}
+
+class RemoveMember extends SquadEvent {
+  final String squadId;
+  final String userId;
+  RemoveMember(this.squadId, this.userId);
 }

@@ -551,9 +551,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildQuickActions(BuildContext context, dynamic user) {
     final hasSquad = user?.squads != null && user!.squads!.isNotEmpty;
-    final squadRoute = hasSquad
-        ? '/squad/lobby/${user.squads![0]['id']}'
-        : '/squad/join';
+    final squadRoute = hasSquad ? '/squad/lobby/lobby' : '/squad/join';
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -749,9 +747,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBottomNav(BuildContext context, dynamic user) {
     final hasSquad = user?.squads != null && user!.squads!.isNotEmpty;
-    final squadRoute = hasSquad
-        ? '/squad/lobby/${user.squads![0]['id']}'
-        : '/squad/join';
+    final squadRoute = hasSquad ? '/squad/lobby/lobby' : '/squad/join';
 
     return Container(
       height: 80,

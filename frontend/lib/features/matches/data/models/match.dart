@@ -7,6 +7,7 @@ class TournamentMatch {
   final int? homeScore;
   final int? awayScore;
   final String tournamentId;
+  final String? stage;
 
   TournamentMatch({
     required this.id,
@@ -17,13 +18,10 @@ class TournamentMatch {
     this.homeScore,
     this.awayScore,
     required this.tournamentId,
+    this.stage,
   });
 
   factory TournamentMatch.fromJson(Map<String, dynamic> json) {
-    // Handle if homeTeam is string or object.
-    // If backend changed to return entities, it's object.
-    // If repo code was String homeTeam, then it was incorrect for Admin UI that expects .name
-
     return TournamentMatch(
       id: json['id'],
       homeTeam: _parseTeam(json['homeTeam']),
@@ -33,6 +31,7 @@ class TournamentMatch {
       homeScore: json['homeScore'],
       awayScore: json['awayScore'],
       tournamentId: json['tournamentId'],
+      stage: json['stage'],
     );
   }
 
@@ -56,7 +55,7 @@ class TournamentMatch {
       'homeScore': homeScore,
       'awayScore': awayScore,
       'status': status,
-      // ... partial
+      'stage': stage,
     };
   }
 }

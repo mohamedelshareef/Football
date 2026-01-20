@@ -76,6 +76,10 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               IconButton(
+                icon: const Icon(Icons.home, color: Colors.white),
+                onPressed: () => context.go('/'),
+              ),
+              IconButton(
                 icon: const Icon(Icons.settings, color: Colors.white),
                 onPressed: () => context.push('/settings'),
               ),

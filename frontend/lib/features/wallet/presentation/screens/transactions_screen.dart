@@ -16,6 +16,12 @@ class TransactionsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.textWhite),
           onPressed: () => context.pop(),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.home, color: AppTheme.textWhite),
+            onPressed: () => context.go('/'),
+          ),
+        ],
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
@@ -41,8 +47,8 @@ class TransactionsScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: isPositive
-                            ? AppTheme.success.withOpacity(0.1)
-                            : AppTheme.error.withOpacity(0.1),
+                            ? AppTheme.success.withValues(alpha: 0.1)
+                            : AppTheme.error.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -65,7 +71,7 @@ class TransactionsScreen extends StatelessWidget {
                         Text(
                           '2026-06-${(index % 30) + 1}',
                           style: TextStyle(
-                            color: AppTheme.textWhite.withOpacity(0.4),
+                            color: AppTheme.textWhite.withValues(alpha: 0.4),
                             fontSize: 12,
                           ),
                         ),

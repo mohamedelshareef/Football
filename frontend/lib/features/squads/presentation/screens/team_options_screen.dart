@@ -64,7 +64,7 @@ class TeamOptionsScreen extends StatelessWidget {
                           size: 20,
                         ),
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Team Options',
                           textAlign: TextAlign.center,
@@ -75,7 +75,14 @@ class TeamOptionsScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 48), // Balance
+                      IconButton(
+                        icon: const Icon(
+                          Icons.home,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                        onPressed: () => context.go('/'),
+                      ),
                     ],
                   ),
                 ),

@@ -19,6 +19,12 @@ class WalletScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.textWhite),
           onPressed: () => context.pop(),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.home, color: AppTheme.textWhite),
+            onPressed: () => context.go('/'),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),

@@ -73,7 +73,11 @@ describe('PredictionsService', () => {
     describe('getMyPredictions', () => {
         it('should return user predictions', async () => {
             await service.getMyPredictions('u1');
-            expect(predictionRepo.find).toHaveBeenCalledWith({ where: { userId: 'u1' } });
+            expect(predictionRepo.find).toHaveBeenCalledWith({
+                where: { userId: 'u1' },
+                relations: ['match'],
+                order: { createdAt: 'DESC' },
+            });
         });
     });
 });
