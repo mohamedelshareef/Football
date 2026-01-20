@@ -16,20 +16,20 @@ class TeamChatScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) =>
           ChatBloc(context.read<ChatRepository>())..add(StartPolling(teamId)),
-      child: _ChatView(teamId: teamId),
+      child: TeamChatView(teamId: teamId),
     );
   }
 }
 
-class _ChatView extends StatefulWidget {
+class TeamChatView extends StatefulWidget {
   final String teamId;
-  const _ChatView({required this.teamId});
+  const TeamChatView({super.key, required this.teamId});
 
   @override
-  State<_ChatView> createState() => _ChatViewState();
+  State<TeamChatView> createState() => _ChatViewState();
 }
 
-class _ChatViewState extends State<_ChatView> {
+class _ChatViewState extends State<TeamChatView> {
   final TextEditingController _controller = TextEditingController();
 
   @override

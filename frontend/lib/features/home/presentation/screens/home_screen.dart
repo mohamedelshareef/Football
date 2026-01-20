@@ -10,18 +10,20 @@ import '../../data/models/home_feed_item.dart';
 import '../../../leaderboard/presentation/bloc/leaderboard_bloc.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final FlutterSecureStorage? storage;
+  const HomeScreen({super.key, this.storage});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final _storage = const FlutterSecureStorage();
+  late final FlutterSecureStorage _storage;
 
   @override
   void initState() {
     super.initState();
+    _storage = widget.storage ?? const FlutterSecureStorage();
     _checkTutorial();
     // Trigger data refresh if needed
     context.read<AuthBloc>().add(AuthCheckRequested());

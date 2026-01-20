@@ -17,6 +17,8 @@ export class RolesGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const user = request.user;
 
+    console.log(`[RolesGuard] Path: ${request.url}, User: ${user?.id}, Role: ${user?.role}, Required: ${requiredRoles}`);
+
     if (!user) return false;
 
     // Default "Admin" override for legacy/hardcoded support during transition

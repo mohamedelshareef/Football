@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/squad_bloc.dart';
+import '../../../../features/auth/presentation/bloc/auth_bloc.dart';
 
 class CreateSquadScreen extends StatefulWidget {
   final String tournamentId;
@@ -43,6 +44,9 @@ class _CreateSquadScreenState extends State<CreateSquadScreen> {
       body: BlocConsumer<SquadBloc, SquadState>(
         listener: (context, state) {
           if (state is SquadOperationSuccess) {
+            // Refresh Auth Profile to update squad status in HomeScreen
+            context.read<AuthBloc>().add(AuthCheckRequested());
+
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('Squad "${state.squad.name}" created!'),

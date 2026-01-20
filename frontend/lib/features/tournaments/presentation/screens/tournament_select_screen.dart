@@ -86,7 +86,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
                           Text(
                             'Select a global arena to start your predictions.',
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.6),
+                              color: Colors.white.withOpacity( 0.6),
                               fontSize: 14,
                             ),
                           ),
@@ -124,10 +124,10 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: AppTheme.primary.withValues(alpha: 0.05),
+                              color: AppTheme.primary.withOpacity( 0.05),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: AppTheme.primary.withValues(alpha: 0.1),
+                                color: AppTheme.primary.withOpacity( 0.1),
                               ),
                             ),
                             child: Column(
@@ -195,12 +195,30 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
 
   Widget _buildFeaturedCard(BuildContext context, Tournament tournament) {
     return GestureDetector(
-      onTap: () => context.push('/squad/options', extra: tournament.id),
+      onTap: () {
+        final authState = context.read<AuthBloc>().state;
+        if (authState is AuthAuthenticated) {
+          final userSquads = authState.user.squads ?? [];
+          final existingSquad = userSquads.firstWhere(
+            (s) => s['tournamentId'] == tournament.id,
+            orElse: () => null,
+          );
+
+          if (existingSquad != null) {
+            // User Request: Go straight to matches/predictions
+            context.go('/matches/${tournament.id}');
+          } else {
+            context.push('/squad/options', extra: tournament.id);
+          }
+        } else {
+          context.push('/squad/options', extra: tournament.id);
+        }
+      },
       child: Container(
         height: 300,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          border: Border.all(color: Colors.white.withOpacity( 0.1)),
           color: AppTheme.surfaceDark,
           image: DecorationImage(
             image: AssetImage(_getTournamentImage(tournament.name)),
@@ -208,7 +226,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.primary.withValues(alpha: 0.1),
+              color: AppTheme.primary.withOpacity( 0.1),
               blurRadius: 20,
               spreadRadius: 0,
             ),
@@ -224,8 +242,8 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.0),
-                    Colors.black.withValues(alpha: 0.8),
+                    Colors.black.withOpacity( 0.0),
+                    Colors.black.withOpacity( 0.8),
                   ],
                 ),
               ),
@@ -317,7 +335,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.primary.withValues(alpha: 0.3),
+                              color: AppTheme.primary.withOpacity( 0.3),
                               blurRadius: 10,
                             ),
                           ],
@@ -343,11 +361,29 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
 
   Widget _buildSecondaryCard(BuildContext context, Tournament tournament) {
     return GestureDetector(
-      onTap: () => context.push('/squad/options', extra: tournament.id),
+      onTap: () {
+        final authState = context.read<AuthBloc>().state;
+        if (authState is AuthAuthenticated) {
+          final userSquads = authState.user.squads ?? [];
+          final existingSquad = userSquads.firstWhere(
+            (s) => s['tournamentId'] == tournament.id,
+            orElse: () => null,
+          );
+
+          if (existingSquad != null) {
+            // User Request: Go straight to matches/predictions
+            context.go('/matches/${tournament.id}');
+          } else {
+            context.push('/squad/options', extra: tournament.id);
+          }
+        } else {
+          context.push('/squad/options', extra: tournament.id);
+        }
+      },
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          border: Border.all(color: Colors.white.withOpacity( 0.1)),
           color: AppTheme.surfaceDark,
           image: DecorationImage(
             image: AssetImage(_getTournamentImage(tournament.name)),
@@ -365,7 +401,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
                   end: Alignment.bottomCenter,
                   colors: [
                     Colors.transparent,
-                    Colors.black.withValues(alpha: 0.9),
+                    Colors.black.withOpacity( 0.9),
                   ],
                 ),
               ),
@@ -400,7 +436,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
                       ),
                       Icon(
                         Icons.lock_outline,
-                        color: Colors.white.withValues(alpha: 0.3),
+                        color: Colors.white.withOpacity( 0.3),
                         size: 16,
                       ),
                     ],
@@ -420,7 +456,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
         Text(
           label.toUpperCase(),
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.4),
+            color: Colors.white.withOpacity( 0.4),
             fontSize: 9,
             fontWeight: FontWeight.bold,
           ),
@@ -442,7 +478,7 @@ class _TournamentSelectScreenState extends State<TournamentSelectScreen> {
     return Container(
       width: 1,
       height: 30,
-      color: Colors.white.withValues(alpha: 0.1),
+      color: Colors.white.withOpacity( 0.1),
     );
   }
 
@@ -476,9 +512,9 @@ class _PremiumTopAppBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppTheme.primary.withValues(alpha: 0.2),
+                    color: AppTheme.primary.withOpacity( 0.2),
                   ),
-                  color: AppTheme.primary.withValues(alpha: 0.1),
+                  color: AppTheme.primary.withOpacity( 0.1),
                   image: const DecorationImage(
                     image: CachedNetworkImageProvider(
                       'https://i.pravatar.cc/150?img=12',
@@ -519,7 +555,7 @@ class _PremiumTopAppBar extends StatelessWidget {
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
+                color: Colors.white.withOpacity( 0.05),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Icon(Icons.logout, color: Colors.white, size: 20),

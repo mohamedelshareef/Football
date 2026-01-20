@@ -70,6 +70,7 @@ async function seed() {
         // We'll just create one system admin for this
         const sysAdmin = await usersService.findOrCreateByPhone('9000000000');
         await usersService.updateProfile(sysAdmin.id, 'System Admin', 'assets/images/avatars/default.png');
+        await usersService.updateRole(sysAdmin.id, 'ADMIN');
 
         // 4. Create "Real" Teams for Matches
         console.log('🏳️ Creating National Teams...');

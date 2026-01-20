@@ -6,21 +6,24 @@ import '../bloc/auth_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BiometricLoginScreen extends StatefulWidget {
-  const BiometricLoginScreen({super.key});
+  final BiometricService? biometricService;
+  const BiometricLoginScreen({super.key, this.biometricService});
 
   @override
   State<BiometricLoginScreen> createState() => _BiometricLoginScreenState();
 }
 
 class _BiometricLoginScreenState extends State<BiometricLoginScreen> {
-  final BiometricService _biometricService = BiometricService();
-  String _message = 'Authenticate to continue';
+  late final BiometricService _biometricService;
 
   @override
   void initState() {
     super.initState();
+    _biometricService = widget.biometricService ?? BiometricService();
     _authenticate();
   }
+
+  String _message = 'Authenticate to continue';
 
   Future<void> _authenticate() async {
     bool authenticated = await _biometricService.authenticate();

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/squad_bloc.dart';
+import '../../../../features/auth/presentation/bloc/auth_bloc.dart';
 
 class JoinSquadScreen extends StatefulWidget {
   final String? initialCode;
@@ -195,6 +196,9 @@ class _JoinSquadScreenState extends State<JoinSquadScreen> {
                   BlocConsumer<SquadBloc, SquadState>(
                     listener: (context, state) {
                       if (state is SquadOperationSuccess) {
+                        // Refresh Auth Profile to update squad status in HomeScreen
+                        context.read<AuthBloc>().add(AuthCheckRequested());
+
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('Joined "${state.squad.name}"!'),

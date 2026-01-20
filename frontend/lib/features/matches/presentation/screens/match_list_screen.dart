@@ -25,57 +25,94 @@ class _MatchListScreenState extends State<MatchListScreen> {
   }
 
   @override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.backgroundDark,
-      body: BlocBuilder<MatchBloc, MatchState>(
-        builder: (context, state) {
-          return SafeArea(
-            child: Column(
-              children: [
-                // Header
-                _buildHeader(context),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Header with Navigation
+            _buildHeader(context),
 
-                // Search & Filter
-                _buildSearchAndFilter(),
+            // Search & Filter
+            _buildSearchAndFilter(),
 
-                // Tabs
-                _buildStageTabs(),
+            // Tabs
+            _buildStageTabs(),
 
-                // Main Content
-                Expanded(child: _buildMatchContent(state)),
-
-                // Bottom Nav Placeholder (handled by Shell in real app, but visual logic here)
-                // Keeping it clean for now as per design
-              ],
+            // Main Content
+            Expanded(
+              child: BlocBuilder<MatchBloc, MatchState>(
+                builder: (context, state) {
+                  return _buildMatchContent(state);
+                },
+              ),
             ),
-          );
-        },
+          ],
+        ),
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: Colors.white.withOpacity( 0.1)),
+          ),
+        ),
+        child: BottomNavigationBar(
+          backgroundColor: AppTheme.backgroundDark,
+          selectedItemColor: AppTheme.primary,
+          unselectedItemColor: Colors.grey,
+          type: BottomNavigationBarType.fixed,
+          currentIndex: 1, // Matches
+          onTap: (index) {
+            switch (index) {
+              case 0:
+                context.go('/');
+                break;
+              case 1:
+                // Already here
+                break;
+              case 2:
+                context.go('/squad/join'); // Or intelligent redirect to lobby
+                break;
+              case 3:
+                context.go('/profile');
+                break;
+            }
+          },
+          items: const [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.sports_soccer),
+              label: 'Matches',
+            ),
+            BottomNavigationBarItem(icon: Icon(Icons.group), label: 'Squad'),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildHeader(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      padding: const EdgeInsets.fromLTRB(8, 16, 16, 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(
-                  Icons.sports_soccer,
-                  color: AppTheme.primary,
-                  size: 24,
-                ),
+              IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+                onPressed: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go('/tournaments');
+                  }
+                },
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 4),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -101,21 +138,41 @@ class _MatchListScreenState extends State<MatchListScreen> {
               ),
             ],
           ),
-          IconButton(
-            onPressed: () => context.push('/notifications'), // Notifications
-            icon: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: const Color(0xFF26292d),
-                borderRadius: BorderRadius.circular(12),
+          Row(
+            children: [
+              IconButton(
+                onPressed: () => context.go('/'),
+                icon: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity( 0.05),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(
+                    Icons.home_filled,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                ),
               ),
-              child: const Icon(
-                Icons.notifications_none,
-                color: Colors.white,
-                size: 20,
+              const SizedBox(width: 8),
+              IconButton(
+                onPressed: () => context.push('/notifications'),
+                icon: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF26292d),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.notifications_none,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ],
       ),
@@ -131,9 +188,9 @@ class _MatchListScreenState extends State<MatchListScreen> {
             child: Container(
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFF273a39).withValues(alpha: 0.4),
+                color: const Color(0xFF273a39).withOpacity( 0.4),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+                border: Border.all(color: Colors.white.withOpacity( 0.05)),
               ),
               child: Row(
                 children: [
@@ -154,14 +211,12 @@ class _MatchListScreenState extends State<MatchListScreen> {
               ),
             ),
           ),
-          const SizedBox(width: 12),
         ],
       ),
     );
   }
 
   Widget _buildStageTabs() {
-    // Mock Tabs
     final tabs = ['Group Stage', 'Round of 16', 'Quarter-finals', 'Finals'];
     return SizedBox(
       height: 50,
@@ -170,7 +225,7 @@ class _MatchListScreenState extends State<MatchListScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: tabs.length,
         itemBuilder: (context, index) {
-          final isSelected = index == 0; // Mock selection
+          final isSelected = index == 0;
           return Container(
             margin: const EdgeInsets.only(right: 24),
             decoration: BoxDecoration(
@@ -290,7 +345,13 @@ class _MatchListScreenState extends State<MatchListScreen> {
                     MatchCard(
                       match: match,
                       onTap: () {
-                        context.push('/matches/predict', extra: match);
+                        try {
+                          context.push('/matches/predict', extra: match);
+                        } catch (e) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Navigation Error: $e')),
+                          );
+                        }
                       },
                       homeFlagPath: _getFlagAsset(match.homeTeam.name),
                       awayFlagPath: _getFlagAsset(match.awayTeam.name),
@@ -313,7 +374,7 @@ class _MatchListScreenState extends State<MatchListScreen> {
       decoration: BoxDecoration(
         color: isSelected ? AppTheme.primary : const Color(0xFF26292d),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+        border: Border.all(color: Colors.white.withOpacity( 0.05)),
       ),
       child: Text(
         label,

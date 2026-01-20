@@ -16,7 +16,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 @Controller('matches')
 @UseGuards(AuthGuard('jwt'))
 export class MatchesController {
-  constructor(private readonly matchesService: MatchesService) {}
+  constructor(private readonly matchesService: MatchesService) { }
 
   @Get()
   async findAll(@Query('tournamentId') tournamentId: string) {
@@ -34,7 +34,7 @@ export class MatchesController {
   @Patch(':id/result')
   @UseGuards(RolesGuard)
   async updateResult(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Body() body: { homeScore: number; awayScore: number; status: MatchStatus },
   ) {
     return this.matchesService.updateResult(
@@ -48,7 +48,10 @@ export class MatchesController {
   // Admin only - Update metadata (time, venue, etc.)
   @Patch(':id')
   @UseGuards(RolesGuard)
-  async update(@Param('id') id: string, @Body() body: Partial<Match>) {
+  async update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: Partial<Match>,
+  ) {
     return this.matchesService.update(id, body);
   }
 }

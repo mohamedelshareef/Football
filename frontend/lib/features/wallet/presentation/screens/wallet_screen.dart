@@ -87,11 +87,7 @@ class WalletScreen extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Transaction history coming soon'),
-                      ),
-                    );
+                    context.push('/wallet/transactions');
                   },
                   child: const Text(
                     'View All',

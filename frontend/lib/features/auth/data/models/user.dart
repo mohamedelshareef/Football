@@ -27,6 +27,7 @@ class User extends Equatable {
     if (json['squadMemberships'] != null) {
       parsedSquads = (json['squadMemberships'] as List)
           .map((m) => m['squad'])
+          .where((s) => s != null)
           .toList();
     }
 

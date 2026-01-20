@@ -14,13 +14,13 @@ class AdminDashboardScreen extends StatelessWidget {
       create: (context) =>
           AdminDashboardBloc(AdminDashboardRepository())
             ..add(LoadDashboardStats()),
-      child: const _AdminDashboardView(),
+      child: const AdminDashboardView(),
     );
   }
 }
 
-class _AdminDashboardView extends StatelessWidget {
-  const _AdminDashboardView();
+class AdminDashboardView extends StatelessWidget {
+  const AdminDashboardView({super.key});
 
   @override
   Widget build(BuildContext context) {
